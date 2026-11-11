@@ -2,6 +2,7 @@ import { useState } from "react";
 import cx from "classix";
 import { CategoryId, CategoryType } from "@domain/category/category";
 import { useProjectStore } from "@app/ui/main/project/project.store";
+import { categoryStatusColorClasses } from "@app/ui/main/project/category-status-colors";
 import * as Select from "@app/components/select/select";
 
 export const SelectStatus = ({ initStatus }: Props): JSX.Element => {
@@ -35,12 +36,8 @@ export const SelectStatus = ({ initStatus }: Props): JSX.Element => {
         aria-label="Open status select"
         className={cx(
           "!text-font-inverse hover:!opacity-80",
-          selectedStatus === "TODO" &&
-            "hover:bg-background-accent-grey-bolder-hovered !bg-background-accent-grey-bolder",
-          selectedStatus === "IN_PROGRESS" &&
-            "hover:bg-background-accent-blue-bolder-hovered !bg-background-accent-blue-bolder",
-          selectedStatus === "DONE" &&
-            "hover:bg-background-accent-green-bolder-hovered !bg-background-accent-green-bolder"
+          categoryStatusColorClasses[selectedStatus].solid,
+          categoryStatusColorClasses[selectedStatus].solidHovered
         )}
       >
         <Select.Value className="pt-1" />
@@ -55,12 +52,7 @@ export const SelectStatus = ({ initStatus }: Props): JSX.Element => {
               <span
                 className={cx(
                   "flex w-fit items-center gap-2 rounded px-1 py-0.5 text-2xs uppercase",
-                  category.type === "TODO" &&
-                    "bg-background-accent-grey-subtler text-font-accent-grey",
-                  category.type === "IN_PROGRESS" &&
-                    "bg-background-accent-blue-subtler text-font-accent-blue",
-                  category.type === "DONE" &&
-                    "bg-background-accent-green-subtler text-font-accent-green"
+                  categoryStatusColorClasses[category.type].chip
                 )}
               >
                 <Select.ItemText>{category.name}</Select.ItemText>
