@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { Link } from "react-router";
 import cx from "classix";
+import { AiOutlinePlus } from "react-icons/ai";
 import { ImStatsDots } from "react-icons/im";
 import { CategoryType } from "@domain/category/category";
 import { Issue } from "@domain/issue/issue";
@@ -62,6 +63,8 @@ export const AnalyticsView = ({ project }: Props): JSX.Element => {
                 count={status.count}
                 total={totalIssues}
                 barClassName={categoryStatusColorClasses[status.type].solid}
+                addLink={`/projects/${project.id}/board/issue/new?category=${status.type}`}
+                addLabel={`Add new ${status.name} issue`}
               />
             ))}
           </ul>
@@ -78,6 +81,8 @@ export const AnalyticsView = ({ project }: Props): JSX.Element => {
                 count={priority.count}
                 total={totalIssues}
                 barClassName={priorityColorClasses[priority.id].solid}
+                addLink={`/projects/${project.id}/board/issue/new?priority=${priority.id}`}
+                addLabel={`Add new ${priority.name} priority issue`}
               />
             ))}
           </ul>
@@ -93,6 +98,8 @@ export const AnalyticsView = ({ project }: Props): JSX.Element => {
               count={assignee.count}
               total={totalIssues}
               barClassName="bg-background-brand-bold"
+              addLink={`/projects/${project.id}/board/issue/new?assignee=${assignee.user.id}`}
+              addLabel={`Add new issue assigned to ${assignee.user.name}`}
             />
           ))}
         </ul>
@@ -172,6 +179,8 @@ const BreakdownRow = ({
   count,
   total,
   barClassName,
+  addLink,
+  addLabel,
 }: BreakdownRowProps): JSX.Element => {
   const percentage = total > 0 ? Math.round((count / total) * 100) : 0;
 
@@ -194,6 +203,13 @@ const BreakdownRow = ({
       <span className="w-8 shrink-0 text-right font-primary-bold text-xs text-font">
         {count}
       </span>
+      <Link
+        to={addLink}
+        aria-label={addLabel}
+        className="flex shrink-0 cursor-pointer rounded border-none p-1 text-font-subtlest/60 hover:bg-background-neutral"
+      >
+        <AiOutlinePlus size={16} />
+      </Link>
     </li>
   );
 };
@@ -203,6 +219,9 @@ interface BreakdownRowProps {
   count: number;
   total: number;
   barClassName: string;
+  /** Opens a new issue with this row's status, priority or assignee filled in. */
+  addLink: string;
+  addLabel: string;
 }
 
 const StatusLabel = ({ type, name }: StatusLabelProps): JSX.Element => (
