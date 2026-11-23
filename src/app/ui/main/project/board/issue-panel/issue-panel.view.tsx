@@ -13,6 +13,7 @@ import { toast } from "react-toastify";
 import { CategoryType } from "@domain/category/category";
 import { Issue } from "@domain/issue/issue";
 import { PriorityId } from "@domain/priority/priority";
+import { prioritiesMock } from "@domain/priority/priority.mock";
 import { defaultIssuesIds } from "@domain/issue/issue.mock";
 import { Comment, CommentId } from "@domain/comment/comment";
 import { useUserStore } from "@app/store/user.store";
@@ -48,8 +49,14 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
   const transition = useNavigation();
   const location = useLocation();
   const navigate = useNavigate();
-  const initStatus = (params[0].get("category") as CategoryType) || "TODO";
-  const initPriority = (params[0].get("priority") as PriorityId) || "low";
+  // These prefill values arrive in the URL, so only known ones are accepted.
+  const initStatus: CategoryType =
+    projectStore.project.categories.find(
+      ({ type }) => type === params[0].get("category")
+    )?.type || "TODO";
+  const initPriority: PriorityId =
+    prioritiesMock.find(({ id }) => id === params[0].get("priority"))?.id ||
+    "low";
   const initAsignee =
     projectStore.project.users.find(
       ({ id }) => id === params[0].get("assignee")
