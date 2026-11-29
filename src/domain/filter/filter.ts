@@ -21,4 +21,6 @@ export const sortList: SortList = (Object.entries(sortDict) as [Sort, string][])
   })
 );
 
-export const isValidSort = (sort: string): sort is Sort => sorts.includes(sort as Sort);
+// Accepts any letter case, so a caller must lower-case the value before using it as a Sort.
+export const isValidSort = (value: unknown): value is Sort =>
+  typeof value === "string" && sorts.some((sort) => sort === value.toLowerCase());
