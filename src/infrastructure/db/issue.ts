@@ -5,6 +5,7 @@ import { IssueId, Issue } from "@domain/issue";
 import { Priority, PriorityId } from "@domain/priority";
 import { Comment } from "@domain/comment";
 import { dnull } from "src/utils/dnull";
+import { dueDateFromDb, dueDateToDb } from "@utils/due-date";
 import { db } from "./db.server";
 
 export const getIssue = async (issueId: IssueId): Promise<Issue | null> => {
@@ -36,6 +37,7 @@ export const getIssue = async (issueId: IssueId): Promise<Issue | null> => {
     id: issueDb.id,
     name: issueDb.name,
     description: issueDb.description || undefined,
+    dueDate: dueDateFromDb(issueDb.dueDate),
     categoryType: issueDb.category.type as CategoryType,
     priority: issueDb.priority as Priority,
     asignee: dnull(issueDb.asignee),
@@ -60,6 +62,8 @@ export const getIssue = async (issueId: IssueId): Promise<Issue | null> => {
 export type CreateIssueInputData = {
   name: string;
   description: string;
+  /** `YYYY-MM-DD`, or null for no due date. */
+  dueDate: string | null;
   categoryId: CategoryId;
   priority: PriorityId;
   asigneeId: UserId;
@@ -70,6 +74,7 @@ export const createIssue = async (issue: CreateIssueInputData): Promise<IssueId>
   const newIssue = await db.issue.create({
     data: {
       ...issue,
+      dueDate: dueDateToDb(issue.dueDate),
       priority: undefined,
       priorityId: issue.priority,
       comments: {
@@ -100,6 +105,7 @@ export const updateIssue = async (issue: UpdateIssueInputData) => {
     },
     data: {
       ...issue,
+      dueDate: dueDateToDb(issue.dueDate),
       priority: undefined,
       priorityId: issue.priority,
       comments: {

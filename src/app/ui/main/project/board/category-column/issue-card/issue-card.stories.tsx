@@ -56,11 +56,12 @@ type Story = StoryObj<typeof IssueCardContent>;
 export const Default: Story = {
   render: () => (
     <div className="flex flex-col gap-4">
-      {[Standard, LongName, Submitting].map(({ args }, index) => (
+      {[Standard, LongName, Submitting, DueDateFuture, DueDateOverdue].map(({ args }, index) => (
         <IssueCardContent
           key={index}
           link={args?.link || "https://google.com"}
           name={args?.name || "Issue name"}
+          dueDate={args?.dueDate}
           priorityId={args?.priorityId || "low"}
           idPrefix={args?.idPrefix || "1234"}
           isSubmitting={args?.isSubmitting || false}
@@ -97,5 +98,27 @@ export const Submitting: Story = {
     priorityId: "low",
     idPrefix: "1234",
     isSubmitting: true,
+  },
+};
+
+export const DueDateFuture: Story = {
+  args: {
+    link: "https://google.com",
+    name: "Issue with a due date in the future",
+    dueDate: "2999-12-31",
+    priorityId: "medium",
+    idPrefix: "1234",
+    isSubmitting: false,
+  },
+};
+
+export const DueDateOverdue: Story = {
+  args: {
+    link: "https://google.com",
+    name: "Issue with a due date that has passed",
+    dueDate: "2020-01-15",
+    priorityId: "high",
+    idPrefix: "1234",
+    isSubmitting: false,
   },
 };
