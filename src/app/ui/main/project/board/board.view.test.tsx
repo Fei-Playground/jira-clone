@@ -8,7 +8,7 @@ import { priorityLow } from "@domain/priority";
 import { Project } from "@domain/project";
 import { userMock1 } from "@domain/user";
 import { BoardView } from "./board.view";
-import { ToggleOverdue } from "./toggle-overdue";
+import { ToggleDueFilters } from "./toggle-due-filter";
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -47,6 +47,13 @@ const FUTURE_IN_PROGRESS = "Upcoming: migrate the database";
 const UNDATED_IN_PROGRESS = "Undated: audit the log output";
 const OVERDUE_DONE = "Overdue: rotate the signing keys";
 
+const LATER_TODO = "Due later: archive the sprint notes";
+const SOONER_TODO = "Due today: hand over the incident notes";
+const RECENT_OVERDUE_TODO = "Overdue: update the runbook";
+const OLDEST_OVERDUE_TODO = "Overdue: migrate the legacy export";
+const LATER_IN_PROGRESS = "Due later: split the sync job";
+const SOONER_IN_PROGRESS = "Due tomorrow: land the copy fixes";
+
 const buildProject = (): Project => ({
   id: "project-1",
   name: "Project 1",
@@ -84,11 +91,23 @@ const renderBoard = (project: Project = buildProject()) => {
 const overdueToggle = (): HTMLElement =>
   screen.getByRole("button", { name: "Show only overdue issues" });
 
+const weekToggle = (): HTMLElement =>
+  screen.getByRole("button", { name: "Show only issues due this week" });
+
 /** The header row of a column, reached through its "add issue" link. */
 const columnHeader = (categoryName: string): HTMLElement =>
   screen
     .getByLabelText(`Add new ${categoryName} issue`)
     .closest("div") as HTMLElement;
+
+/** The card names of a column, in the order the column renders them. */
+const cardNamesInColumn = (categoryName: string): string[] => {
+  const column = columnHeader(categoryName).parentElement as HTMLElement;
+
+  return Array.from(column.querySelectorAll("li p")).map(
+    (name) => name.textContent ?? ""
+  );
+};
 
 // jsdom ships no EventSource and the board opens the issue event stream on mount.
 beforeAll(() => {
@@ -174,8 +193,8 @@ describe("BoardView overdue filter", () => {
     expect(screen.getAllByText("No issues found")).toHaveLength(2);
   });
 
-  it("refuses to render the toggle without the project store it reads", () => {
-    expect(() => render(<ToggleOverdue />)).toThrow(
+  it("refuses to render the toggles without the project store they read", () => {
+    expect(() => render(<ToggleDueFilters />)).toThrow(
       "Project context not found"
     );
   });
@@ -195,5 +214,109 @@ describe("BoardView overdue filter", () => {
     expect(toggle).toHaveAttribute("aria-pressed", "false");
     expect(toggle.className).toContain("bg-background-neutral");
     expect(toggle.className).not.toContain("bg-background-brand-subtlest");
+  });
+});
+
+/**
+ * A board whose cards arrive in the opposite order to their due dates, so a
+ * sorted column reads differently from an unsorted one.
+ */
+const buildUnsortedProject = (): Project => ({
+  ...buildProject(),
+  categories: [
+    buildCategory("TODO", [
+      buildIssue(LATER_TODO, startOfToday() + 3 * DAY),
+      buildIssue(RECENT_OVERDUE_TODO, startOfToday() - DAY),
+      buildIssue(SOONER_TODO, startOfToday()),
+      buildIssue(OLDEST_OVERDUE_TODO, startOfToday() - 10 * DAY),
+    ]),
+    buildCategory("IN_PROGRESS", [
+      buildIssue(LATER_IN_PROGRESS, startOfToday() + 2 * DAY),
+      buildIssue(SOONER_IN_PROGRESS, startOfToday() + DAY),
+    ]),
+    buildCategory("DONE", []),
+  ],
+});
+
+describe("BoardView due-date filters", () => {
+  it("keeps only the issues due within the week when the week toggle is on", () => {
+    renderBoard();
+
+    fireEvent.click(weekToggle());
+
+    [DUE_TODAY_TODO, FUTURE_TODO, FUTURE_IN_PROGRESS].forEach((name) =>
+      expect(screen.getByText(name)).toBeInTheDocument()
+    );
+    [OVERDUE_TODO, UNDATED_TODO, UNDATED_IN_PROGRESS, OVERDUE_DONE].forEach(
+      (name) => expect(screen.queryByText(name)).toBeNull()
+    );
+    expect(
+      within(columnHeader("To do")).getByText("( 2 )")
+    ).toBeInTheDocument();
+    expect(
+      within(columnHeader("In progress")).getByText("( 1 )")
+    ).toBeInTheDocument();
+    expect(screen.getAllByText("No issues found")).toHaveLength(1);
+    expect(weekToggle()).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("switches between the two filters instead of combining them", () => {
+    renderBoard();
+
+    fireEvent.click(overdueToggle());
+    fireEvent.click(weekToggle());
+
+    expect(weekToggle()).toHaveAttribute("aria-pressed", "true");
+    expect(overdueToggle()).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByText(DUE_TODAY_TODO)).toBeInTheDocument();
+    expect(screen.queryByText(OVERDUE_TODO)).toBeNull();
+  });
+
+  it("orders every column by due date, soonest first, while a filter is on", () => {
+    renderBoard(buildUnsortedProject());
+
+    expect(cardNamesInColumn("To do")).toEqual([
+      LATER_TODO,
+      RECENT_OVERDUE_TODO,
+      SOONER_TODO,
+      OLDEST_OVERDUE_TODO,
+    ]);
+    expect(cardNamesInColumn("In progress")).toEqual([
+      LATER_IN_PROGRESS,
+      SOONER_IN_PROGRESS,
+    ]);
+
+    fireEvent.click(weekToggle());
+
+    expect(cardNamesInColumn("To do")).toEqual([SOONER_TODO, LATER_TODO]);
+    expect(cardNamesInColumn("In progress")).toEqual([
+      SOONER_IN_PROGRESS,
+      LATER_IN_PROGRESS,
+    ]);
+  });
+
+  it("orders the overdue cards too, soonest first", () => {
+    renderBoard(buildUnsortedProject());
+
+    fireEvent.click(overdueToggle());
+
+    expect(cardNamesInColumn("To do")).toEqual([
+      OLDEST_OVERDUE_TODO,
+      RECENT_OVERDUE_TODO,
+    ]);
+  });
+
+  it("leaves the columns in the loader's order once the filter is off again", () => {
+    renderBoard(buildUnsortedProject());
+
+    fireEvent.click(weekToggle());
+    fireEvent.click(weekToggle());
+
+    expect(cardNamesInColumn("To do")).toEqual([
+      LATER_TODO,
+      RECENT_OVERDUE_TODO,
+      SOONER_TODO,
+      OLDEST_OVERDUE_TODO,
+    ]);
   });
 });

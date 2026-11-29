@@ -7,12 +7,15 @@ import {
 } from "react";
 import { Project } from "@domain/project";
 
+export type DueFilterOption = "overdue" | "week";
+export type DueFilter = DueFilterOption | null;
+
 interface ProjectStore {
   project: Project;
   search: string;
   setSearch: Dispatch<SetStateAction<string>>;
-  showOverdueOnly: boolean;
-  setShowOverdueOnly: Dispatch<SetStateAction<boolean>>;
+  dueFilter: DueFilter;
+  setDueFilter: Dispatch<SetStateAction<DueFilter>>;
 }
 
 const ProjectContext = createContext<ProjectStore | undefined>(undefined);
@@ -25,17 +28,11 @@ export const ProjectContextProvider = ({
   children: JSX.Element;
 }): JSX.Element => {
   const [search, setSearch] = useState("");
-  const [showOverdueOnly, setShowOverdueOnly] = useState(false);
+  const [dueFilter, setDueFilter] = useState<DueFilter>(null);
 
   return (
     <ProjectContext.Provider
-      value={{
-        project,
-        search,
-        setSearch,
-        showOverdueOnly,
-        setShowOverdueOnly,
-      }}
+      value={{ project, search, setSearch, dueFilter, setDueFilter }}
     >
       {children}
     </ProjectContext.Provider>

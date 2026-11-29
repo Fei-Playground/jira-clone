@@ -18,6 +18,16 @@ export interface Issue {
   updatedAt: number;
 }
 
+const DAY_IN_MS = 24 * 60 * 60 * 1000;
+const DAYS_IN_WEEK = 7;
+
+/** Midnight UTC of the current day, the boundary every due-date rule uses. */
+const startOfToday = (): number => {
+  const now = new Date();
+
+  return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+};
+
 /**
  * Due dates are date-only values, stored as the timestamp of that date at
  * midnight UTC, so they are compared against midnight UTC of the current day.
@@ -27,8 +37,27 @@ export interface Issue {
 export const isOverdue = (dueDate?: number): boolean => {
   if (dueDate === undefined) return false;
 
-  const now = new Date();
-  const startOfToday = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-
-  return dueDate < startOfToday;
+  return dueDate < startOfToday();
 };
+
+/**
+ * The week runs from today through the seventh day, so the filter always
+ * covers a full week ahead rather than whatever is left of the calendar week.
+ * An issue with no due date is never due this week.
+ */
+export const isDueThisWeek = (dueDate?: number): boolean => {
+  if (dueDate === undefined) return false;
+
+  const today = startOfToday();
+
+  return dueDate >= today && dueDate < today + DAYS_IN_WEEK * DAY_IN_MS;
+};
+
+/** Orders issues by due date, soonest first, with undated issues last. */
+export const sortByDueDate = (issues: Issue[]): Issue[] =>
+  [...issues].sort((a, b) => {
+    if (a.dueDate === undefined) return b.dueDate === undefined ? 0 : 1;
+    if (b.dueDate === undefined) return -1;
+
+    return a.dueDate - b.dueDate;
+  });

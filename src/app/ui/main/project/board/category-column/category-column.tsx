@@ -5,9 +5,15 @@ import { RxValueNone } from "react-icons/rx";
 import cx from "classix";
 import { useDrop } from "react-dnd";
 import { Category } from "@domain/category";
-import { Issue, IssueId, isOverdue } from "@domain/issue";
+import {
+  Issue,
+  IssueId,
+  isDueThisWeek,
+  isOverdue,
+  sortByDueDate,
+} from "@domain/issue";
 import { ScrollArea } from "@app/components/scroll-area";
-import { useProjectStore } from "@app/ui/main/project";
+import { DueFilter, useProjectStore } from "@app/ui/main/project";
 import { useSortBy } from "@app/hooks/useSortBy";
 import { IssueCard, DropItem, DRAG_ISSUE_CARD } from "./issue-card";
 
@@ -23,7 +29,7 @@ export const CategoryColumn = (props: CategoryColumnProps): JSX.Element => {
   const columnRef = useRef<HTMLDivElement>(null);
   const fetcher = useFetcher();
   const sortBy = useSortBy();
-  const { search, showOverdueOnly } = useProjectStore();
+  const { search, dueFilter } = useProjectStore();
   const issueLink = sortBy
     ? `issue/new?category=${category.type}&sortBy=${sortBy}`
     : `issue/new?category=${category.type}`;
@@ -60,12 +66,16 @@ export const CategoryColumn = (props: CategoryColumnProps): JSX.Element => {
     [category.id]
   );
 
-  const visibleIssues: Issue[] = category.issues.filter((issue) => {
-    const matchesSearch = issue.name.toLowerCase().includes(search);
-    const matchesOverdue = !showOverdueOnly || isOverdue(issue.dueDate);
+  const filteredIssues: Issue[] = category.issues.filter(
+    (issue) =>
+      issue.name.toLowerCase().includes(search) &&
+      matchesDueFilter(issue.dueDate, dueFilter)
+  );
 
-    return matchesSearch && matchesOverdue;
-  });
+  // Ordering by due date belongs to the due-date filters; without one the
+  // columns keep the order the loader sent.
+  const visibleIssues: Issue[] =
+    dueFilter === null ? filteredIssues : sortByDueDate(filteredIssues);
 
   useEffect(() => {
     if (fetcher.data && fetcher.data.issueId) {
@@ -162,3 +172,14 @@ const EmptyCategory = (): JSX.Element => (
     <p className="mt-4 font-primary-light text-xs uppercase">No issues found</p>
   </li>
 );
+
+/** Whether an issue belongs to the due-date filter the board has on. */
+const matchesDueFilter = (
+  dueDate: number | undefined,
+  filter: DueFilter
+): boolean => {
+  if (filter === "overdue") return isOverdue(dueDate);
+  if (filter === "week") return isDueThisWeek(dueDate);
+
+  return true;
+};

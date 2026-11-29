@@ -10,7 +10,7 @@ import { Search } from "@app/ui/main/project/board/search";
 import { Kbd } from "@app/components/kbd-placeholder";
 import { UserAvatarList } from "./avatar-list";
 import { SelectSort } from "./select-sort";
-import { ToggleOverdue } from "./toggle-overdue";
+import { ToggleDueFilters } from "./toggle-due-filter";
 import { CategoryColumn } from "./category-column";
 import { ProjectContextProvider } from "../project.store";
 import { EVENTS } from "@app/events";
@@ -27,9 +27,7 @@ export const BoardView = ({ project }: Props): JSX.Element => {
           <div className="inline">
             <SelectSort />
           </div>
-          <div className="ml-4 inline">
-            <ToggleOverdue />
-          </div>
+          <ToggleDueFilters />
         </section>
         <DndProvider backend={HTML5Backend}>
           <Categories categories={project.categories} />
