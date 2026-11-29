@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ActionFunction, ActionFunctionArgs } from "react-router";
 import { userMock1 } from "@domain/user";
+import type { UpdateIssueInputData } from "@infrastructure/db/issue";
 import { action } from "./$issueId";
 import type { ActionData } from "./$issueId";
 import { action as calendarAction } from "@app/routes/__main/projects.$projectId/calendar/issue/$issueId";
@@ -117,5 +118,45 @@ describe("issue panel action", () => {
     expect(response.init).toEqual({ status: 400 });
     expect(response.data).toEqual({ errors: { name: "Title is required" } });
     expect(db.updateIssue).not.toHaveBeenCalled();
+  });
+});
+
+/** The input the save handed the database, once it has been called. */
+const savedIssue = (): UpdateIssueInputData =>
+  db.updateIssue.mock.calls[0][0] as UpdateIssueInputData;
+
+describe("the day the save writes", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("writes the exact day the form submitted", async () => {
+    await callAction(action, issueUrl("board", ""), {
+      ...updateFields(),
+      dueDate: "2026-12-03",
+    });
+
+    expect(savedIssue()).toMatchObject({
+      id: ISSUE_ID,
+      dueDate: Date.UTC(2026, 11, 3),
+    });
+  });
+
+  it("refuses a day that does not exist rather than rolling it into the next month", async () => {
+    await callAction(action, issueUrl("board", ""), {
+      ...updateFields(),
+      dueDate: "2024-02-30",
+    });
+
+    expect(savedIssue().dueDate).toBeUndefined();
+  });
+
+  it("still takes a legitimate leap day", async () => {
+    await callAction(action, issueUrl("board", ""), {
+      ...updateFields(),
+      dueDate: "2024-02-29",
+    });
+
+    expect(savedIssue().dueDate).toBe(Date.UTC(2024, 1, 29));
   });
 });
