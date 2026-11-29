@@ -18,7 +18,8 @@ export const SelectPriority = ({ initPriority }: Props): JSX.Element => {
       onValueChange={onValueChange}
     >
       <Select.Trigger
-        aria-label="Open priority select"
+        id="issue-priority"
+        aria-labelledby="issue-priority-label issue-priority"
         className="text-xs uppercase"
       >
         <div className="mr-2">

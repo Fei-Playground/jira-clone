@@ -47,7 +47,12 @@ const TextareaWrapper = (props: TextareaWrapperProps) => {
 
   return (
     <div className="w-96">
-      <TextareaAutosize {...props} value={value} setValue={setValue} />
+      <TextareaAutosize
+        {...props}
+        ariaLabel="Description"
+        value={value}
+        setValue={setValue}
+      />
     </div>
   );
 };

@@ -25,6 +25,7 @@ export const Search = (): JSX.Element => {
       <input
         type="text"
         name="search"
+        aria-label="Filter issues"
         value={search}
         placeholder="Filter issues"
         onChange={handleChange}
@@ -57,7 +58,9 @@ const ClearIcon = ({ onClick }: ClearIconProps): JSX.Element => (
   // onMouseDown is needed because blur (unfocus) happens
   // before 'click' event, but not before 'onMouseDown'
   <button
+    type="button"
     onMouseDown={onClick}
+    onClick={onClick}
     className={cx(
       iconBaseClass,
       "cursor-pointer rounded hover:bg-background-neutral"

@@ -13,6 +13,11 @@ import { SelectSort } from "./select-sort";
 import { CategoryColumn } from "./category-column";
 import { ProjectContextProvider } from "../project.store";
 import { EVENTS } from "@app/events";
+import {
+  ISSUE_CARD_ATTRIBUTE,
+  focusAdjacentCard,
+  isArrowKey,
+} from "./focus-adjacent-card";
 
 export const BoardView = ({ project }: Props): JSX.Element => {
   return (
@@ -72,6 +77,18 @@ const Categories = ({ categories }: CategoriesProps): JSX.Element => {
     [navigate]
   );
 
+  // Arrow keys move focus between issue cards; Enter opens the focused card
+  // (it is a link). Keys pressed anywhere else are left alone.
+  const handleCardsKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement;
+
+    if (!isArrowKey(e.key) || !target.hasAttribute(ISSUE_CARD_ATTRIBUTE))
+      return;
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+
+    if (focusAdjacentCard(target, e.key)) e.preventDefault();
+  };
+
   // Revalidate to update category columns on event received
   useEffect(() => {
     revalidate();
@@ -86,9 +103,12 @@ const Categories = ({ categories }: CategoriesProps): JSX.Element => {
   return (
     <section className="mt-12 flex h-full flex-col">
       <span className="mb-2 block justify-self-end font-primary-light text-2xs text-font-subtlest">
-        Press <Kbd>Shift</Kbd> + <Kbd>N</Kbd> to create a new issue
+        Press <Kbd>Shift</Kbd> + <Kbd>N</Kbd> to create a new issue. Use the{" "}
+        <Kbd>↑</Kbd> <Kbd>↓</Kbd> <Kbd>←</Kbd> <Kbd>→</Kbd> keys to move between
+        cards and <Kbd>Enter</Kbd> to open one
       </span>
-      <div className="flex h-full gap-3">
+      {/* Key handling is for cards only; the links inside stay natively focusable */}
+      <div className="flex h-full gap-3" onKeyDown={handleCardsKeyDown}>
         {categories.map((category) => (
           <CategoryColumn
             key={category.id}

@@ -8,7 +8,10 @@ export const MainLayout = ({ user }: Props) => {
     <UserContextProvider user={user}>
       <div className="flex h-full flex-col">
         <Header />
-        <Outlet />
+        {/* display: contents keeps the layout as it was while exposing a main landmark */}
+        <main className="contents">
+          <Outlet />
+        </main>
       </div>
     </UserContextProvider>
   );

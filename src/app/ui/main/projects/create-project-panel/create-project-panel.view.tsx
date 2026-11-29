@@ -8,6 +8,7 @@ import { User } from "@domain/user";
 import { Project } from "@domain/project";
 import { ActionData as ProjectActionData } from "@app/routes/__main/projects/new";
 import { useUserStore } from "@app/store/user.store";
+import { useDialogFocus } from "@app/hooks/useDialogFocus";
 import { UserAvatar } from "@app/components/user-avatar";
 import { Button } from "@app/components/button";
 import { Title } from "@app/components/title";
@@ -28,6 +29,7 @@ export const CreateProjectPanelView = ({
   const navigate = useNavigate();
   const actionData = useActionData() as ProjectActionData;
   const { user: loggedUser } = useUserStore();
+  const { onOpenAutoFocus, onCloseAutoFocus } = useDialogFocus();
 
   const postData = useCallback(
     (formTarget: HTMLFormElement) => {
@@ -95,23 +97,29 @@ export const CreateProjectPanelView = ({
             <Dialog.Content
               onEscapeKeyDown={handleProgrammaticClose}
               onPointerDownOutside={handleProgrammaticClose}
+              aria-describedby={undefined}
+              onOpenAutoFocus={onOpenAutoFocus}
+              onCloseAutoFocus={onCloseAutoFocus}
               className={cx(
                 "max-w-[600px]",
                 !isOpen && "translate-y-[10px] opacity-0"
               )}
             >
+              <Dialog.Title className="sr-only">
+                {project ? `Project ${project.name}` : "Create new project"}
+              </Dialog.Title>
               <CreateProjectPanelHeader
                 id={project?.id || "Create new project"}
               />
               <Form method="post" ref={formRef}>
                 <div className="mb-6">
-                  <Dialog.Title className="-ml-3 mb-8 mt-5">
+                  <div className="-ml-3 mb-8 mt-5">
                     <Title
                       initTitle={project?.name || ""}
                       maxLength={30}
                       error={actionData?.errors?.name}
                     />
-                  </Dialog.Title>
+                  </div>
                   <p className="font-primary-black">Description</p>
                   <div className="-ml-3 mb-5">
                     <Description initDescription={project?.description || ""} />
@@ -127,7 +135,7 @@ export const CreateProjectPanelView = ({
                           className="flex w-full cursor-pointer items-center justify-between gap-4 py-3"
                         >
                           <span className="flex items-center gap-4">
-                            <UserAvatar {...user} size={48} />
+                            <UserAvatar decorative {...user} size={48} />
                             <span>{user.name}</span>
                           </span>
                           <Checkbox.Root
@@ -150,7 +158,7 @@ export const CreateProjectPanelView = ({
                   </ul>
                 </div>
                 <div className="mt-6 grid grid-cols-3 items-end justify-center">
-                  <span className="font-primary-light text-2xs text-font-subtlest text-opacity-80">
+                  <span className="font-primary-light text-2xs text-font-subtlest">
                     Press <Kbd>Shift</Kbd> + <Kbd>S</Kbd> to accept
                   </span>
                   <div className="flex justify-center">
@@ -173,7 +181,7 @@ export const CreateProjectPanelView = ({
                       )}
                     </Button>
                   </div>
-                  <span className="justify-self-end font-primary-light text-2xs text-font-subtlest text-opacity-80">
+                  <span className="justify-self-end font-primary-light text-2xs text-font-subtlest">
                     Press <Kbd>Esc</Kbd> to close
                   </span>
                 </div>

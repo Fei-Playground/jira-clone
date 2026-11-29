@@ -17,21 +17,21 @@ export const ProjectCard = ({ project }: Props): JSX.Element => {
         to={project.id}
         className={cx(
           "group flex h-[112px] rounded bg-elevation-surface-raised text-font shadow-sm outline outline-2 outline-transparent duration-100 ease-linear",
-          "hover:-translate-y-0.5 hover:bg-background-brand-subtlest-hovered hover:text-font-brand hover:shadow-md hover:outline-border-brand"
+          "hover:-translate-y-0.5 hover:bg-background-brand-subtlest-hovered hover:text-font-brand hover:shadow-md hover:outline-border-brand focus-visible:outline-border-brand"
         )}
       >
         <img
           src={project.image || "/images/default-project.png"}
-          alt="Project"
+          alt=""
           width="90px"
           height="104px"
           className="h-auto w-[90px] rounded-l object-cover"
         />
         <div className="flex flex-col gap-1 px-3 pb-4 pt-2">
           <h2 className="text-lg">{project.name}</h2>
-          <h3 className="line-clamp-2 min-h-[40px] font-primary-light text-sm text-font-subtle text-opacity-100">
+          <p className="line-clamp-2 min-h-[40px] font-primary-light text-sm text-font-subtle">
             {project.description}
-          </h3>
+          </p>
         </div>
       </Link>
       <AlertDialog.Root>
@@ -39,10 +39,10 @@ export const ProjectCard = ({ project }: Props): JSX.Element => {
           className={cx(
             "mt-1 flex items-center gap-1 border-none text-sm",
             isDefaultProject
-              ? "cursor-not-allowed text-font-disabled text-opacity-50"
+              ? "cursor-not-allowed text-font-disabled"
               : "text-icon hover:text-font-danger"
           )}
-          aria-label="Open delete issue dialog"
+          aria-label={`Delete project ${project.name}`}
           title={
             isDefaultProject
               ? "Cannot delete default project"
@@ -57,10 +57,10 @@ export const ProjectCard = ({ project }: Props): JSX.Element => {
         <AlertDialog.Portal>
           <AlertDialog.Overlay />
           <AlertDialog.Content>
-            <AlertDialog.Title>Delete issue?</AlertDialog.Title>
+            <AlertDialog.Title>Delete project?</AlertDialog.Title>
             <AlertDialog.Description>
               This action is permanent and cannot be undone. Are you sure you
-              want to remove this issue completely?
+              want to remove this project completely?
             </AlertDialog.Description>
             <Form
               method="delete"
@@ -73,7 +73,7 @@ export const ProjectCard = ({ project }: Props): JSX.Element => {
                 name="_action"
                 value="delete"
                 type="submit"
-                aria-label="Delete issue"
+                aria-label="Delete project"
               >
                 Delete
               </AlertDialog.Action>

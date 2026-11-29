@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import cx from "classix";
 import { TextareaAutosize } from "@app/components/textarea-autosize";
 import { textAreOnlySpaces } from "@utils/text-are-only-spaces";
@@ -14,6 +14,7 @@ export const Title = ({
 }: TitleProps): JSX.Element => {
   const [title, setTitle] = useState<string>(initTitle);
   const [isFocus, setIsFocus] = useState<boolean>(true);
+  const errorId = useId();
 
   const isMaxLength = title.length >= maxLength;
   const requireError =
@@ -35,6 +36,9 @@ export const Title = ({
     <div className="relative">
       <TextareaAutosize
         name="title"
+        ariaLabel="Title"
+        ariaInvalid={Boolean(requireError)}
+        ariaDescribedBy={requireError ? errorId : undefined}
         value={title}
         setValue={updateTitle}
         placeholder={placeholder}
@@ -46,10 +50,13 @@ export const Title = ({
           requireError &&
             "outline outline-2 outline-border-danger focus-visible:outline-border-danger"
         )}
-        autofocus
       />
       {requireError && (
-        <span className="ml-3 font-primary-light text-sm text-font-danger">
+        <span
+          id={errorId}
+          role="alert"
+          className="ml-3 font-primary-light text-sm text-font-danger"
+        >
           {error}
         </span>
       )}

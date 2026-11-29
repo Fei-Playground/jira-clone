@@ -18,7 +18,7 @@ export const LoginView = ({ users }: Props) => {
 
   return (
     <div className="mx-auto max-w-[400px] pt-[10vh]">
-      <h1 className="font-primary-black text-5xl text-font">
+      <h1 id="login-heading" className="font-primary-black text-5xl text-font">
         Select login user
       </h1>
       <h2 className="mb-8 mt-3 font-primary-light text-lg text-font-subtle">
@@ -35,10 +35,11 @@ export const LoginView = ({ users }: Props) => {
         >
           <Select.Trigger
             className="flex w-full justify-between"
-            aria-label="Open user select"
+            id="login-user-select"
+            aria-labelledby="login-heading login-user-select"
           >
             <div className="flex items-center gap-2">
-              <UserAvatar {...selectedValue} />
+              <UserAvatar decorative {...selectedValue} />
               <Select.Value />
             </div>
             <Select.TriggerIcon />
@@ -49,7 +50,7 @@ export const LoginView = ({ users }: Props) => {
               {users.map((user, index) => (
                 <Select.Item key={index} value={user.id}>
                   <Select.ItemIndicator />
-                  <UserAvatar {...user} />
+                  <UserAvatar decorative {...user} />
                   <Select.ItemText>{user.name}</Select.ItemText>
                 </Select.Item>
               ))}

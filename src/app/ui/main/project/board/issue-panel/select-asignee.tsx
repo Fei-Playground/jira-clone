@@ -26,9 +26,12 @@ export const SelectAsignee = ({ initAsignee }: Props): JSX.Element => {
       defaultValue={initAsignee.id}
       onValueChange={onValueChange}
     >
-      <Select.Trigger aria-label="Open asignee select">
+      <Select.Trigger
+        id="issue-asignee"
+        aria-labelledby="issue-asignee-label issue-asignee"
+      >
         <div className="mr-2">
-          <UserAvatar {...selectedValue} size={32} />
+          <UserAvatar decorative {...selectedValue} size={32} />
         </div>
         <Select.Value />
         <Select.TriggerIcon />
@@ -39,7 +42,7 @@ export const SelectAsignee = ({ initAsignee }: Props): JSX.Element => {
           {users.map((user, index) => (
             <Select.Item key={index} value={user.id}>
               <Select.ItemIndicator />
-              <UserAvatar {...user} />
+              <UserAvatar decorative {...user} />
               <Select.ItemText>{user.name}</Select.ItemText>
             </Select.Item>
           ))}

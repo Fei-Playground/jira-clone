@@ -11,8 +11,11 @@ export const UserProfile = (): JSX.Element => {
 
   return (
     <DropdownMenu.Root>
-      <DropdownMenu.Trigger className="ml-1 rounded-full outline outline-2 outline-border-disabled hover:outline-border-brand">
-        <UserAvatar {...user} />
+      <DropdownMenu.Trigger
+        aria-label={`Open user menu for ${user.name}`}
+        className="ml-1 rounded-full outline outline-2 outline-border-disabled hover:outline-border-brand focus-visible:outline-border-brand"
+      >
+        <UserAvatar decorative {...user} />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content
@@ -23,27 +26,31 @@ export const UserProfile = (): JSX.Element => {
             "radix-side-bottom:animate-slide-down radix-side-top:animate-slide-up"
           )}
         >
-          <DropdownMenu.Item className="flex flex-col items-center p-3 !outline-none">
-            <UserAvatar {...user} size={80} />
+          <div className="flex flex-col items-center p-3">
+            <UserAvatar decorative {...user} size={80} />
             <span className="mt-2 text-lg text-font">{user.name}</span>
-          </DropdownMenu.Item>
+          </div>
           <DropdownMenu.Separator className="h-px bg-border" />
-          <DropdownMenu.Item className="select-none p-1 !outline-none">
-            <Form action="action/logout" method="post">
+          <Form
+            action="action/logout"
+            method="post"
+            className="select-none p-1"
+          >
+            {/* The button is the menu item itself so it can be reached and
+                activated with the keyboard. preventDefault on select keeps the
+                menu mounted until the form has been submitted. */}
+            <DropdownMenu.Item asChild onSelect={(e) => e.preventDefault()}>
               <Button
                 color="danger"
                 variant="subtlest"
                 type="submit"
-                onClick={(e) => e.stopPropagation()} // To prevent dropdown menu from closing
-                className="w-full"
-                // className="flex w-full items-center gap-2 rounded bg-transparent p-2 text-sm text-font-danger hover:bg-background-danger-hovered active:bg-background-danger-pressed"
-                aria-label="Log out"
+                className="w-full data-[highlighted]:outline data-[highlighted]:outline-2 data-[highlighted]:outline-border-brand"
               >
-                <FaPowerOff />
+                <FaPowerOff aria-hidden="true" />
                 <span>Log out</span>
               </Button>
-            </Form>
-          </DropdownMenu.Item>
+            </DropdownMenu.Item>
+          </Form>
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
     </DropdownMenu.Root>

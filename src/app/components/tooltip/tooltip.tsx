@@ -12,16 +12,26 @@ export const Tooltip = ({
 
   const showTooltip = () => setIsVisible(true);
   const hideTooltip = () => setIsVisible(false);
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "Escape") hideTooltip();
+  };
 
   if (!show) return children;
 
   return (
     // Don't know why h-fit (and other h-*) doesn't work here
     <div className="relative w-fit" style={{ height: "fit-content" }}>
-      <div onMouseEnter={showTooltip} onMouseLeave={hideTooltip}>
+      <div
+        onMouseEnter={showTooltip}
+        onMouseLeave={hideTooltip}
+        onFocus={showTooltip}
+        onBlur={hideTooltip}
+        onKeyDown={handleKeyDown}
+      >
         {children}
       </div>
       <div
+        role="tooltip"
         className={cx(
           "absolute left-1/2 top-full z-50 mt-1.5 -translate-x-1/2 transform justify-center break-words",
           isVisible ? "flex" : "hidden"
