@@ -108,7 +108,12 @@ export const action: ActionFunction = async ({ request, params }) => {
   const sortBySeachParam = isValidSort(sortByParam)
     ? `?sortBy=${sortByParam}`
     : "";
-  const previousUrl = `/projects/${projectId}/board${sortBySeachParam}`;
+  // This route also serves the issue panel opened from the calendar page
+  const isFromCalendar = url.pathname.includes("/calendar/");
+  const sectionUrl = `/projects/${projectId}/${isFromCalendar ? "calendar" : "board"}`;
+  const previousUrl = isFromCalendar
+    ? sectionUrl
+    : `${sectionUrl}${sortBySeachParam}`;
 
   if (_action === "update") {
     const name = formData.get("title") as string;
@@ -163,7 +168,7 @@ export const action: ActionFunction = async ({ request, params }) => {
     if (!commentId) return null;
 
     await deleteComment(commentId);
-    return redirect(`/projects/${projectId}/board/issue/${id}`, 202);
+    return redirect(`${sectionUrl}/issue/${id}`, 202);
   }
 
   return redirect(previousUrl);
