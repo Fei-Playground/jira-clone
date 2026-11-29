@@ -20,6 +20,14 @@ export const toDueDateInputValue = (dueDate: number): string =>
 export const parseDueDateInputValue = (value: string | null): number | undefined => {
   if (!value) return undefined;
 
-  const dueDate = new Date(`${value}T00:00:00.000Z`).getTime();
-  return Number.isNaN(dueDate) ? undefined : dueDate;
+  const dueDate = new Date(`${value}T00:00:00.000Z`);
+
+  if (Number.isNaN(dueDate.getTime())) return undefined;
+
+  // A day that does not exist (30 February, or 29 February in a common year)
+  // is parsed as a *different* day rather than failing, so read the day back
+  // and compare it before trusting the value.
+  if (toDueDateInputValue(dueDate.getTime()) !== value) return undefined;
+
+  return dueDate.getTime();
 };
