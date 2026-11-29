@@ -102,7 +102,7 @@ export const action: ActionFunction = async ({ request, params }) => {
   const formData = await request.formData();
   const _action = formData.get("_action") as string;
   const url = new URL(request.url);
-  const sortByParam = url.searchParams.get("sortBy") as string;
+  const sortByParam = url.searchParams.get("sortBy");
   const sortBySeachParam = isValidSort(sortByParam)
     ? `?sortBy=${sortByParam}`
     : "";

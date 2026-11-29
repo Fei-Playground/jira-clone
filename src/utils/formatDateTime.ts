@@ -1,5 +1,5 @@
 export const formatDateTime = (timestamp: number): string => {
-  const locale = "en-US";
+  const locale = "en-GB";
   const date = new Date(timestamp).toLocaleDateString(locale, {
     day: "2-digit",
     month: "short",
@@ -10,5 +10,5 @@ export const formatDateTime = (timestamp: number): string => {
     timeStyle: "short",
   });
 
-  return `${time} · ${date}`;
+  return `${date} · ${time}`;
 };
