@@ -32,6 +32,7 @@ const MoreUsers = ({ users }: MoreUsersProps): JSX.Element => (
   <div className="bg-elevation-surface">
     <DropdownMenu.Root>
       <DropdownMenu.Trigger
+        aria-label={`Show ${users.length - MAX_DISPLAY_USERS} more members`}
         className="-ml-[5px] box-content flex cursor-pointer items-center justify-center rounded-full border-2 border-border bg-background-neutral text-lg text-font hover:underline"
         style={{
           width: `${AVATAR_SIZE}px`,
@@ -45,9 +46,9 @@ const MoreUsers = ({ users }: MoreUsersProps): JSX.Element => (
           {users.map((user) => (
             <DropdownMenu.Item
               key={user.id}
-              className="mb-1 flex items-center justify-start gap-3 rounded px-1 py-1 outline-none last:mb-0 focus:bg-background-neutral focus-visible:outline-none"
+              className="mb-1 flex items-center justify-start gap-3 rounded px-1 py-1 outline-none last:mb-0 focus:bg-background-neutral data-[highlighted]:outline data-[highlighted]:outline-2 data-[highlighted]:outline-border-brand"
             >
-              <UserAvatar {...user} size={44} />
+              <UserAvatar decorative {...user} size={44} />
               <span>{user.name}</span>
             </DropdownMenu.Item>
           ))}

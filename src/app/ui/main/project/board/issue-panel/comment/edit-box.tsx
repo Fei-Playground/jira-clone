@@ -48,6 +48,8 @@ export const EditBox = ({
     <div className="w-full">
       <TextareaAutosize
         name="comment"
+        ariaLabel="Comment"
+        ariaInvalid={isError}
         value={message}
         setValue={setMessage}
         placeholder={placeholder}
@@ -56,7 +58,7 @@ export const EditBox = ({
         textareaClassName={cx(
           "min-h-[80px] bg-background-input font-primary-light leading-6 outline outline-2 outline-border-input focus:outline-border-brand",
           isError &&
-            "!outline-2 !outline-border-danger placeholder:text-font-danger placeholder:text-opacity-70"
+            "!outline-2 !outline-border-danger placeholder:text-font-danger"
         )}
       />
       <div
@@ -74,6 +76,7 @@ export const EditBox = ({
           Save
         </Button>
         <Button
+          type="button"
           color="neutral"
           variant="text"
           className="px-4 py-2.5"

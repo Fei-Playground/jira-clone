@@ -8,6 +8,7 @@ export const UserAvatar = ({
   color,
   size = 36,
   tooltip = false,
+  decorative = false,
 }: UserAvatarProps): JSX.Element => {
   const imageMinName = image?.replace(".webp", "-min.webp");
   const imageSrc = size > 80 ? `/avatars/${image}` : `/avatars/${imageMinName}`;
@@ -24,12 +25,20 @@ export const UserAvatar = ({
 
   return (
     <Tooltip title={name} show={tooltip}>
-      <Avatar.Root className="flex items-center rounded-full" style={imageSize}>
+      <Avatar.Root
+        className="flex items-center rounded-full"
+        style={imageSize}
+        // One accessible image named after the user, whether the photo or the
+        // initials are shown. Decorative avatars sit next to the user's name.
+        role={decorative ? undefined : "img"}
+        aria-label={decorative ? undefined : name}
+        aria-hidden={decorative ? true : undefined}
+      >
         <Avatar.Image
           className="rounded-full object-cover"
           src={image ? imageSrc : undefined}
           style={imageSize}
-          alt={name}
+          alt=""
         />
         <Avatar.Fallback
           delayMs={0}
@@ -50,4 +59,6 @@ export const UserAvatar = ({
 interface UserAvatarProps extends Omit<User, "id"> {
   size?: number;
   tooltip?: boolean;
+  /** Hide the avatar from assistive tech when the name is already next to it. */
+  decorative?: boolean;
 }

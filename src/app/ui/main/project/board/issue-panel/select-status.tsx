@@ -32,7 +32,8 @@ export const SelectStatus = ({ initStatus }: Props): JSX.Element => {
       onValueChange={onValueChange}
     >
       <Select.Trigger
-        aria-label="Open status select"
+        id="issue-status"
+        aria-labelledby="issue-status-label issue-status"
         className={cx(
           "!text-font-inverse hover:!opacity-80",
           selectedStatus === "TODO" &&

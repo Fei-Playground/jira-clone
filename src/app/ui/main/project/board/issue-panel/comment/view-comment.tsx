@@ -47,6 +47,7 @@ export const ViewComment = ({
         )}
       >
         <button
+          type="button"
           onClick={edit}
           disabled={isNotSelfComment}
           className="font-primary-light text-xs hover:underline"
@@ -56,6 +57,7 @@ export const ViewComment = ({
         </button>
         <span className="mx-2">{"·"}</span>
         <button
+          type="button"
           onClick={remove}
           disabled={isNotSelfComment}
           className="font-primary-light text-xs hover:underline"
@@ -69,7 +71,7 @@ export const ViewComment = ({
 
   return (
     <div className="flex gap-6">
-      <UserAvatar {...comment.user} />
+      <UserAvatar decorative {...comment.user} />
       <div style={{ width: "100%" }}>
         <p className="mr-4 inline-block font-primary-bold">
           {comment.user.name}

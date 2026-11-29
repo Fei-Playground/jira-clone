@@ -18,6 +18,8 @@ export const Sidebar = (props: Props): JSX.Element => {
   return (
     <aside className="relative flex">
       <div
+        // A collapsed sidebar is invisible, so keep its links out of the tab order
+        inert={!isOpen}
         className={cx(
           "flex h-full max-w-0 flex-col whitespace-nowrap bg-elevation-surface-sunken opacity-0 duration-300 ease-out",
           isOpen && "w-[240px] max-w-[240px] whitespace-normal opacity-100"
@@ -28,7 +30,7 @@ export const Sidebar = (props: Props): JSX.Element => {
             src={projectImage}
             width={28}
             height={28}
-            alt="project"
+            alt=""
             className="rounded-[3px]"
           />
           <div className="ml-4 w-full text-font">
@@ -63,8 +65,9 @@ export const Sidebar = (props: Props): JSX.Element => {
             !isOpen && "rotate-180"
           )}
           aria-label="Toggle sidebar"
+          aria-expanded={isOpen}
         >
-          <RiArrowDropLeftLine size={24} />
+          <RiArrowDropLeftLine size={24} aria-hidden="true" />
         </button>
       </div>
     </aside>

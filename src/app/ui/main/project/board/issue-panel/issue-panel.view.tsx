@@ -14,6 +14,7 @@ import { CategoryType } from "@domain/category";
 import { Issue, defaultIssuesIds } from "@domain/issue";
 import { Comment, CommentId } from "@domain/comment";
 import { useUserStore } from "@app/store/user.store";
+import { useDialogFocus } from "@app/hooks/useDialogFocus";
 import { ActionData as IssueActionData } from "@app/routes/__main/projects.$projectId/board/issue/$issueId";
 import { UserAvatar } from "@app/components/user-avatar";
 import { Button } from "@app/components/button";
@@ -36,6 +37,7 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
     null
   );
   const { user } = useUserStore();
+  const { onOpenAutoFocus, onCloseAutoFocus } = useDialogFocus();
   const reporter = issue ? issue.reporter : user;
   const formRef = useRef<HTMLFormElement>(null);
   const actionData = useActionData() as IssueActionData;
@@ -139,8 +141,14 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
             <Dialog.Content
               onEscapeKeyDown={handleProgrammaticClose}
               onPointerDownOutside={handleProgrammaticClose}
+              aria-describedby={undefined}
+              onOpenAutoFocus={onOpenAutoFocus}
+              onCloseAutoFocus={onCloseAutoFocus}
               className={isOpen ? "" : "translate-y-[10px] opacity-0"}
             >
+              <Dialog.Title className="sr-only">
+                {issue ? `Issue ${issue.id}` : "Create new issue"}
+              </Dialog.Title>
               <PanelHeaderIssue
                 id={issue?.id || "Create new issue"}
                 deleteDisabled={
@@ -152,13 +160,11 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
                 <div className="grid grid-cols-5 gap-16">
                   <section className="col-span-3">
                     <div className="my-5 -ml-3 mb-6">
-                      <Dialog.Title asChild>
-                        <Title
-                          initTitle={issue?.name || ""}
-                          readOnly={userIsNotReporter}
-                          error={actionData?.errors?.name}
-                        />
-                      </Dialog.Title>
+                      <Title
+                        initTitle={issue?.name || ""}
+                        readOnly={userIsNotReporter}
+                        error={actionData?.errors?.name}
+                      />
                     </div>
                     <p className="font-primary-black text-font">Description</p>
                     <div className="-ml-3 mb-6">
@@ -186,25 +192,31 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
                   </section>
                   <section className="col-span-2 space-y-10">
                     <div>
-                      <p className="mb-1">Status</p>
+                      <p id="issue-status-label" className="mb-1">
+                        Status
+                      </p>
                       <SelectStatus
                         initStatus={issue?.categoryType || initStatus}
                       />
                     </div>
                     <div>
-                      <p className="mb-1">Priority</p>
+                      <p id="issue-priority-label" className="mb-1">
+                        Priority
+                      </p>
                       <SelectPriority
                         initPriority={issue?.priority.id || "low"}
                       />
                     </div>
                     <div>
-                      <p className="mb-1">Asignee</p>
+                      <p id="issue-asignee-label" className="mb-1">
+                        Asignee
+                      </p>
                       <SelectAsignee initAsignee={issue?.asignee || user} />
                     </div>
                     <div>
                       <p className="mb-1">Reporter</p>
                       <div className="mt-1 flex w-fit items-center gap-2 rounded-full bg-background-neutral py-1 pb-1 pl-1 pr-3.5">
-                        <UserAvatar {...reporter} />
+                        <UserAvatar decorative {...reporter} />
                         <input
                           type="hidden"
                           name="reporter"
@@ -219,7 +231,7 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
                   </section>
                 </div>
                 <div className="mt-6 grid grid-cols-3 items-end">
-                  <span className="font-primary-light text-2xs text-font-subtlest text-opacity-80">
+                  <span className="font-primary-light text-2xs text-font-subtlest">
                     Press <Kbd>Shift</Kbd> + <Kbd>S</Kbd> to accept
                   </span>
                   <div className="flex justify-center">
@@ -240,7 +252,7 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
                       )}
                     </Button>
                   </div>
-                  <span className="justify-self-end font-primary-light text-2xs text-font-subtlest text-opacity-80">
+                  <span className="justify-self-end font-primary-light text-2xs text-font-subtlest">
                     Press <Kbd>Esc</Kbd> to close
                   </span>
                 </div>

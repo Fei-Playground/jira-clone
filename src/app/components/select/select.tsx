@@ -36,7 +36,8 @@ export const Item = twix(
   cx(
     "relative flex cursor-pointer select-none items-center gap-2 border-l-[3px] border-l-transparent p-2 pl-8",
     "font-primary-bold text-sm text-font hover:bg-background-selected active:bg-background-selected-pressed",
-    "outline-none focus:border-l-[3px] focus:border-l-border-selected focus:bg-background-selected focus-visible:outline-none"
+    "outline-none focus:border-l-[3px] focus:border-l-border-selected focus:bg-background-selected",
+    "data-[highlighted]:outline data-[highlighted]:outline-2 data-[highlighted]:-outline-offset-2 data-[highlighted]:outline-border-brand"
   )
 );
 

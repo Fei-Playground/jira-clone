@@ -86,7 +86,7 @@ export const IssueCardContent = ({
       isSubmitting && "opacity-50"
     )}
   >
-    <Link to={link}>
+    <Link to={link} data-issue-card="">
       <>
         <p className="line-clamp-2 min-h-[48px] w-full text-font">{name}</p>
         <div className="flex items-center justify-between pt-4">
@@ -96,7 +96,10 @@ export const IssueCardContent = ({
               {idPrefix}
             </span>
           </span>
-          <PriorityIcon priority={priorityId} />
+          <PriorityIcon
+            priority={priorityId}
+            label={`${priorityId} priority`}
+          />
         </div>
       </>
     </Link>

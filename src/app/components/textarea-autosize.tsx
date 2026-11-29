@@ -10,6 +10,9 @@ export const TextareaAutosize = (props: TitleProps): JSX.Element => {
     readOnly,
     autofocus,
     textareaClassName,
+    ariaLabel,
+    ariaInvalid,
+    ariaDescribedBy,
     onFocus,
     onBlur,
   } = props;
@@ -44,6 +47,9 @@ export const TextareaAutosize = (props: TitleProps): JSX.Element => {
     <div className="relative">
       <textarea
         name={name}
+        aria-label={ariaLabel}
+        aria-invalid={ariaInvalid}
+        aria-describedby={ariaDescribedBy}
         className={cx(
           "box-border w-full resize-none overflow-y-hidden rounded-md border-none bg-background-input p-3 text-font outline-2 hover:bg-background-input-hovered focus-visible:bg-background-input-pressed",
           textareaClassName
@@ -59,6 +65,7 @@ export const TextareaAutosize = (props: TitleProps): JSX.Element => {
       />
       <p
         ref={textareaRef}
+        aria-hidden="true"
         className={cx(
           "absolute left-0 top-0 -z-10 box-border overflow-y-hidden p-3 opacity-0",
           textareaClassName
@@ -78,6 +85,9 @@ interface TitleProps {
   autofocus?: boolean;
   readOnly?: boolean;
   textareaClassName?: string;
+  ariaLabel: string;
+  ariaInvalid?: boolean;
+  ariaDescribedBy?: string;
   onFocus?: () => void;
   onBlur?: () => void;
 }

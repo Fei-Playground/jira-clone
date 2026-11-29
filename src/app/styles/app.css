@@ -7,6 +7,8 @@
     @apply focus-visible:outline;
     @apply focus-visible:outline-2;
     @apply focus-visible:outline-border-brand;
+    /* Gap between the ring and the element, so the ring stays visible on brand-coloured buttons */
+    @apply focus-visible:outline-offset-2;
 
     --toastify-color-light: var(--color-elevation-surface-overlay) !important;
     --toastify-color-dark: var(--color-elevation-surface-overlay) !important;
@@ -17,6 +19,12 @@
     --toastify-text-color-dark: var(--color-font) !important;
     --toastify-text-color-light: var(--color-font) !important;
     --toastify-text-color-success: var(--color-font) !important;
+  }
+
+  /* Tailwind's default placeholder grey is ~2.5:1; follow the theme instead */
+  input::placeholder,
+  textarea::placeholder {
+    @apply text-font-subtlest opacity-100;
   }
 
   :root {
@@ -158,7 +166,7 @@
 .light {
   /* Text */
   --color-font: var(--Neutral1000);
-  --color-font-brand: var(--Blue700);
+  --color-font-brand: var(--Blue800);
   --color-font-success: var(--Green800);
   --color-font-danger: var(--Red800);
   --color-font-warning: var(--Orange800);
@@ -302,7 +310,7 @@
   --color-font-info: var(--Blue300);
   --color-font-accent-blue: var(--Blue300);
   --color-font-accent-green: var(--Green300);
-  --color-font-accent-grey: var(--DarkNeutral800);
+  --color-font-accent-grey: var(--DarkNeutral1100);
   --color-font-link: var(--Blue400);
   --color-font-link-hovered: var(--Blue300);
   --color-font-link-pressed: var(--Blue300);
@@ -440,7 +448,7 @@
   --color-font-info: var(--Blue300);
   --color-font-accent-blue: var(--Blue300);
   --color-font-accent-green: var(--Green300);
-  --color-font-accent-grey: var(--DarkNeutral800);
+  --color-font-accent-grey: var(--DarkNeutral1100);
   --color-font-link: var(--Blue400);
   --color-font-link-hovered: var(--Blue300);
   --color-font-link-pressed: var(--Blue300);
@@ -578,7 +586,7 @@
   --color-font-info: var(--Blue300);
   --color-font-accent-blue: var(--Blue300);
   --color-font-accent-green: var(--Green300);
-  --color-font-accent-grey: var(--DarkNeutral800);
+  --color-font-accent-grey: var(--DarkNeutral1100);
   --color-font-link: var(--Blue400);
   --color-font-link-hovered: var(--Blue300);
   --color-font-link-pressed: var(--Blue300);
@@ -709,12 +717,12 @@
 .barbie {
   /* Text */
   --color-font: var(--Teal1000);
-  --color-font-brand: var(--Teal700);
-  --color-font-subtle: var(--Neutral600);
-  --color-font-subtlest: var(--Neutral700);
+  --color-font-brand: var(--Teal900);
+  --color-font-subtle: var(--Neutral1000);
+  --color-font-subtlest: var(--Neutral900);
   --color-font-success: var(--Green800);
   --color-font-danger: var(--Red800);
-  --color-font-warning: var(--Orange800);
+  --color-font-warning: var(--Orange900);
   --color-font-info: var(--Blue800);
   --color-font-accent-blue: var(--Blue800);
   --color-font-accent-green: var(--Green800);
@@ -723,7 +731,7 @@
   --color-font-inverse: var(--Neutral0);
 
   /* Link */
-  --color-link: var(--Teal700);
+  --color-link: var(--Teal800);
   --color-link-pressed: var(--Teal800);
 
   /* Icon */
@@ -731,7 +739,7 @@
   --color-icon-brand: var(--Teal800);
   --color-icon-danger: var(--Red600);
   --color-icon-selected: var(--Teal700);
-  --color-icon-subtle: var(--Neutral700);
+  --color-icon-subtle: var(--Neutral900);
   --color-icon-inverse: var(--Neutral0);
   --color-icon-disabled: var(--Neutral400A);
   --color-icon-accent-green: var(--Green600);
