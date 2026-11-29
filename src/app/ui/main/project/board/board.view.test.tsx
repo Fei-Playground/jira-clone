@@ -112,10 +112,10 @@ const cardNamesInColumn = (categoryName: string): string[] => {
 };
 
 /** The date a card prints, reached through the issue it belongs to. */
-const dueDateElementOf = (name: string, dueDate: number): HTMLElement => {
+const dueDateElementOf = (name: string, label: string): HTMLElement => {
   const card = screen.getByText(name).closest("li") as HTMLElement;
 
-  return within(card).getByText(formatDueDate(dueDate));
+  return within(card).getByText(label);
 };
 
 // jsdom ships no EventSource and the board opens the issue event stream on mount.
@@ -400,17 +400,36 @@ describe("sortByDueDate", () => {
 });
 
 describe("IssueCard due-date colour", () => {
-  it("paints a date whose day has passed in the danger colour and the rest muted", () => {
+  it("paints a date whose day has passed in the danger colour", () => {
     renderBoard();
 
-    expect(dueDateElementOf(OVERDUE_TODO, startOfToday() - DAY)).toHaveClass(
-      "text-font-danger"
+    expect(
+      dueDateElementOf(OVERDUE_TODO, formatDueDate(startOfToday() - DAY))
+    ).toHaveClass("text-font-danger");
+  });
+
+  it("labels an issue due today and paints it in the warning colour", () => {
+    renderBoard();
+
+    expect(dueDateElementOf(DUE_TODAY_TODO, "Due today")).toHaveClass(
+      "text-font-warning"
     );
-    expect(dueDateElementOf(DUE_TODAY_TODO, startOfToday())).toHaveClass(
-      "text-font-subtlest"
+  });
+
+  it("keeps the exact day on an issue due today, so the short label loses nothing", () => {
+    renderBoard();
+
+    expect(dueDateElementOf(DUE_TODAY_TODO, "Due today")).toHaveAttribute(
+      "title",
+      formatDueDate(startOfToday())
     );
-    expect(dueDateElementOf(FUTURE_TODO, startOfToday() + DAY)).toHaveClass(
-      "text-font-subtlest"
-    );
+  });
+
+  it("paints a date still ahead in the muted colour and shows the day", () => {
+    renderBoard();
+
+    expect(
+      dueDateElementOf(FUTURE_TODO, formatDueDate(startOfToday() + DAY))
+    ).toHaveClass("text-font-subtlest");
   });
 });

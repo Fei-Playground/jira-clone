@@ -45,6 +45,18 @@ export const isOverdue = (dueDate?: number): boolean => {
 };
 
 /**
+ * True on the day itself, the one day an issue is neither overdue nor still
+ * ahead of the reader. An issue with no due date is never due today.
+ */
+export const isDueToday = (dueDate?: number): boolean => {
+  if (dueDate === undefined) return false;
+
+  const today = startOfToday();
+
+  return dueDate >= today && dueDate < today + DAY_IN_MS;
+};
+
+/**
  * The week runs from today through the seventh day, so the filter always
  * covers a full week ahead rather than whatever is left of the calendar week.
  * An issue with no due date is never due this week.

@@ -1,5 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { Issue, isDueThisWeek, isOverdue, sortByDueDate, startOfToday } from "@domain/issue";
+import {
+  Issue,
+  isDueThisWeek,
+  isDueToday,
+  isOverdue,
+  sortByDueDate,
+  startOfToday,
+} from "@domain/issue";
 import { priorityLow } from "@domain/priority";
 import { userMock1 } from "@domain/user";
 
@@ -72,6 +79,34 @@ describe("isOverdue", () => {
   it("leaves a due date in the future alone", () => {
     expect(isOverdue(TODAY + DAY)).toBe(false);
     expect(isOverdue(Date.UTC(2027, 2, 20))).toBe(false);
+  });
+});
+
+describe("isDueToday", () => {
+  it("never counts an issue without a due date", () => {
+    expect(isDueToday()).toBe(false);
+    expect(isDueToday(undefined)).toBe(false);
+  });
+
+  it("counts the day itself", () => {
+    expect(isDueToday(TODAY)).toBe(true);
+  });
+
+  it("counts every instant of the day, right up to the last one", () => {
+    expect(isDueToday(TODAY + DAY - 1)).toBe(true);
+  });
+
+  it("leaves the day before and the day after out", () => {
+    expect(isDueToday(TODAY - 1)).toBe(false);
+    expect(isDueToday(TODAY + DAY)).toBe(false);
+  });
+
+  it("marks one day of the week and no other", () => {
+    const window = Array.from({ length: 5 }, (_, index) => TODAY + index * DAY);
+
+    expect(window.filter(isDueToday)).toEqual([TODAY]);
+    expect(window.filter(isOverdue)).toEqual([]);
+    expect(window.filter(isDueThisWeek)).toEqual(window);
   });
 });
 

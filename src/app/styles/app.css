@@ -719,8 +719,10 @@
   --color-font-subtle: var(--Neutral600);
   --color-font-subtlest: var(--Neutral700);
   --color-font-success: var(--Green800);
-  --color-font-danger: var(--Red800);
-  --color-font-warning: var(--Orange800);
+  /* The cards here sit on a saturated pink, so danger and warning need the
+     next deeper step of their ramp to stay readable on it. */
+  --color-font-danger: var(--Red900);
+  --color-font-warning: var(--Orange900);
   --color-font-info: var(--Blue800);
   --color-font-accent-blue: var(--Blue800);
   --color-font-accent-green: var(--Green800);

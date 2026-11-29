@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { IoCloseOutline } from "react-icons/io5";
 import { toDueDateInputValue } from "@utils/due-date";
 
 export const DueDate = ({ initDueDate }: Props): JSX.Element => {
+  const inputRef = useRef<HTMLInputElement>(null);
   const [dueDate, setDueDate] = useState<string>(() =>
     initDueDate ? toDueDateInputValue(initDueDate) : ""
   );
@@ -13,11 +14,15 @@ export const DueDate = ({ initDueDate }: Props): JSX.Element => {
 
   const clearDueDate = (): void => {
     setDueDate("");
+    // The clear button goes away with the date, which would drop focus to the
+    // document; hand it back to the field the reader is working in.
+    inputRef.current?.focus();
   };
 
   return (
     <div className="flex items-center gap-1">
       <input
+        ref={inputRef}
         type="date"
         name="dueDate"
         value={dueDate}
