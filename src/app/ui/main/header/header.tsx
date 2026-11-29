@@ -2,11 +2,23 @@ import { Link } from "react-router";
 import cx from "classix";
 import { HiQuestionMarkCircle } from "react-icons/hi";
 import { AiFillGithub } from "react-icons/ai";
+import { MdDarkMode, MdLightMode } from "react-icons/md";
 import { Tooltip } from "@app/components/tooltip";
+import { Theme, Preference, useTheme } from "@app/store/theme.store";
 import { SelctTheme } from "./select-theme";
 import { UserProfile } from "./user-profile";
 
 export const Header = (): JSX.Element => {
+  const { theme, setTheme } = useTheme();
+  const isDarkMode = theme === Theme.DARK;
+  const darkModeLabel = isDarkMode
+    ? "Switch to light mode"
+    : "Switch to dark mode";
+
+  const toggleDarkMode = (): void => {
+    setTheme(isDarkMode ? Theme.LIGHT : Theme.DARK, Preference.SELECTED);
+  };
+
   const iconBaseClass =
     "w-[24px] h-[24px] text-icon rounded-full flex items-center justify-center hover:bg-background-brand-subtlest hover:text-icon-brand";
 
@@ -39,6 +51,17 @@ export const Header = (): JSX.Element => {
           >
             <AiFillGithub size={24} />
           </a>
+        </Tooltip>
+        <Tooltip title={darkModeLabel}>
+          <button
+            type="button"
+            onClick={toggleDarkMode}
+            aria-label={darkModeLabel}
+            aria-pressed={isDarkMode}
+            className={iconBaseClass}
+          >
+            {isDarkMode ? <MdDarkMode size={24} /> : <MdLightMode size={24} />}
+          </button>
         </Tooltip>
         <SelctTheme />
         <UserProfile />

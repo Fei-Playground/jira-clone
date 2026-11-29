@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router";
 import cx from "classix";
 import { useDrag } from "react-dnd";
+import { AiOutlineComment } from "react-icons/ai";
 import { CategoryId } from "@domain/category";
 import { Issue, IssueId } from "@domain/issue";
 import { PriorityId } from "@domain/priority";
@@ -59,6 +60,7 @@ export const IssueCard = ({
         name={issue.name}
         priorityId={issue.priority.id}
         idPrefix={issueIdPrefix}
+        commentCount={issue.commentCount}
         isSubmitting={isSubmitting}
       />
     </div>
@@ -77,6 +79,7 @@ export const IssueCardContent = ({
   name,
   priorityId,
   idPrefix,
+  commentCount,
   isSubmitting,
 }: IssueCardContentProps): JSX.Element => (
   <div
@@ -96,18 +99,41 @@ export const IssueCardContent = ({
               {idPrefix}
             </span>
           </span>
-          <PriorityIcon priority={priorityId} />
+          <span className="flex items-center gap-2">
+            {commentCount > 0 && <CommentCountBadge count={commentCount} />}
+            <PriorityIcon priority={priorityId} />
+          </span>
         </div>
       </>
     </Link>
   </div>
 );
 
+const CommentCountBadge = ({ count }: CommentCountBadgeProps): JSX.Element => {
+  const label = `${count} ${count === 1 ? "comment" : "comments"}`;
+
+  return (
+    <span
+      title={label}
+      className="flex items-center gap-1 rounded bg-background-neutral px-1.5 py-0.5 text-2xs text-font-subtlest"
+    >
+      <AiOutlineComment size={12} aria-hidden="true" />
+      <span aria-hidden="true">{count}</span>
+      <span className="sr-only">{label}</span>
+    </span>
+  );
+};
+
+interface CommentCountBadgeProps {
+  count: number;
+}
+
 interface IssueCardContentProps {
   link: string;
   name: string;
   priorityId: PriorityId;
   idPrefix: string;
+  commentCount: number;
   isSubmitting: boolean;
 }
 
