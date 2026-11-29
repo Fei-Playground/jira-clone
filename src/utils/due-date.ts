@@ -39,6 +39,35 @@ export const isDueThisWeek = (dueDate: string, today: string): boolean =>
 /** Sorts due dates soonest first (`YYYY-MM-DD` strings sort chronologically). */
 export const compareDueDates = (a: string, b: string): number => a.localeCompare(b);
 
+export interface DueDateFilters {
+  showOverdueOnly: boolean;
+  showDueThisWeek: boolean;
+}
+
+/**
+ * Keeps only the items matching the due date toggles, soonest due date first.
+ * With both toggles on an item passes if it matches either one: an overdue date
+ * and a date within this week can never be the same date.
+ * With no toggle on the items come back untouched; `today` is `null` until the
+ * browser has told us the visitor's date, so nothing can match a toggle yet.
+ */
+export const filterByDueDate = <T extends { dueDate?: string }>(
+  items: T[],
+  { showOverdueOnly, showDueThisWeek }: DueDateFilters,
+  today: string | null
+): T[] => {
+  if (!showOverdueOnly && !showDueThisWeek) return items;
+  if (today === null) return [];
+
+  const matches = (dueDate: string): boolean =>
+    (showOverdueOnly && isOverdue(dueDate, today)) ||
+    (showDueThisWeek && isDueThisWeek(dueDate, today));
+
+  return items
+    .filter((item) => !!item.dueDate && matches(item.dueDate))
+    .sort((a, b) => compareDueDates(a.dueDate ?? "", b.dueDate ?? ""));
+};
+
 export const formatDueDate = (dueDate: string): string => {
   const [year, month, day] = dueDate.split("-").map(Number);
   return new Date(year, month - 1, day).toLocaleDateString("en-US", {

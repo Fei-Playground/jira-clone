@@ -24,6 +24,18 @@ export const formatMonth = (month: string): string => {
   });
 };
 
+/** Groups items by their due date; items without a due date are left out. */
+export const groupByDueDate = <T extends { dueDate?: string }>(
+  items: T[]
+): Map<string, T[]> => {
+  const byDate = new Map<string, T[]>();
+  items.forEach((item) => {
+    if (!item.dueDate) return;
+    byDate.set(item.dueDate, [...(byDate.get(item.dueDate) ?? []), item]);
+  });
+  return byDate;
+};
+
 /** The month as weeks starting on Sunday; days outside the month are `null`. */
 export const getMonthWeeks = (month: string): (string | null)[][] => {
   const { year, monthIndex } = parseMonth(month);

@@ -11,6 +11,7 @@ import {
   formatMonth,
   getMonthOf,
   getMonthWeeks,
+  groupByDueDate,
   shiftMonth,
 } from "@utils/calendar";
 import { formatDueDate, isOverdue } from "@utils/due-date";
@@ -106,15 +107,6 @@ interface Props {
   /** Issues of every category are placed by due date; those without one are left out. */
   project: Project;
 }
-
-const groupByDueDate = (issues: Issue[]): Map<string, Issue[]> => {
-  const byDate = new Map<string, Issue[]>();
-  issues.forEach((issue) => {
-    if (!issue.dueDate) return;
-    byDate.set(issue.dueDate, [...(byDate.get(issue.dueDate) ?? []), issue]);
-  });
-  return byDate;
-};
 
 const DayCell = ({ date, today, issues }: DayCellProps): JSX.Element => {
   const isToday = date === today;
