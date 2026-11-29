@@ -6,6 +6,7 @@ import cx from "classix";
 import { useDrop } from "react-dnd";
 import { Category } from "@domain/category";
 import { Issue, IssueId } from "@domain/issue";
+import { withSortParam } from "@domain/filter";
 import { ScrollArea } from "@app/components/scroll-area";
 import { useProjectStore } from "@app/ui/main/project";
 import { useSortBy } from "@app/hooks/useSortBy";
@@ -25,9 +26,7 @@ export const CategoryColumn = (props: CategoryColumnProps): JSX.Element => {
   const sortBy = useSortBy();
   const { search } = useProjectStore();
   const emptyCategory = category.issues.length === 0;
-  const issueLink = sortBy
-    ? `issue/new?category=${category.type}&sortBy=${sortBy}`
-    : `issue/new?category=${category.type}`;
+  const issueLink = withSortParam(`issue/new?category=${category.type}`, sortBy);
 
   const updateIssueOnCardDrop = (item: DropItem) => {
     if (item.categoryId === category.id) {
