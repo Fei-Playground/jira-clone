@@ -5,6 +5,7 @@ import { useDrag } from "react-dnd";
 import { CategoryId } from "@domain/category";
 import { Issue, IssueId } from "@domain/issue";
 import { PriorityId } from "@domain/priority";
+import { BsChatLeftText } from "react-icons/bs";
 import { TaskIcon } from "@app/components/icons";
 import { PriorityIcon } from "@app/components/priority-icon";
 import { useSortBy } from "@app/hooks/useSortBy";
@@ -59,6 +60,7 @@ export const IssueCard = ({
         name={issue.name}
         priorityId={issue.priority.id}
         idPrefix={issueIdPrefix}
+        commentCount={issue.commentCount ?? issue.comments.length}
         isSubmitting={isSubmitting}
       />
     </div>
@@ -77,6 +79,7 @@ export const IssueCardContent = ({
   name,
   priorityId,
   idPrefix,
+  commentCount = 0,
   isSubmitting,
 }: IssueCardContentProps): JSX.Element => (
   <div
@@ -96,7 +99,18 @@ export const IssueCardContent = ({
               {idPrefix}
             </span>
           </span>
-          <PriorityIcon priority={priorityId} />
+          <span className="flex items-center gap-2">
+            {commentCount > 0 && (
+              <span
+                className="flex items-center gap-1 rounded bg-background-neutral px-1 py-0.5 text-2xs text-font-subtle"
+                aria-label={`${commentCount} ${commentCount === 1 ? "comment" : "comments"}`}
+              >
+                <BsChatLeftText size={10} aria-hidden="true" />
+                {commentCount}
+              </span>
+            )}
+            <PriorityIcon priority={priorityId} />
+          </span>
         </div>
       </>
     </Link>
@@ -108,6 +122,7 @@ interface IssueCardContentProps {
   name: string;
   priorityId: PriorityId;
   idPrefix: string;
+  commentCount?: number;
   isSubmitting: boolean;
 }
 
