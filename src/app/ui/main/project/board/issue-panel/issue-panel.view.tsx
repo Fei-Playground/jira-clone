@@ -108,11 +108,15 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
   useEffect(() => {
     if (!isOpen) {
       setTimeout(() => {
-        const previousUrl = location.pathname.split("/issue")[0];
+        // Back to the page the panel was opened from, keeping the view it was
+        // showing: the board's sort, the calendar's month.
+        const previousUrl = `${
+          location.pathname.split("/issue")[0]
+        }${location.search}`;
         navigate(previousUrl);
       }, 300);
     }
-  }, [isOpen, navigate, location.pathname]);
+  }, [isOpen, navigate, location.pathname, location.search]);
 
   const wasSubmitting = useRef(false);
   useEffect(() => {

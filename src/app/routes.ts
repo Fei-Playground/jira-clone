@@ -12,6 +12,12 @@ export default [
     ]),
     route("projects/:projectId", "routes/__main/projects.$projectId.tsx", [
       route("analytics", "routes/__main/projects.$projectId/analytics.tsx"),
+      route("calendar", "routes/__main/projects.$projectId/calendar.tsx", [
+        route(
+          "issue/:issueId",
+          "routes/__main/projects.$projectId/calendar/issue/$issueId.tsx"
+        ),
+      ]),
       route("board", "routes/__main/projects.$projectId/board.tsx", [
         route("issue/new", "routes/__main/projects.$projectId/board/issue/new.tsx"),
         route("issue/:issueId", "routes/__main/projects.$projectId/board/issue/$issueId.tsx"),

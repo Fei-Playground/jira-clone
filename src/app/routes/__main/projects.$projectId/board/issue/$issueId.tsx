@@ -14,7 +14,6 @@ import { CategoryId } from "@domain/category";
 import { Issue, IssueId } from "@domain/issue";
 import { Comment, CommentId } from "@domain/comment";
 import { PriorityId } from "@domain/priority";
-import { isValidSort } from "@domain/filter";
 import {
   getIssue,
   updateIssue,
@@ -99,15 +98,13 @@ export const loader: LoaderFunction = async ({ params }) => {
 
 export const action: ActionFunction = async ({ request, params }) => {
   const id = params.issueId as IssueId;
-  const projectId = params.projectId as ProjectId;
   const formData = await request.formData();
   const _action = formData.get("_action") as string;
   const url = new URL(request.url);
-  const sortByParam = url.searchParams.get("sortBy") as string;
-  const sortBySeachParam = isValidSort(sortByParam)
-    ? `?sortBy=${sortByParam}`
-    : "";
-  const previousUrl = `/projects/${projectId}/board${sortBySeachParam}`;
+  // The panel opens over the board or over the calendar, so a save goes back to
+  // whichever page it was opened from, keeping the view it was showing.
+  const origin = url.pathname.split("/issue/")[0];
+  const previousUrl = `${origin}${url.search}`;
 
   if (_action === "update") {
     const name = formData.get("title") as string;
@@ -155,7 +152,7 @@ export const action: ActionFunction = async ({ request, params }) => {
     if (!commentId) return null;
 
     await deleteComment(commentId);
-    return redirect(`/projects/${projectId}/board/issue/${id}`, 202);
+    return redirect(`${origin}/issue/${id}${url.search}`, 202);
   }
 
   return redirect(previousUrl);

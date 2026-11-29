@@ -21,8 +21,12 @@ export interface Issue {
 const DAY_IN_MS = 24 * 60 * 60 * 1000;
 const DAYS_IN_WEEK = 7;
 
-/** Midnight UTC of the current day, the boundary every due-date rule uses. */
-const startOfToday = (): number => {
+/**
+ * Midnight UTC of the current day, the boundary every due-date rule uses.
+ * Exported so the calendar highlights the same day the overdue rule measures
+ * from.
+ */
+export const startOfToday = (): number => {
   const now = new Date();
 
   return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());

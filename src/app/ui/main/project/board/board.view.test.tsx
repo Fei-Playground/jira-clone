@@ -3,10 +3,11 @@ import "@testing-library/jest-dom/vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { Category, CategoryType, categoryTypeDict } from "@domain/category";
-import { Issue } from "@domain/issue";
+import { Issue, sortByDueDate } from "@domain/issue";
 import { priorityLow } from "@domain/priority";
 import { Project } from "@domain/project";
 import { userMock1 } from "@domain/user";
+import { formatDueDate } from "@utils/due-date";
 import { BoardView } from "./board.view";
 import { ToggleDueFilters } from "./toggle-due-filter";
 
@@ -48,6 +49,7 @@ const UNDATED_IN_PROGRESS = "Undated: audit the log output";
 const OVERDUE_DONE = "Overdue: rotate the signing keys";
 
 const LATER_TODO = "Due later: archive the sprint notes";
+const LATER_STILL_TODO = "Later still: summarise the retro";
 const SOONER_TODO = "Due today: hand over the incident notes";
 const RECENT_OVERDUE_TODO = "Overdue: update the runbook";
 const OLDEST_OVERDUE_TODO = "Overdue: migrate the legacy export";
@@ -107,6 +109,13 @@ const cardNamesInColumn = (categoryName: string): string[] => {
   return Array.from(column.querySelectorAll("li p")).map(
     (name) => name.textContent ?? ""
   );
+};
+
+/** The date a card prints, reached through the issue it belongs to. */
+const dueDateElementOf = (name: string, dueDate: number): HTMLElement => {
+  const card = screen.getByText(name).closest("li") as HTMLElement;
+
+  return within(card).getByText(formatDueDate(dueDate));
 };
 
 // jsdom ships no EventSource and the board opens the issue event stream on mount.
@@ -238,6 +247,33 @@ const buildUnsortedProject = (): Project => ({
   ],
 });
 
+const OUT_OF_WINDOW_TODO = "Next week: renew the domain certificate";
+const LAST_WEEK_DAY_TODO = "In six days: file the patent renewal";
+const FIRST_WEEK_DAY_TODO = "Today: sign off the release";
+const PAST_WEEK_TODO = "Yesterday: answer the vendor";
+const NO_DATE_TODO = "No date: tidy the backlog";
+
+/**
+ * A board whose To do column brackets the seven-day window: the day before it,
+ * its first day, its last day, the day after it, and an issue with no date.
+ * The cards arrive in the opposite order to their dates, so the week filter has
+ * to order them as well as narrow them.
+ */
+const buildWeekWindowProject = (): Project => ({
+  ...buildProject(),
+  categories: [
+    buildCategory("TODO", [
+      buildIssue(OUT_OF_WINDOW_TODO, startOfToday() + 7 * DAY),
+      buildIssue(LAST_WEEK_DAY_TODO, startOfToday() + 6 * DAY),
+      buildIssue(FIRST_WEEK_DAY_TODO, startOfToday()),
+      buildIssue(PAST_WEEK_TODO, startOfToday() - DAY),
+      buildIssue(NO_DATE_TODO),
+    ]),
+    buildCategory("IN_PROGRESS", []),
+    buildCategory("DONE", []),
+  ],
+});
+
 describe("BoardView due-date filters", () => {
   it("keeps only the issues due within the week when the week toggle is on", () => {
     renderBoard();
@@ -318,5 +354,63 @@ describe("BoardView due-date filters", () => {
       SOONER_TODO,
       OLDEST_OVERDUE_TODO,
     ]);
+  });
+
+  it("covers the seven days starting today and stops at the eighth", () => {
+    renderBoard(buildWeekWindowProject());
+
+    fireEvent.click(weekToggle());
+
+    expect(cardNamesInColumn("To do")).toEqual([
+      FIRST_WEEK_DAY_TODO,
+      LAST_WEEK_DAY_TODO,
+    ]);
+    [PAST_WEEK_TODO, OUT_OF_WINDOW_TODO, NO_DATE_TODO].forEach((name) =>
+      expect(screen.queryByText(name)).toBeNull()
+    );
+    expect(
+      within(columnHeader("To do")).getByText("( 2 )")
+    ).toBeInTheDocument();
+    expect(weekToggle()).toHaveTextContent("Due this week");
+    expect(overdueToggle()).toHaveTextContent("Overdue");
+    expect(weekToggle()).toHaveAttribute("aria-pressed", "true");
+  });
+});
+
+describe("sortByDueDate", () => {
+  it("orders the dated issues soonest first and leaves the undated ones last", () => {
+    const undated = buildIssue(UNDATED_TODO);
+    const otherUndated = buildIssue(UNDATED_IN_PROGRESS);
+    const later = buildIssue(FUTURE_TODO, startOfToday() + DAY);
+    const muchLater = buildIssue(LATER_STILL_TODO, startOfToday() + 3 * DAY);
+    const sooner = buildIssue(OVERDUE_TODO, startOfToday() - DAY);
+
+    expect(
+      sortByDueDate([undated, later, sooner, otherUndated, muchLater]).map(
+        (issue) => issue.name
+      )
+    ).toEqual([
+      OVERDUE_TODO,
+      FUTURE_TODO,
+      LATER_STILL_TODO,
+      UNDATED_TODO,
+      UNDATED_IN_PROGRESS,
+    ]);
+  });
+});
+
+describe("IssueCard due-date colour", () => {
+  it("paints a date whose day has passed in the danger colour and the rest muted", () => {
+    renderBoard();
+
+    expect(dueDateElementOf(OVERDUE_TODO, startOfToday() - DAY)).toHaveClass(
+      "text-font-danger"
+    );
+    expect(dueDateElementOf(DUE_TODAY_TODO, startOfToday())).toHaveClass(
+      "text-font-subtlest"
+    );
+    expect(dueDateElementOf(FUTURE_TODO, startOfToday() + DAY)).toHaveClass(
+      "text-font-subtlest"
+    );
   });
 });

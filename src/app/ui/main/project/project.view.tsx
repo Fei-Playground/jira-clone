@@ -3,10 +3,20 @@ import { Sidebar } from "@app/ui/main/project/sidebar";
 
 const sectionTitles: Record<string, string> = {
   board: "Board",
+  calendar: "Calendar",
   analytics: "Analytics",
   backlog: "Backlog",
 };
 const defaultSection = "board";
+
+/**
+ * The issue panel opens over a section and adds its own segments to the path,
+ * so the section is the known one anywhere in the path rather than the last
+ * segment.
+ */
+const sectionOf = (pathname: string): string =>
+  pathname.split("/").find((segment) => segment in sectionTitles) ??
+  defaultSection;
 
 export const ProjectView = ({
   name,
@@ -14,7 +24,7 @@ export const ProjectView = ({
   image,
 }: Props): JSX.Element => {
   const location = useLocation();
-  const section = location.pathname.split("/").slice(-1)[0];
+  const section = sectionOf(location.pathname);
 
   const sectionTitle = sectionTitles[section] || sectionTitles[defaultSection];
 
