@@ -66,7 +66,7 @@ type LoaderData = {
 
 export const loader: LoaderFunction = async ({ request, params }) => {
   const url = new URL(request.url);
-  const sortByParam = url.searchParams.get("sortBy") as string;
+  const sortByParam = url.searchParams.get("sortBy")?.toLowerCase();
   const sortBy = isValidSort(sortByParam) ? sortByParam : DEFAULT_SORT;
   const projectId = params.projectId as ProjectId;
 

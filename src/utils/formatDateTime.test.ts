@@ -24,14 +24,14 @@ const pad = (value: number): string => String(value).padStart(2, "0");
 // "00:00".
 const expected = (timestamp: number): string => {
   const date = new Date(timestamp);
+  const day = `${pad(date.getDate())} ${SHORT_MONTHS[date.getMonth()]} ${date.getFullYear()}`;
   const time = `${pad(date.getHours())}:${pad(date.getMinutes())}`;
-  const day = `${SHORT_MONTHS[date.getMonth()]} ${pad(date.getDate())}, ${date.getFullYear()}`;
 
-  return `${time} · ${day}`;
+  return `${day} · ${time}`;
 };
 
 describe("formatDateTime", () => {
-  it("formats a timestamp as the time, a middot and the date", () => {
+  it("formats a timestamp as the date, a middot and the time", () => {
     const timestamp = new Date("2022-01-18T09:00:00Z").valueOf();
 
     expect(formatDateTime(timestamp)).toBe(expected(timestamp));
@@ -40,7 +40,7 @@ describe("formatDateTime", () => {
   it("pads the hours, the minutes and the day to two digits", () => {
     const timestamp = new Date("2022-03-05T07:05:00Z").valueOf();
 
-    expect(formatDateTime(timestamp)).toMatch(/^\d{2}:\d{2} · [A-Z][a-z]{2} \d{2}, \d{4}$/);
+    expect(formatDateTime(timestamp)).toMatch(/^\d{2} [A-Z][a-z]{2} \d{4} · \d{2}:\d{2}$/);
     expect(formatDateTime(timestamp)).toBe(expected(timestamp));
   });
 

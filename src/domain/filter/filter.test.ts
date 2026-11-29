@@ -48,18 +48,25 @@ describe("isValidSort", () => {
     }
   });
 
+  it("accepts any letter case", () => {
+    expect(isValidSort("Date")).toBe(true);
+    expect(isValidSort("PRIORITY")).toBe(true);
+    expect(isValidSort("pRiOrItY")).toBe(true);
+  });
+
   it("rejects anything that is not a sort", () => {
     expect(isValidSort("")).toBe(false);
     expect(isValidSort("name")).toBe(false);
-    expect(isValidSort("Date")).toBe(false);
+    expect(isValidSort("dates")).toBe(false);
     expect(isValidSort(" date ")).toBe(false);
   });
 
   it("returns false rather than throwing when the parameter is missing", () => {
-    // url.searchParams.get() returns string | null and route loaders cast it, so a
-    // validator can be handed a null at runtime.
+    // url.searchParams.get() returns string | null, so a validator can be handed a
+    // null at runtime.
     const missing = null as unknown as string;
 
     expect(isValidSort(missing)).toBe(false);
+    expect(isValidSort(undefined)).toBe(false);
   });
 });
