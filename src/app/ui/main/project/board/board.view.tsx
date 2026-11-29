@@ -30,6 +30,9 @@ export const BoardView = ({ project }: Props): JSX.Element => {
         <DndProvider backend={HTML5Backend}>
           <Categories categories={project.categories} />
         </DndProvider>
+        <footer className="mt-2 font-primary-light text-2xs text-font-subtlest">
+          QA footer
+        </footer>
         <Outlet />
       </div>
     </ProjectContextProvider>
