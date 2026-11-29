@@ -16,6 +16,7 @@ import { IssuePanel } from "@app/ui/main/project/board/issue-panel";
 import { EVENTS } from "@app/events";
 import { emitter } from "@app/events/emitter.server";
 import { textAreOnlySpaces } from "@utils/text-are-only-spaces";
+import { isValidDueDate } from "@utils/due-date";
 import { formatTags, formatProperties } from "@utils/meta";
 
 export const meta: MetaFunction<typeof loader> = ({ data }) => {
@@ -71,6 +72,7 @@ export const loader: LoaderFunction = async ({ params }) => {
 export type ActionData = {
   errors: {
     name?: string;
+    dueDate?: string;
   };
 };
 
@@ -88,6 +90,7 @@ export const action: ActionFunction = async ({ request, params }) => {
   if (_action === "create") {
     const name = formData.get("title") as string;
     const description = formData.get("description") as string;
+    const dueDate = (formData.get("dueDate") as string | null) || null;
     const categoryId = formData.get("status") as CategoryId;
     const priority = formData.get("priority") as PriorityId;
     const asigneeId = formData.get("asignee") as UserId;
@@ -98,6 +101,7 @@ export const action: ActionFunction = async ({ request, params }) => {
     const issueInputData: CreateIssueInputData = {
       name,
       description,
+      dueDate,
       categoryId,
       priority,
       asigneeId,
@@ -108,6 +112,13 @@ export const action: ActionFunction = async ({ request, params }) => {
     if (!name || textAreOnlySpaces(name)) {
       return json<ActionData>(
         { errors: { name: "Title is required" } },
+        { status: 400 }
+      );
+    }
+
+    if (dueDate && !isValidDueDate(dueDate)) {
+      return json<ActionData>(
+        { errors: { dueDate: "Due date is not valid" } },
         { status: 400 }
       );
     }

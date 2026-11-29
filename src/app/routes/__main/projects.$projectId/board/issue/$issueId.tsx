@@ -25,6 +25,7 @@ import { deleteComment } from "@infrastructure/db/comment";
 import { IssuePanel } from "@app/ui/main/project/board/issue-panel";
 import { Error404 } from "@app/components/error-404";
 import { textAreOnlySpaces } from "@utils/text-are-only-spaces";
+import { isValidDueDate } from "@utils/due-date";
 import { EVENTS } from "@app/events";
 import { emitter } from "@app/events/emitter.server";
 import { formatTags, formatProperties } from "@utils/meta";
@@ -76,6 +77,7 @@ type LoaderData = {
 export type ActionData = {
   errors: {
     name?: string;
+    dueDate?: string;
   };
 };
 
@@ -106,11 +108,17 @@ export const action: ActionFunction = async ({ request, params }) => {
   const sortBySeachParam = isValidSort(sortByParam)
     ? `?sortBy=${sortByParam}`
     : "";
-  const previousUrl = `/projects/${projectId}/board${sortBySeachParam}`;
+  // This route also serves the issue panel opened from the calendar page
+  const isFromCalendar = url.pathname.includes("/calendar/");
+  const sectionUrl = `/projects/${projectId}/${isFromCalendar ? "calendar" : "board"}`;
+  const previousUrl = isFromCalendar
+    ? sectionUrl
+    : `${sectionUrl}${sortBySeachParam}`;
 
   if (_action === "update") {
     const name = formData.get("title") as string;
     const description = formData.get("description") as string;
+    const dueDate = (formData.get("dueDate") as string | null) || null;
     const categoryId = formData.get("status") as CategoryId;
     const priority = formData.get("priority") as PriorityId;
     const asigneeId = formData.get("asignee") as UserId;
@@ -122,6 +130,7 @@ export const action: ActionFunction = async ({ request, params }) => {
       id,
       name,
       description,
+      dueDate,
       categoryId,
       priority,
       asigneeId,
@@ -132,6 +141,13 @@ export const action: ActionFunction = async ({ request, params }) => {
     if (!name || textAreOnlySpaces(name)) {
       return json<ActionData>(
         { errors: { name: "Title is required" } },
+        { status: 400 }
+      );
+    }
+
+    if (dueDate && !isValidDueDate(dueDate)) {
+      return json<ActionData>(
+        { errors: { dueDate: "Due date is not valid" } },
         { status: 400 }
       );
     }
@@ -152,7 +168,7 @@ export const action: ActionFunction = async ({ request, params }) => {
     if (!commentId) return null;
 
     await deleteComment(commentId);
-    return redirect(`/projects/${projectId}/board/issue/${id}`, 202);
+    return redirect(`${sectionUrl}/issue/${id}`, 202);
   }
 
   return redirect(previousUrl);

@@ -3,6 +3,7 @@ import { Sidebar } from "@app/ui/main/project/sidebar";
 
 const sectionTitles: Record<string, string> = {
   board: "Board",
+  calendar: "Calendar",
   analytics: "Analytics",
   backlog: "Backlog",
 };
@@ -14,7 +15,8 @@ export const ProjectView = ({
   image,
 }: Props): JSX.Element => {
   const location = useLocation();
-  const section = location.pathname.split("/").slice(-1)[0];
+  // /projects/:projectId/:section/...: the section stays the same while an issue panel is open
+  const section = location.pathname.split("/")[3];
 
   const sectionTitle = sectionTitles[section] || sectionTitles[defaultSection];
 

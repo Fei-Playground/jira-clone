@@ -8,6 +8,8 @@ export interface Issue {
   id: UserId;
   name: string;
   description?: string;
+  /** Calendar date in `YYYY-MM-DD` format, with no time or timezone. */
+  dueDate?: string;
   categoryType?: CategoryType;
   reporter: User;
   asignee: User;

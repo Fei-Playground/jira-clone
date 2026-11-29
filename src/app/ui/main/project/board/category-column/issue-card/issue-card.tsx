@@ -7,6 +7,7 @@ import { Issue, IssueId } from "@domain/issue";
 import { PriorityId } from "@domain/priority";
 import { TaskIcon } from "@app/components/icons";
 import { PriorityIcon } from "@app/components/priority-icon";
+import { DueDate } from "@app/components/due-date";
 import { useSortBy } from "@app/hooks/useSortBy";
 
 export interface DropItem {
@@ -57,6 +58,7 @@ export const IssueCard = ({
       <IssueCardContent
         link={issueLink}
         name={issue.name}
+        dueDate={issue.dueDate}
         priorityId={issue.priority.id}
         idPrefix={issueIdPrefix}
         isSubmitting={isSubmitting}
@@ -75,6 +77,7 @@ interface Props {
 export const IssueCardContent = ({
   link,
   name,
+  dueDate,
   priorityId,
   idPrefix,
   isSubmitting,
@@ -96,7 +99,10 @@ export const IssueCardContent = ({
               {idPrefix}
             </span>
           </span>
-          <PriorityIcon priority={priorityId} />
+          <span className="flex items-center gap-3">
+            {dueDate && <DueDate dueDate={dueDate} />}
+            <PriorityIcon priority={priorityId} />
+          </span>
         </div>
       </>
     </Link>
@@ -106,6 +112,8 @@ export const IssueCardContent = ({
 interface IssueCardContentProps {
   link: string;
   name: string;
+  /** `YYYY-MM-DD` */
+  dueDate?: string;
   priorityId: PriorityId;
   idPrefix: string;
   isSubmitting: boolean;

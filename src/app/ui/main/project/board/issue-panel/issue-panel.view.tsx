@@ -26,6 +26,7 @@ import { ViewComment } from "./comment/view-comment";
 import { SelectStatus } from "./select-status";
 import { SelectPriority } from "./select-priority";
 import { SelectAsignee } from "./select-asignee";
+import { SelectDueDate } from "./select-due-date";
 import { CreatedUpdatedAt } from "./created-updated-at";
 import { Spinner } from "./spinner";
 
@@ -200,6 +201,10 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
                     <div>
                       <p className="mb-1">Asignee</p>
                       <SelectAsignee initAsignee={issue?.asignee || user} />
+                    </div>
+                    <div>
+                      <p className="mb-1">Due date</p>
+                      <SelectDueDate initDueDate={issue?.dueDate || ""} />
                     </div>
                     <div>
                       <p className="mb-1">Reporter</p>

@@ -7,6 +7,7 @@ import { Priority } from "@domain/priority";
 import { Sort } from "@domain/filter";
 import { db } from "./db.server";
 import { dnull } from "src/utils/dnull";
+import { dueDateFromDb } from "@utils/due-date";
 
 export const getProject = async (
   projectId: ProjectId,
@@ -47,6 +48,7 @@ export const getProject = async (
               name: true,
               priority: true,
               createdAt: true,
+              dueDate: true,
               reporter: true,
               asignee: true,
             },
@@ -75,6 +77,7 @@ export const getProject = async (
       issues: category.issues.map((issue) => ({
         id: issue.id,
         name: issue.name,
+        dueDate: dueDateFromDb(issue.dueDate),
         priority: issue.priority as Priority,
         reporter: dnull(issue.reporter),
         asignee: dnull(issue.asignee),
