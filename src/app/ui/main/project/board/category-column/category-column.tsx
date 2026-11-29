@@ -5,7 +5,8 @@ import { RxValueNone } from "react-icons/rx";
 import cx from "classix";
 import { useDrop } from "react-dnd";
 import { Category } from "@domain/category";
-import { Issue, IssueId } from "@domain/issue";
+import { filterIssuesBySearch, withSortParam } from "@domain/filter";
+import { IssueId } from "@domain/issue";
 import { ScrollArea } from "@app/components/scroll-area";
 import { useProjectStore } from "@app/ui/main/project";
 import { useSortBy } from "@app/hooks/useSortBy";
@@ -25,9 +26,10 @@ export const CategoryColumn = (props: CategoryColumnProps): JSX.Element => {
   const sortBy = useSortBy();
   const { search } = useProjectStore();
   const emptyCategory = category.issues.length === 0;
-  const issueLink = sortBy
-    ? `issue/new?category=${category.type}&sortBy=${sortBy}`
-    : `issue/new?category=${category.type}`;
+  const issueLink = withSortParam(
+    `issue/new?category=${category.type}`,
+    sortBy
+  );
 
   const updateIssueOnCardDrop = (item: DropItem) => {
     if (item.categoryId === category.id) {
@@ -61,10 +63,7 @@ export const CategoryColumn = (props: CategoryColumnProps): JSX.Element => {
     [category.id]
   );
 
-  const filteredIssues = (): Issue[] =>
-    category.issues.filter((issue) => {
-      return issue.name.toLowerCase().includes(search);
-    });
+  const filteredIssues = filterIssuesBySearch(category.issues, search);
 
   useEffect(() => {
     if (fetcher.data && fetcher.data.issueId) {
@@ -128,7 +127,7 @@ export const CategoryColumn = (props: CategoryColumnProps): JSX.Element => {
               {emptyCategory ? (
                 <EmptyCategory />
               ) : (
-                filteredIssues().map((issue, index) => (
+                filteredIssues.map((issue, index) => (
                   <li key={index} className="mb-2">
                     <IssueCard
                       issue={issue}

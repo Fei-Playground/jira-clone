@@ -3,12 +3,12 @@ import * as Select from "@radix-ui/react-select";
 import { FaSortAmountDownAlt } from "react-icons/fa";
 import { HiFlag } from "react-icons/hi";
 import { BsClockHistory } from "react-icons/bs";
-import { Sort, sortList, DEFAULT_SORT } from "@domain/filter";
+import { Sort, sortList, DEFAULT_SORT, SORT_PARAM } from "@domain/filter";
 import { useSortBy } from "@app/hooks/useSortBy";
 
 export const SelectSort = (): JSX.Element => {
   const submit = useSubmit();
-  const sortBy = useSortBy() || DEFAULT_SORT;
+  const sortBy = useSortBy() ?? DEFAULT_SORT;
 
   const SortIcon = ({ sort }: { sort: Sort }): JSX.Element =>
     // prettier-ignore
@@ -17,7 +17,7 @@ export const SelectSort = (): JSX.Element => {
       : <BsClockHistory size={16} />;
 
   const handleSubmit = (value: string): void => {
-    submit({ sortBy: value });
+    submit({ [SORT_PARAM]: value });
   };
 
   return (
