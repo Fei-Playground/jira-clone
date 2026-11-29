@@ -32,10 +32,17 @@ describe("isValidSort", () => {
     expect(sorts.every((sort) => isValidSort(sort))).toBe(true);
   });
 
+  it("accepts any letter case", () => {
+    expect(isValidSort("Date")).toBe(true);
+    expect(isValidSort("PRIORITY")).toBe(true);
+    expect(isValidSort("pRiOrItY")).toBe(true);
+  });
+
   it("rejects anything that is not a sort", () => {
     expect(isValidSort("name")).toBe(false);
     expect(isValidSort("")).toBe(false);
-    expect(isValidSort("DATE")).toBe(false);
+    expect(isValidSort("dates")).toBe(false);
     expect(isValidSort("date ")).toBe(false);
+    expect(isValidSort(" date")).toBe(false);
   });
 });
