@@ -26,6 +26,7 @@ import { ViewComment } from "./comment/view-comment";
 import { SelectStatus } from "./select-status";
 import { SelectPriority } from "./select-priority";
 import { SelectAsignee } from "./select-asignee";
+import { DueDate } from "./due-date";
 import { CreatedUpdatedAt } from "./created-updated-at";
 import { Spinner } from "./spinner";
 
@@ -107,11 +108,15 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
   useEffect(() => {
     if (!isOpen) {
       setTimeout(() => {
-        const previousUrl = location.pathname.split("/issue")[0];
+        // Back to the page the panel was opened from, keeping the view it was
+        // showing: the board's sort, the calendar's month.
+        const previousUrl = `${
+          location.pathname.split("/issue")[0]
+        }${location.search}`;
         navigate(previousUrl);
       }, 300);
     }
-  }, [isOpen, navigate, location.pathname]);
+  }, [isOpen, navigate, location.pathname, location.search]);
 
   const wasSubmitting = useRef(false);
   useEffect(() => {
@@ -196,6 +201,10 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
                       <SelectPriority
                         initPriority={issue?.priority.id || "low"}
                       />
+                    </div>
+                    <div>
+                      <p className="mb-1">Due date</p>
+                      <DueDate initDueDate={issue?.dueDate} />
                     </div>
                     <div>
                       <p className="mb-1">Asignee</p>

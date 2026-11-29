@@ -156,6 +156,8 @@
 
 :root,
 .light {
+  /* Native controls, such as the issue due date picker, follow the theme */
+  color-scheme: light;
   /* Text */
   --color-font: var(--Neutral1000);
   --color-font-brand: var(--Blue700);
@@ -293,6 +295,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   /* Text */
   --color-font: var(--DarkNeutral900);
   --color-font-brand: var(--Blue400);
@@ -431,6 +434,7 @@
 }
 
 .lava {
+  color-scheme: dark;
   /* Text */
   --color-font: var(--DarkNeutral900);
   --color-font-brand: var(--Red400);
@@ -569,6 +573,7 @@
 }
 
 .lime {
+  color-scheme: dark;
   /* Text */
   --color-font: var(--DarkNeutral900);
   --color-font-brand: var(--Lime400);
@@ -707,14 +712,18 @@
 }
 
 .barbie {
+  color-scheme: light;
   /* Text */
   --color-font: var(--Teal1000);
   --color-font-brand: var(--Teal700);
   --color-font-subtle: var(--Neutral600);
-  --color-font-subtlest: var(--Neutral700);
+  /* The cards here sit on a saturated pink, where the standard neutrals for
+     quiet and for danger/warning text all measure below 4.5:1, so this theme
+     takes the next deeper step of each. */
+  --color-font-subtlest: var(--Neutral900);
   --color-font-success: var(--Green800);
-  --color-font-danger: var(--Red800);
-  --color-font-warning: var(--Orange800);
+  --color-font-danger: var(--Red900);
+  --color-font-warning: var(--Orange900);
   --color-font-info: var(--Blue800);
   --color-font-accent-blue: var(--Blue800);
   --color-font-accent-green: var(--Green800);

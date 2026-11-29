@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { NavLink } from "react-router";
-import { HiOutlineViewBoards } from "react-icons/hi";
+import { HiOutlineViewBoards, HiOutlineCalendar } from "react-icons/hi";
 import cx from "classix";
 import { RiArrowDropLeftLine } from "react-icons/ri";
 import { ImStatsDots } from "react-icons/im";
@@ -82,6 +82,11 @@ const navItems: NavItemProps[] = [
     href: "board",
     icon: <HiOutlineViewBoards size={24} />,
     name: "Board",
+  },
+  {
+    href: "calendar",
+    icon: <HiOutlineCalendar size={24} />,
+    name: "Calendar",
   },
   {
     href: "analytics",

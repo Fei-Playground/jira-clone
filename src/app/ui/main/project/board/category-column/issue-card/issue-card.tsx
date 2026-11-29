@@ -2,12 +2,14 @@ import { useEffect } from "react";
 import { Link } from "react-router";
 import cx from "classix";
 import { useDrag } from "react-dnd";
+import { MdOutlineCalendarToday } from "react-icons/md";
 import { CategoryId } from "@domain/category";
-import { Issue, IssueId } from "@domain/issue";
+import { Issue, IssueId, isDueToday, isOverdue } from "@domain/issue";
 import { PriorityId } from "@domain/priority";
 import { TaskIcon } from "@app/components/icons";
 import { PriorityIcon } from "@app/components/priority-icon";
 import { useSortBy } from "@app/hooks/useSortBy";
+import { formatDueDate } from "@utils/due-date";
 
 export interface DropItem {
   issueId: IssueId;
@@ -59,6 +61,7 @@ export const IssueCard = ({
         name={issue.name}
         priorityId={issue.priority.id}
         idPrefix={issueIdPrefix}
+        dueDate={issue.dueDate}
         isSubmitting={isSubmitting}
       />
     </div>
@@ -77,6 +80,7 @@ export const IssueCardContent = ({
   name,
   priorityId,
   idPrefix,
+  dueDate,
   isSubmitting,
 }: IssueCardContentProps): JSX.Element => (
   <div
@@ -96,7 +100,21 @@ export const IssueCardContent = ({
               {idPrefix}
             </span>
           </span>
-          <PriorityIcon priority={priorityId} />
+          <span className="flex items-center gap-2">
+            {dueDate !== undefined && (
+              <span
+                title={isDueToday(dueDate) ? formatDueDate(dueDate) : undefined}
+                className={cx(
+                  "flex items-center gap-1 text-2xs",
+                  dueDateColor(dueDate)
+                )}
+              >
+                <MdOutlineCalendarToday size={14} aria-hidden="true" />
+                {dueDateLabel(dueDate)}
+              </span>
+            )}
+            <PriorityIcon priority={priorityId} />
+          </span>
         </div>
       </>
     </Link>
@@ -108,7 +126,23 @@ interface IssueCardContentProps {
   name: string;
   priorityId: PriorityId;
   idPrefix: string;
+  dueDate?: number;
   isSubmitting: boolean;
 }
 
 export const DRAG_ISSUE_CARD = "ISSUE_CARD";
+
+/**
+ * The day itself, or "Due today" once that is today. The exact day stays on
+ * the element's title, so the shorter label never loses the date.
+ */
+const dueDateLabel = (dueDate: number): string =>
+  isDueToday(dueDate) ? "Due today" : formatDueDate(dueDate);
+
+/** Danger once the day has passed, warning on the day, muted ahead of it. */
+const dueDateColor = (dueDate: number): string => {
+  if (isOverdue(dueDate)) return "text-font-danger";
+  if (isDueToday(dueDate)) return "text-font-warning";
+
+  return "text-font-subtlest";
+};

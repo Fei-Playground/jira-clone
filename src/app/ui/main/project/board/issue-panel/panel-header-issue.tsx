@@ -11,7 +11,10 @@ export const PanelHeaderIssue = ({
   deleteDisabled,
 }: PanelHeaderIssueProps): JSX.Element => {
   const location = useLocation();
-  const previousUrl = location.pathname.split("/issue")[0];
+  // The panel's own search carries the view it was opened over — the board's
+  // sort, or the calendar's month — so the close link keeps it, as the route
+  // action does when the panel saves.
+  const previousUrl = `${location.pathname.split("/issue")[0]}${location.search}`;
 
   return (
     <div className="flex">

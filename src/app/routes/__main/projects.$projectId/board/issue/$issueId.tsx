@@ -14,7 +14,6 @@ import { CategoryId } from "@domain/category";
 import { Issue, IssueId } from "@domain/issue";
 import { Comment, CommentId } from "@domain/comment";
 import { PriorityId } from "@domain/priority";
-import { isValidSort } from "@domain/filter";
 import {
   getIssue,
   updateIssue,
@@ -25,6 +24,7 @@ import { deleteComment } from "@infrastructure/db/comment";
 import { IssuePanel } from "@app/ui/main/project/board/issue-panel";
 import { Error404 } from "@app/components/error-404";
 import { textAreOnlySpaces } from "@utils/text-are-only-spaces";
+import { parseDueDateInputValue } from "@utils/due-date";
 import { EVENTS } from "@app/events";
 import { emitter } from "@app/events/emitter.server";
 import { formatTags, formatProperties } from "@utils/meta";
@@ -98,15 +98,13 @@ export const loader: LoaderFunction = async ({ params }) => {
 
 export const action: ActionFunction = async ({ request, params }) => {
   const id = params.issueId as IssueId;
-  const projectId = params.projectId as ProjectId;
   const formData = await request.formData();
   const _action = formData.get("_action") as string;
   const url = new URL(request.url);
-  const sortByParam = url.searchParams.get("sortBy") as string;
-  const sortBySeachParam = isValidSort(sortByParam)
-    ? `?sortBy=${sortByParam}`
-    : "";
-  const previousUrl = `/projects/${projectId}/board${sortBySeachParam}`;
+  // The panel opens over the board or over the calendar, so a save goes back to
+  // whichever page it was opened from, keeping the view it was showing.
+  const origin = url.pathname.split("/issue/")[0];
+  const previousUrl = `${origin}${url.search}`;
 
   if (_action === "update") {
     const name = formData.get("title") as string;
@@ -118,6 +116,7 @@ export const action: ActionFunction = async ({ request, params }) => {
     const comments = JSON.parse(
       formData.get("comments") as string
     ) as Comment[];
+    const dueDate = parseDueDateInputValue(formData.get("dueDate") as string);
     const issueInputData: UpdateIssueInputData = {
       id,
       name,
@@ -127,6 +126,7 @@ export const action: ActionFunction = async ({ request, params }) => {
       asigneeId,
       reporterId,
       comments,
+      dueDate,
     };
 
     if (!name || textAreOnlySpaces(name)) {
@@ -152,7 +152,7 @@ export const action: ActionFunction = async ({ request, params }) => {
     if (!commentId) return null;
 
     await deleteComment(commentId);
-    return redirect(`/projects/${projectId}/board/issue/${id}`, 202);
+    return redirect(`${origin}/issue/${id}${url.search}`, 202);
   }
 
   return redirect(previousUrl);
