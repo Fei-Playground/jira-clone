@@ -4,6 +4,7 @@ import cx from "classix";
 import { useDrag } from "react-dnd";
 import { CategoryId } from "@domain/category";
 import { Issue, IssueId } from "@domain/issue";
+import { withSortParam } from "@domain/filter";
 import { PriorityId } from "@domain/priority";
 import { TaskIcon } from "@app/components/icons";
 import { PriorityIcon } from "@app/components/priority-icon";
@@ -22,9 +23,7 @@ export const IssueCard = ({
 }: Props): JSX.Element => {
   const issueIdPrefix = issue.id.split("-")[0];
   const sortBy = useSortBy();
-  const issueLink = sortBy
-    ? `issue/${issue.id}?sortBy=${sortBy}`
-    : `issue/${issue.id}`;
+  const issueLink = withSortParam(`issue/${issue.id}`, sortBy);
 
   type Collected = { isDragging: boolean };
 
