@@ -24,6 +24,18 @@ export const getLocalToday = (): string => {
 /** A due date has passed once its day is over: due today is not overdue. */
 export const isOverdue = (dueDate: string, today: string): boolean => dueDate < today;
 
+export type DueStatus = "overdue" | "today" | "upcoming";
+
+/** `today` is `null` until the browser has told us the visitor's date, so nothing is due or overdue yet. */
+export const getDueStatus = (
+  dueDate: string,
+  today: string | null
+): DueStatus => {
+  if (today === null) return "upcoming";
+  if (isOverdue(dueDate, today)) return "overdue";
+  return dueDate === today ? "today" : "upcoming";
+};
+
 const DAYS_IN_WEEK = 7;
 
 const addDays = (date: string, days: number): string => {

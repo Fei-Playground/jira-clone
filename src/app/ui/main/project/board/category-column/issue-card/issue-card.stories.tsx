@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { withRemixStub } from "@app/stories/utils";
+import { getLocalToday } from "@utils/due-date";
 import { IssueCardContent } from "./issue-card";
 
 const meta: Meta<typeof IssueCardContent> = {
@@ -56,7 +57,14 @@ type Story = StoryObj<typeof IssueCardContent>;
 export const Default: Story = {
   render: () => (
     <div className="flex flex-col gap-4">
-      {[Standard, LongName, Submitting, DueDateFuture, DueDateOverdue].map(({ args }, index) => (
+      {[
+        Standard,
+        LongName,
+        Submitting,
+        DueDateFuture,
+        DueDateToday,
+        DueDateOverdue,
+      ].map(({ args }, index) => (
         <IssueCardContent
           key={index}
           link={args?.link || "https://google.com"}
@@ -106,6 +114,17 @@ export const DueDateFuture: Story = {
     link: "https://google.com",
     name: "Issue with a due date in the future",
     dueDate: "2999-12-31",
+    priorityId: "medium",
+    idPrefix: "1234",
+    isSubmitting: false,
+  },
+};
+
+export const DueDateToday: Story = {
+  args: {
+    link: "https://google.com",
+    name: "Issue that is due today",
+    dueDate: getLocalToday(),
     priorityId: "medium",
     idPrefix: "1234",
     isSubmitting: false,

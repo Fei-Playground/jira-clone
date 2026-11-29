@@ -6,6 +6,7 @@ import {
   dueDateToDb,
   filterByDueDate,
   formatDueDate,
+  getDueStatus,
   getLocalToday,
   isDueThisWeek,
   isOverdue,
@@ -88,6 +89,32 @@ describe("isOverdue", () => {
     expect(isOverdue("2026-12-31", "2027-01-01")).toBe(true);
     expect(isOverdue("2027-01-01", "2026-12-31")).toBe(false);
     expect(isOverdue("2026-02-28", "2026-03-01")).toBe(true);
+  });
+});
+
+describe("getDueStatus", () => {
+  it("is overdue the day after the due date", () => {
+    expect(getDueStatus("2026-11-28", TODAY)).toBe("overdue");
+    expect(getDueStatus("2020-01-15", TODAY)).toBe("overdue");
+  });
+
+  it("is today only on the due date itself", () => {
+    expect(getDueStatus(TODAY, TODAY)).toBe("today");
+  });
+
+  it("is upcoming before the due date", () => {
+    expect(getDueStatus("2026-11-30", TODAY)).toBe("upcoming");
+    expect(getDueStatus("2030-06-20", TODAY)).toBe("upcoming");
+  });
+
+  it("is upcoming until today is known", () => {
+    expect(getDueStatus("2020-01-15", null)).toBe("upcoming");
+    expect(getDueStatus(TODAY, null)).toBe("upcoming");
+  });
+
+  it("tells today from overdue across a year boundary", () => {
+    expect(getDueStatus("2026-12-31", "2027-01-01")).toBe("overdue");
+    expect(getDueStatus("2027-01-01", "2027-01-01")).toBe("today");
   });
 });
 

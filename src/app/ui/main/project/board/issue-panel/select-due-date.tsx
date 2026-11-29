@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@app/components/button";
 
 export const SelectDueDate = ({ initDueDate }: Props): JSX.Element => {
   const [dueDate, setDueDate] = useState(initDueDate);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setDueDate(e.target.value);
@@ -10,11 +11,15 @@ export const SelectDueDate = ({ initDueDate }: Props): JSX.Element => {
 
   const handleClear = () => {
     setDueDate("");
+    // The Clear button disappears with the date: keep keyboard focus in the picker
+    // instead of dropping it to the page
+    inputRef.current?.focus();
   };
 
   return (
     <div className="flex items-center gap-2">
       <input
+        ref={inputRef}
         type="date"
         name="dueDate"
         aria-label="Due date"
