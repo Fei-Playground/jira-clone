@@ -64,7 +64,18 @@ const Categories = ({ categories }: CategoriesProps): JSX.Element => {
 
   const onKeyDown = useCallback(
     (e: KeyboardEvent) => {
-      if (e.shiftKey && e.key.toLowerCase() === "n") {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (isTextEntryElement(e.target)) return;
+      if (isDialogOpen()) return;
+
+      const key = e.key.toLowerCase();
+
+      if (e.shiftKey && key === "n") {
+        e.preventDefault();
+        navigate("issue/new");
+      }
+
+      if (key === "c") {
         e.preventDefault();
         navigate("issue/new");
       }
@@ -86,7 +97,7 @@ const Categories = ({ categories }: CategoriesProps): JSX.Element => {
   return (
     <section className="mt-12 flex h-full flex-col">
       <span className="mb-2 block justify-self-end font-primary-light text-2xs text-font-subtlest">
-        Press <Kbd>Shift</Kbd> + <Kbd>N</Kbd> to create a new issue
+        Press <Kbd>C</Kbd> or <Kbd>Shift</Kbd> + <Kbd>N</Kbd> to create a new issue
       </span>
       <div className="flex h-full gap-3">
         {categories.map((category) => (
@@ -107,3 +118,15 @@ const Categories = ({ categories }: CategoriesProps): JSX.Element => {
 interface CategoriesProps {
   categories: Category[];
 }
+
+// Shortcuts only fire on the board itself: not while typing in a field, and not
+// while the issue panel is open on top of it.
+const isTextEntryElement = (target: EventTarget | null): boolean => {
+  if (!(target instanceof HTMLElement)) return false;
+  if (target.isContentEditable) return true;
+
+  return ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName);
+};
+
+const isDialogOpen = (): boolean =>
+  document.querySelector('[role="dialog"]') !== null;

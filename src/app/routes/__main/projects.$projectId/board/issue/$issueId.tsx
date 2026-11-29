@@ -179,7 +179,7 @@ export function CatchBoundary() {
           <Dialog.Content
             onPointerDownOutside={handleProgrammaticNavigation}
             className={cx(
-              "bg-background-surface relative z-50 flex rounded-md px-20 py-12 shadow-lg flex-center",
+              "relative z-50 flex rounded-md bg-elevation-surface px-20 py-12 shadow-lg flex-center",
               "duration-300 radix-state-open:animate-slide-up"
             )}
           >

@@ -35,12 +35,9 @@ export const SelectStatus = ({ initStatus }: Props): JSX.Element => {
         aria-label="Open status select"
         className={cx(
           "!text-font-inverse hover:!opacity-80",
-          selectedStatus === "TODO" &&
-            "hover:bg-background-accent-grey-bolder-hovered !bg-background-accent-grey-bolder",
-          selectedStatus === "IN_PROGRESS" &&
-            "hover:bg-background-accent-blue-bolder-hovered !bg-background-accent-blue-bolder",
-          selectedStatus === "DONE" &&
-            "hover:bg-background-accent-green-bolder-hovered !bg-background-accent-green-bolder"
+          selectedStatus === "TODO" && "!bg-background-accent-grey-bolder",
+          selectedStatus === "IN_PROGRESS" && "!bg-background-accent-blue-bolder",
+          selectedStatus === "DONE" && "!bg-background-accent-green-bolder"
         )}
       >
         <Select.Value className="pt-1" />

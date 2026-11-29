@@ -12,6 +12,8 @@ export interface Issue {
   reporter: User;
   asignee: User;
   comments: Comment[];
+  // Board cards show the comment count without loading the comments themselves
+  commentCount: number;
   priority: Priority;
   createdAt: number;
   updatedAt: number;
