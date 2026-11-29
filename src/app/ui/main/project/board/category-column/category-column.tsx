@@ -9,6 +9,7 @@ import { Issue, IssueId } from "@domain/issue";
 import { ScrollArea } from "@app/components/scroll-area";
 import { useProjectStore } from "@app/ui/main/project";
 import { useSortBy } from "@app/hooks/useSortBy";
+import { BOARD_COLUMN_ATTRIBUTE } from "@app/hooks/useBoardKeyboardNavigation";
 import { IssueCard, DropItem, DRAG_ISSUE_CARD } from "./issue-card";
 
 export const CategoryColumn = (props: CategoryColumnProps): JSX.Element => {
@@ -114,7 +115,7 @@ export const CategoryColumn = (props: CategoryColumnProps): JSX.Element => {
         </span>
         <Link
           to={issueLink}
-          className="text-font-subtlest/60 flex cursor-pointer rounded border-none p-1 hover:bg-background-neutral"
+          className="flex cursor-pointer rounded border-none p-1 text-font-subtlest hover:bg-background-neutral"
           aria-label={`Add new ${category.name} issue`}
         >
           <AiOutlinePlus size={24} />
@@ -124,7 +125,11 @@ export const CategoryColumn = (props: CategoryColumnProps): JSX.Element => {
       <div ref={columnRef} className="h-full">
         <div style={{ height: `${columnHeight}px` }}>
           <ScrollArea>
-            <ul className="mt-1 max-w-[260px] px-3 pb-1">
+            <ul
+              className="mt-1 max-w-[260px] px-3 pb-1"
+              aria-label={category.name}
+              {...{ [BOARD_COLUMN_ATTRIBUTE]: category.id }}
+            >
               {emptyCategory ? (
                 <EmptyCategory />
               ) : (

@@ -51,12 +51,13 @@ export const EditBox = ({
         value={message}
         setValue={setMessage}
         placeholder={placeholder}
+        ariaLabel="Comment"
         onFocus={onFocus}
         autofocus={autofocus}
         textareaClassName={cx(
           "min-h-[80px] bg-background-input font-primary-light leading-6 outline outline-2 outline-border-input focus:outline-border-brand",
           isError &&
-            "!outline-2 !outline-border-danger placeholder:text-font-danger placeholder:text-opacity-70"
+            "!outline-2 !outline-border-danger placeholder:text-font-danger"
         )}
       />
       <div

@@ -104,7 +104,7 @@ export const SelctTheme = (): JSX.Element => {
                 key={value}
                 value={value}
                 className={cx(
-                  "group flex gap-4 rounded px-2 pb-2 pt-1 outline outline-2 hover:outline-border-brand",
+                  "group flex gap-4 rounded px-2 pb-2 pt-1 outline outline-2 hover:outline-border-brand data-[highlighted]:outline-border-brand",
                   value === currentValue
                     ? "bg-background-brand-subtlest text-font-brand outline-border-brand"
                     : "outline-transparent"
@@ -129,7 +129,7 @@ export const SelctTheme = (): JSX.Element => {
                   <span className="text-sm">{label}</span>
                   <img
                     src={image}
-                    alt={`${label} theme`}
+                    alt=""
                     className="h-[100px] w-[180px] rounded border-2 border-border-disabled object-cover"
                   />
                 </div>

@@ -8,6 +8,10 @@ import { Category } from "@domain/category";
 import { IssueId } from "@domain/issue";
 import { Search } from "@app/ui/main/project/board/search";
 import { Kbd } from "@app/components/kbd-placeholder";
+import {
+  BOARD_ATTRIBUTE,
+  useBoardKeyboardNavigation,
+} from "@app/hooks/useBoardKeyboardNavigation";
 import { UserAvatarList } from "./avatar-list";
 import { SelectSort } from "./select-sort";
 import { CategoryColumn } from "./category-column";
@@ -46,6 +50,7 @@ const Categories = ({ categories }: CategoriesProps): JSX.Element => {
   const [prevCategories, setPrevCategories] = useState(categories);
   const { revalidate } = useRevalidator();
   const navigate = useNavigate();
+  const handleArrowNavigation = useBoardKeyboardNavigation();
 
   // Reset optimistic submissions when the categories data changes
   if (categories !== prevCategories) {
@@ -88,7 +93,11 @@ const Categories = ({ categories }: CategoriesProps): JSX.Element => {
       <span className="mb-2 block justify-self-end font-primary-light text-2xs text-font-subtlest">
         Press <Kbd>Shift</Kbd> + <Kbd>N</Kbd> to create a new issue
       </span>
-      <div className="flex h-full gap-3">
+      <div
+        className="flex h-full gap-3"
+        {...{ [BOARD_ATTRIBUTE]: true }}
+        onKeyDown={handleArrowNavigation}
+      >
         {categories.map((category) => (
           <CategoryColumn
             key={category.id}

@@ -20,6 +20,7 @@ import { Button } from "@app/components/button";
 import { Title } from "@app/components/title";
 import { Description } from "@app/components/description";
 import { Kbd } from "@app/components/kbd-placeholder";
+import { useReturnFocus } from "@app/hooks/useReturnFocus";
 import { PanelHeaderIssue } from "./panel-header-issue";
 import { CreateComment } from "./comment/create-comment";
 import { ViewComment } from "./comment/view-comment";
@@ -44,6 +45,7 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
   const transition = useNavigation();
   const location = useLocation();
   const navigate = useNavigate();
+  useReturnFocus(isOpen);
   const initStatus = (params[0].get("category") as CategoryType) || "TODO";
   const userIsNotReporter = user.id !== reporter.id;
 
@@ -151,20 +153,23 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
               <Form method="post" onSubmit={handleFormSumbit} ref={formRef}>
                 <div className="grid grid-cols-5 gap-16">
                   <section className="col-span-3">
+                    <Dialog.Title className="sr-only">
+                      {issue ? `Issue ${issue.id}` : "Create new issue"}
+                    </Dialog.Title>
                     <div className="my-5 -ml-3 mb-6">
-                      <Dialog.Title asChild>
-                        <Title
-                          initTitle={issue?.name || ""}
-                          readOnly={userIsNotReporter}
-                          error={actionData?.errors?.name}
-                        />
-                      </Dialog.Title>
+                      <Title
+                        initTitle={issue?.name || ""}
+                        readOnly={userIsNotReporter}
+                        error={actionData?.errors?.name}
+                        ariaLabel="Issue title"
+                      />
                     </div>
                     <p className="font-primary-black text-font">Description</p>
                     <div className="-ml-3 mb-6">
                       <Description
                         initDescription={issue?.description || ""}
                         readOnly={userIsNotReporter}
+                        ariaLabel="Issue description"
                       />
                     </div>
                     <div>
@@ -219,7 +224,7 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
                   </section>
                 </div>
                 <div className="mt-6 grid grid-cols-3 items-end">
-                  <span className="font-primary-light text-2xs text-font-subtlest text-opacity-80">
+                  <span className="font-primary-light text-2xs text-font-subtlest">
                     Press <Kbd>Shift</Kbd> + <Kbd>S</Kbd> to accept
                   </span>
                   <div className="flex justify-center">
@@ -240,7 +245,7 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
                       )}
                     </Button>
                   </div>
-                  <span className="justify-self-end font-primary-light text-2xs text-font-subtlest text-opacity-80">
+                  <span className="justify-self-end font-primary-light text-2xs text-font-subtlest">
                     Press <Kbd>Esc</Kbd> to close
                   </span>
                 </div>

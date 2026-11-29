@@ -39,7 +39,7 @@ export const SelectSort = (): JSX.Element => {
               <Select.Item
                 key={index}
                 value={sort.id}
-                className="flex cursor-pointer items-center justify-start gap-2 rounded border-none px-2 py-2 text-xs uppercase leading-none text-font-brand outline-none hover:bg-background-brand-subtlest-hovered focus:bg-background-brand-subtlest-hovered active:bg-background-brand-subtlest-pressed"
+                className="flex cursor-pointer items-center justify-start gap-2 rounded border-none px-2 py-2 text-xs uppercase leading-none text-font-brand outline-none hover:bg-background-brand-subtlest-hovered data-[highlighted]:bg-background-brand-subtlest-hovered active:bg-background-brand-subtlest-pressed"
               >
                 <SortIcon sort={sort.id} />
                 <Select.ItemText>{sort.label}</Select.ItemText>

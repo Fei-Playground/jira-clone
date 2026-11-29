@@ -8,6 +8,7 @@ import { PriorityId } from "@domain/priority";
 import { TaskIcon } from "@app/components/icons";
 import { PriorityIcon } from "@app/components/priority-icon";
 import { useSortBy } from "@app/hooks/useSortBy";
+import { BOARD_CARD_ATTRIBUTE } from "@app/hooks/useBoardKeyboardNavigation";
 
 export interface DropItem {
   issueId: IssueId;
@@ -82,11 +83,11 @@ export const IssueCardContent = ({
   <div
     style={{ minWidth: "200px" }}
     className={cx(
-      "flex w-full cursor-pointer flex-col rounded border-none bg-elevation-surface-raised p-3 text-left shadow-xs duration-200 ease-in-out hover:bg-elevation-surface-raised-hovered active:bg-elevation-surface-raised-pressed",
+      "flex w-full cursor-pointer flex-col rounded border-none bg-elevation-surface-raised text-left shadow-xs duration-200 ease-in-out hover:bg-elevation-surface-raised-hovered active:bg-elevation-surface-raised-pressed",
       isSubmitting && "opacity-50"
     )}
   >
-    <Link to={link}>
+    <Link to={link} className="block rounded p-3" {...{ [BOARD_CARD_ATTRIBUTE]: true }}>
       <>
         <p className="line-clamp-2 min-h-[48px] w-full text-font">{name}</p>
         <div className="flex items-center justify-between pt-4">

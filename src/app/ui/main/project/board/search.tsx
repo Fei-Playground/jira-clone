@@ -27,6 +27,7 @@ export const Search = (): JSX.Element => {
         name="search"
         value={search}
         placeholder="Filter issues"
+        aria-label="Filter issues"
         onChange={handleChange}
         className={cx(
           "h-[40px] w-[120px] rounded border-none bg-background-input py-2 hover:bg-background-input-hovered",
