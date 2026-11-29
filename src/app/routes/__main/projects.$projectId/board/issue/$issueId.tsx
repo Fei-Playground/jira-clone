@@ -25,6 +25,7 @@ import { deleteComment } from "@infrastructure/db/comment";
 import { IssuePanel } from "@app/ui/main/project/board/issue-panel";
 import { Error404 } from "@app/components/error-404";
 import { textAreOnlySpaces } from "@utils/text-are-only-spaces";
+import { parseDueDateInputValue } from "@utils/due-date";
 import { EVENTS } from "@app/events";
 import { emitter } from "@app/events/emitter.server";
 import { formatTags, formatProperties } from "@utils/meta";
@@ -118,6 +119,7 @@ export const action: ActionFunction = async ({ request, params }) => {
     const comments = JSON.parse(
       formData.get("comments") as string
     ) as Comment[];
+    const dueDate = parseDueDateInputValue(formData.get("dueDate") as string);
     const issueInputData: UpdateIssueInputData = {
       id,
       name,
@@ -127,6 +129,7 @@ export const action: ActionFunction = async ({ request, params }) => {
       asigneeId,
       reporterId,
       comments,
+      dueDate,
     };
 
     if (!name || textAreOnlySpaces(name)) {

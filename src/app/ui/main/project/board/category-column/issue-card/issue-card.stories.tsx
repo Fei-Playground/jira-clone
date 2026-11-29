@@ -63,6 +63,7 @@ export const Default: Story = {
           name={args?.name || "Issue name"}
           priorityId={args?.priorityId || "low"}
           idPrefix={args?.idPrefix || "1234"}
+          dueDate={args?.dueDate}
           isSubmitting={args?.isSubmitting || false}
         />
       ))}
@@ -76,6 +77,7 @@ export const Standard: Story = {
     name: "Issue 1",
     priorityId: "high",
     idPrefix: "1234",
+    dueDate: new Date("2022-02-18").valueOf(),
     isSubmitting: false,
   },
 };

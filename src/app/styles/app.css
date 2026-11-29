@@ -156,6 +156,8 @@
 
 :root,
 .light {
+  /* Native controls, such as the issue due date picker, follow the theme */
+  color-scheme: light;
   /* Text */
   --color-font: var(--Neutral1000);
   --color-font-brand: var(--Blue700);
@@ -293,6 +295,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   /* Text */
   --color-font: var(--DarkNeutral900);
   --color-font-brand: var(--Blue400);
@@ -431,6 +434,7 @@
 }
 
 .lava {
+  color-scheme: dark;
   /* Text */
   --color-font: var(--DarkNeutral900);
   --color-font-brand: var(--Red400);
@@ -569,6 +573,7 @@
 }
 
 .lime {
+  color-scheme: dark;
   /* Text */
   --color-font: var(--DarkNeutral900);
   --color-font-brand: var(--Lime400);
@@ -707,6 +712,7 @@
 }
 
 .barbie {
+  color-scheme: light;
   /* Text */
   --color-font: var(--Teal1000);
   --color-font-brand: var(--Teal700);

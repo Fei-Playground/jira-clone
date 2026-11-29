@@ -16,6 +16,7 @@ import { IssuePanel } from "@app/ui/main/project/board/issue-panel";
 import { EVENTS } from "@app/events";
 import { emitter } from "@app/events/emitter.server";
 import { textAreOnlySpaces } from "@utils/text-are-only-spaces";
+import { parseDueDateInputValue } from "@utils/due-date";
 import { formatTags, formatProperties } from "@utils/meta";
 
 export const meta: MetaFunction<typeof loader> = ({ data }) => {
@@ -95,6 +96,7 @@ export const action: ActionFunction = async ({ request, params }) => {
     const comments = JSON.parse(
       formData.get("comments") as string
     ) as Comment[];
+    const dueDate = parseDueDateInputValue(formData.get("dueDate") as string);
     const issueInputData: CreateIssueInputData = {
       name,
       description,
@@ -103,6 +105,7 @@ export const action: ActionFunction = async ({ request, params }) => {
       asigneeId,
       reporterId,
       comments,
+      dueDate,
     };
 
     if (!name || textAreOnlySpaces(name)) {
