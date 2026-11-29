@@ -156,6 +156,10 @@
 
 :root,
 .light {
+  /* Tells the browser to paint native parts (scrollbars, form controls,
+     the canvas) for a light surface, so they follow the theme too */
+  color-scheme: light;
+
   /* Text */
   --color-font: var(--Neutral1000);
   --color-font-brand: var(--Blue700);
@@ -293,6 +297,10 @@
 }
 
 .dark {
+  /* Tells the browser to paint native parts (scrollbars, form controls,
+     the canvas) for a dark surface, so they follow the theme too */
+  color-scheme: dark;
+
   /* Text */
   --color-font: var(--DarkNeutral900);
   --color-font-brand: var(--Blue400);
@@ -431,6 +439,8 @@
 }
 
 .lava {
+  color-scheme: dark;
+
   /* Text */
   --color-font: var(--DarkNeutral900);
   --color-font-brand: var(--Red400);
@@ -569,6 +579,8 @@
 }
 
 .lime {
+  color-scheme: dark;
+
   /* Text */
   --color-font: var(--DarkNeutral900);
   --color-font-brand: var(--Lime400);
@@ -707,6 +719,8 @@
 }
 
 .barbie {
+  color-scheme: light;
+
   /* Text */
   --color-font: var(--Teal1000);
   --color-font-brand: var(--Teal700);
