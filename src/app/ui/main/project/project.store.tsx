@@ -13,6 +13,8 @@ interface ProjectStore {
   setSearch: Dispatch<SetStateAction<string>>;
   showOverdueOnly: boolean;
   setShowOverdueOnly: Dispatch<SetStateAction<boolean>>;
+  showDueThisWeek: boolean;
+  setShowDueThisWeek: Dispatch<SetStateAction<boolean>>;
 }
 
 const ProjectContext = createContext<ProjectStore | undefined>(undefined);
@@ -26,10 +28,19 @@ export const ProjectContextProvider = ({
 }): JSX.Element => {
   const [search, setSearch] = useState("");
   const [showOverdueOnly, setShowOverdueOnly] = useState(false);
+  const [showDueThisWeek, setShowDueThisWeek] = useState(false);
 
   return (
     <ProjectContext.Provider
-      value={{ project, search, setSearch, showOverdueOnly, setShowOverdueOnly }}
+      value={{
+        project,
+        search,
+        setSearch,
+        showOverdueOnly,
+        setShowOverdueOnly,
+        showDueThisWeek,
+        setShowDueThisWeek,
+      }}
     >
       {children}
     </ProjectContext.Provider>

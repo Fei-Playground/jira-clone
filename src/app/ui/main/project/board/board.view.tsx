@@ -11,6 +11,7 @@ import { Kbd } from "@app/components/kbd-placeholder";
 import { UserAvatarList } from "./avatar-list";
 import { SelectSort } from "./select-sort";
 import { OverdueToggle } from "./overdue-toggle";
+import { DueThisWeekToggle } from "./due-this-week-toggle";
 import { CategoryColumn } from "./category-column";
 import { ProjectContextProvider } from "../project.store";
 import { EVENTS } from "@app/events";
@@ -29,6 +30,9 @@ export const BoardView = ({ project }: Props): JSX.Element => {
           </div>
           <div className="ml-3 inline">
             <OverdueToggle />
+          </div>
+          <div className="ml-3 inline">
+            <DueThisWeekToggle />
           </div>
         </section>
         <DndProvider backend={HTML5Backend}>

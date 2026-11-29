@@ -10,7 +10,7 @@ import { ScrollArea } from "@app/components/scroll-area";
 import { useProjectStore } from "@app/ui/main/project";
 import { useSortBy } from "@app/hooks/useSortBy";
 import { useToday } from "@app/hooks/useToday";
-import { isOverdue } from "@utils/due-date";
+import { isOverdue, isDueThisWeek, compareDueDates } from "@utils/due-date";
 import { IssueCard, DropItem, DRAG_ISSUE_CARD } from "./issue-card";
 
 export const CategoryColumn = (props: CategoryColumnProps): JSX.Element => {
@@ -26,7 +26,7 @@ export const CategoryColumn = (props: CategoryColumnProps): JSX.Element => {
   const fetcher = useFetcher();
   const sortBy = useSortBy();
   const today = useToday();
-  const { search, showOverdueOnly } = useProjectStore();
+  const { search, showOverdueOnly, showDueThisWeek } = useProjectStore();
   const emptyCategory = category.issues.length === 0;
   const issueLink = sortBy
     ? `issue/new?category=${category.type}&sortBy=${sortBy}`
@@ -64,15 +64,31 @@ export const CategoryColumn = (props: CategoryColumnProps): JSX.Element => {
     [category.id]
   );
 
-  const filteredIssues = (): Issue[] =>
-    category.issues.filter((issue) => {
-      const matchesSearch = issue.name.toLowerCase().includes(search);
-      const matchesOverdue =
-        !showOverdueOnly ||
-        (!!issue.dueDate && today !== null && isOverdue(issue.dueDate, today));
+  // With both toggles on, an issue passes if it matches either one:
+  // an overdue date and a date within this week can never be the same date.
+  const matchesDueFilters = (issue: Issue): boolean => {
+    if (!showOverdueOnly && !showDueThisWeek) return true;
+    if (!issue.dueDate || today === null) return false;
 
-      return matchesSearch && matchesOverdue;
-    });
+    return (
+      (showOverdueOnly && isOverdue(issue.dueDate, today)) ||
+      (showDueThisWeek && isDueThisWeek(issue.dueDate, today))
+    );
+  };
+
+  const filteredIssues = (): Issue[] => {
+    const issues = category.issues.filter(
+      (issue) =>
+        issue.name.toLowerCase().includes(search) && matchesDueFilters(issue)
+    );
+
+    // Either toggle on: soonest due date first (every issue left has a due date)
+    if (showOverdueOnly || showDueThisWeek) {
+      issues.sort((a, b) => compareDueDates(a.dueDate ?? "", b.dueDate ?? ""));
+    }
+
+    return issues;
+  };
 
   const visibleIssues = filteredIssues();
 

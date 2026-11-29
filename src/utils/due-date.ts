@@ -24,6 +24,21 @@ export const getLocalToday = (): string => {
 /** A due date has passed once its day is over: due today is not overdue. */
 export const isOverdue = (dueDate: string, today: string): boolean => dueDate < today;
 
+const DAYS_IN_WEEK = 7;
+
+const addDays = (date: string, days: number): string => {
+  const result = new Date(`${date}T00:00:00.000Z`);
+  result.setUTCDate(result.getUTCDate() + days);
+  return result.toISOString().slice(0, 10);
+};
+
+/** "This week" is a rolling window: today and the next 6 days, so it needs no locale-specific week start. */
+export const isDueThisWeek = (dueDate: string, today: string): boolean =>
+  dueDate >= today && dueDate <= addDays(today, DAYS_IN_WEEK - 1);
+
+/** Sorts due dates soonest first (`YYYY-MM-DD` strings sort chronologically). */
+export const compareDueDates = (a: string, b: string): number => a.localeCompare(b);
+
 export const formatDueDate = (dueDate: string): string => {
   const [year, month, day] = dueDate.split("-").map(Number);
   return new Date(year, month - 1, day).toLocaleDateString("en-US", {
