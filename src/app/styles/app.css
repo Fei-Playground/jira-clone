@@ -717,10 +717,11 @@
   --color-font: var(--Teal1000);
   --color-font-brand: var(--Teal700);
   --color-font-subtle: var(--Neutral600);
-  --color-font-subtlest: var(--Neutral700);
+  /* The cards here sit on a saturated pink, where the standard neutrals for
+     quiet and for danger/warning text all measure below 4.5:1, so this theme
+     takes the next deeper step of each. */
+  --color-font-subtlest: var(--Neutral900);
   --color-font-success: var(--Green800);
-  /* The cards here sit on a saturated pink, so danger and warning need the
-     next deeper step of their ramp to stay readable on it. */
   --color-font-danger: var(--Red900);
   --color-font-warning: var(--Orange900);
   --color-font-info: var(--Blue800);
