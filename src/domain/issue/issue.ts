@@ -12,6 +12,8 @@ export interface Issue {
   reporter: User;
   asignee: User;
   comments: Comment[];
+  /** Total comments, for views that don't load the full comment list (e.g. the board). */
+  commentCount?: number;
   priority: Priority;
   createdAt: number;
   updatedAt: number;

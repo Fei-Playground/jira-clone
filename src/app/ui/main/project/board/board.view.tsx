@@ -67,6 +67,20 @@ const Categories = ({ categories }: CategoriesProps): JSX.Element => {
       if (e.shiftKey && e.key.toLowerCase() === "n") {
         e.preventDefault();
         navigate("issue/new");
+        return;
+      }
+
+      // Plain "c" opens the create-issue dialog, unless the user is typing
+      const isPlainC =
+        e.key.toLowerCase() === "c" &&
+        !e.shiftKey &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        !e.repeat;
+      if (isPlainC && !e.defaultPrevented && !isTypingTarget(e.target)) {
+        e.preventDefault();
+        navigate("issue/new");
       }
     },
     [navigate]
@@ -86,7 +100,8 @@ const Categories = ({ categories }: CategoriesProps): JSX.Element => {
   return (
     <section className="mt-12 flex h-full flex-col">
       <span className="mb-2 block justify-self-end font-primary-light text-2xs text-font-subtlest">
-        Press <Kbd>Shift</Kbd> + <Kbd>N</Kbd> to create a new issue
+        Press <Kbd>C</Kbd> or <Kbd>Shift</Kbd> + <Kbd>N</Kbd> to create a new
+        issue
       </span>
       <div className="flex h-full gap-3">
         {categories.map((category) => (
@@ -103,6 +118,13 @@ const Categories = ({ categories }: CategoriesProps): JSX.Element => {
     </section>
   );
 };
+
+const TYPING_TARGET_SELECTOR =
+  'input, textarea, select, [contenteditable=""], [contenteditable="true"], [role="textbox"], [role="listbox"], [role="menu"], [role="dialog"], [role="alertdialog"]';
+
+/** True when the key event comes from a text field, an open menu or an open dialog. */
+const isTypingTarget = (target: EventTarget | null): boolean =>
+  target instanceof Element && target.closest(TYPING_TARGET_SELECTOR) !== null;
 
 interface CategoriesProps {
   categories: Category[];
