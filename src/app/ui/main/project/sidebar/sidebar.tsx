@@ -20,7 +20,9 @@ export const Sidebar = (props: Props): JSX.Element => {
       <div
         className={cx(
           "flex h-full max-w-0 flex-col whitespace-nowrap bg-elevation-surface-sunken opacity-0 duration-300 ease-out",
-          isOpen && "w-[240px] max-w-[240px] whitespace-normal opacity-100"
+          isOpen
+            ? "visible w-[240px] max-w-[240px] whitespace-normal opacity-100"
+            : "invisible"
         )}
       >
         <section className="flex w-full items-start px-5 py-6">
@@ -107,9 +109,17 @@ const navItems: NavItemProps[] = [
 ];
 
 const NavItem = ({ href, icon, name, disabled }: NavItemProps): JSX.Element => {
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    // A disabled item stays focusable so it is still discoverable, but it
+    // must not navigate anywhere.
+    if (disabled) e.preventDefault();
+  };
+
   return (
     <NavLink
       to={disabled ? "#" : href}
+      aria-disabled={disabled}
+      onClick={handleClick}
       className={({ isActive }) =>
         cx(
           "group flex w-full cursor-pointer items-center gap-4 rounded border-none p-2 text-sm",

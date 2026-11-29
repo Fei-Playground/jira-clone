@@ -11,6 +11,7 @@ export const Title = ({
   maxLength = DEFAULT_MAX_LENGTH,
   error,
   placeholder = "Write the title",
+  ariaLabel = "Title",
 }: TitleProps): JSX.Element => {
   const [title, setTitle] = useState<string>(initTitle);
   const [isFocus, setIsFocus] = useState<boolean>(true);
@@ -38,6 +39,7 @@ export const Title = ({
         value={title}
         setValue={updateTitle}
         placeholder={placeholder}
+        ariaLabel={ariaLabel}
         readOnly={readOnly}
         onFocus={onFocus}
         onBlur={onBlur}
@@ -73,4 +75,5 @@ interface TitleProps {
   maxLength?: number;
   error?: string;
   placeholder?: string;
+  ariaLabel?: string;
 }

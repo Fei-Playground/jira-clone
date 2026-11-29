@@ -13,6 +13,7 @@ import { Button } from "@app/components/button";
 import { Title } from "@app/components/title";
 import { Description } from "@app/components/description";
 import { Kbd } from "@app/components/kbd-placeholder";
+import { useReturnFocus } from "@app/hooks/useReturnFocus";
 import { CreateProjectPanelHeader } from "./create-project-panel-header";
 
 export const CreateProjectPanelView = ({
@@ -28,6 +29,7 @@ export const CreateProjectPanelView = ({
   const navigate = useNavigate();
   const actionData = useActionData() as ProjectActionData;
   const { user: loggedUser } = useUserStore();
+  useReturnFocus(isOpen);
 
   const postData = useCallback(
     (formTarget: HTMLFormElement) => {
@@ -105,16 +107,23 @@ export const CreateProjectPanelView = ({
               />
               <Form method="post" ref={formRef}>
                 <div className="mb-6">
-                  <Dialog.Title className="-ml-3 mb-8 mt-5">
+                  <Dialog.Title className="sr-only">
+                    {project ? `Project ${project.name}` : "Create new project"}
+                  </Dialog.Title>
+                  <div className="-ml-3 mb-8 mt-5">
                     <Title
                       initTitle={project?.name || ""}
                       maxLength={30}
                       error={actionData?.errors?.name}
+                      ariaLabel="Project name"
                     />
-                  </Dialog.Title>
+                  </div>
                   <p className="font-primary-black">Description</p>
                   <div className="-ml-3 mb-5">
-                    <Description initDescription={project?.description || ""} />
+                    <Description
+                      initDescription={project?.description || ""}
+                      ariaLabel="Project description"
+                    />
                   </div>
                   <ul className="space-y-1.5">
                     {users.map((user) => (
@@ -150,7 +159,7 @@ export const CreateProjectPanelView = ({
                   </ul>
                 </div>
                 <div className="mt-6 grid grid-cols-3 items-end justify-center">
-                  <span className="font-primary-light text-2xs text-font-subtlest text-opacity-80">
+                  <span className="font-primary-light text-2xs text-font-subtlest">
                     Press <Kbd>Shift</Kbd> + <Kbd>S</Kbd> to accept
                   </span>
                   <div className="flex justify-center">
@@ -173,7 +182,7 @@ export const CreateProjectPanelView = ({
                       )}
                     </Button>
                   </div>
-                  <span className="justify-self-end font-primary-light text-2xs text-font-subtlest text-opacity-80">
+                  <span className="justify-self-end font-primary-light text-2xs text-font-subtlest">
                     Press <Kbd>Esc</Kbd> to close
                   </span>
                 </div>

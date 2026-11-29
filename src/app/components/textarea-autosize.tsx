@@ -12,6 +12,7 @@ export const TextareaAutosize = (props: TitleProps): JSX.Element => {
     textareaClassName,
     onFocus,
     onBlur,
+    ariaLabel,
   } = props;
 
   const [textareaHeight, setTextareaHeight] = useState<number>(40);
@@ -52,6 +53,7 @@ export const TextareaAutosize = (props: TitleProps): JSX.Element => {
         onChange={handleTitleChange}
         placeholder={placeholder}
         readOnly={readOnly}
+        aria-label={ariaLabel}
         onFocus={handleOnFocus}
         onBlur={onBlur}
         style={{ height: `${textareaHeight}px` }}
@@ -59,6 +61,7 @@ export const TextareaAutosize = (props: TitleProps): JSX.Element => {
       />
       <p
         ref={textareaRef}
+        aria-hidden="true"
         className={cx(
           "absolute left-0 top-0 -z-10 box-border overflow-y-hidden p-3 opacity-0",
           textareaClassName
@@ -78,6 +81,7 @@ interface TitleProps {
   autofocus?: boolean;
   readOnly?: boolean;
   textareaClassName?: string;
+  ariaLabel?: string;
   onFocus?: () => void;
   onBlur?: () => void;
 }

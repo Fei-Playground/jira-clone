@@ -4,6 +4,7 @@ import { TextareaAutosize } from "@app/components/textarea-autosize";
 export const Description = ({
   initDescription = "",
   readOnly,
+  ariaLabel = "Description",
 }: DescriptionProps): JSX.Element => {
   const [description, setDescription] = useState<string>(initDescription);
 
@@ -18,6 +19,7 @@ export const Description = ({
         value={description}
         setValue={updateDescription}
         placeholder="Add a description"
+        ariaLabel={ariaLabel}
         readOnly={readOnly}
       />
     </div>
@@ -27,4 +29,5 @@ export const Description = ({
 interface DescriptionProps {
   initDescription?: string;
   readOnly?: boolean;
+  ariaLabel?: string;
 }
