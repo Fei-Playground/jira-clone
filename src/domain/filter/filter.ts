@@ -21,5 +21,5 @@ export const sortList: SortList = (Object.entries(sortDict) as [Sort, string][])
   })
 );
 
-export const isValidSort = (sort: string): sort is Sort =>
-  sorts.includes(sort.toLowerCase() as Sort);
+export const isValidSort = (sort: string | null | undefined): sort is Sort =>
+  typeof sort === "string" && sorts.includes(sort.toLowerCase() as Sort);

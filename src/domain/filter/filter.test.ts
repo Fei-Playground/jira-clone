@@ -38,6 +38,11 @@ describe("isValidSort", () => {
     expect(isValidSort("pRiOrItY")).toBe(true);
   });
 
+  it("rejects a missing value", () => {
+    expect(isValidSort(null)).toBe(false);
+    expect(isValidSort(undefined)).toBe(false);
+  });
+
   it("rejects anything that is not a sort", () => {
     expect(isValidSort("name")).toBe(false);
     expect(isValidSort("")).toBe(false);
