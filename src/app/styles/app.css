@@ -158,7 +158,7 @@
 .light {
   /* Text */
   --color-font: var(--Neutral1000);
-  --color-font-brand: var(--Blue700);
+  --color-font-brand: var(--Red700);
   --color-font-success: var(--Green800);
   --color-font-danger: var(--Red800);
   --color-font-warning: var(--Orange800);
@@ -175,14 +175,14 @@
   --color-font-inverse: var(--Neutral0);
 
   /* Link */
-  --color-link: var(--Blue700);
-  --color-link-pressed: var(--Blue800);
+  --color-link: var(--Red700);
+  --color-link-pressed: var(--Red800);
 
   /* Icon */
   --color-icon: var(--Neutral1000);
-  --color-icon-brand: var(--Blue700);
+  --color-icon-brand: var(--Red600);
   --color-icon-danger: var(--Red600);
-  --color-icon-selected: var(--Blue700);
+  --color-icon-selected: var(--Red600);
   --color-icon-subtle: var(--Neutral700);
   --color-icon-inverse: var(--Neutral0);
   --color-icon-disabled: var(--Neutral400A);
@@ -193,12 +193,12 @@
   /* Border */
   --color-border: var(--Neutral300A);
   --color-border-bold: var(--Neutral600);
-  --color-border-brand: var(--Blue700);
+  --color-border-brand: var(--Red600);
   --color-border-success: var(--Green600);
   --color-border-warning: var(--Orange600);
   --color-border-danger: var(--Red600);
   --color-border-info: var(--Blue600);
-  --color-border-selected: var(--Blue700);
+  --color-border-selected: var(--Red600);
   --color-border-focused: var(--Blue500);
   --color-border-input: var(--Neutral300A);
   --color-border-disabled: var(--Neutral200A);
@@ -221,15 +221,15 @@
   --color-shadow-overlay: 0px 8px 12px rgba(9, 30, 66, 0.15), 0px 0px 1px rgba(9, 30, 66, 0.31);
 
   /* Background */
-  --color-background-brand-subtlest: var(--Blue100);
-  --color-background-brand-subtlest-hovered: var(--Blue200);
-  --color-background-brand-subtlest-pressed: var(--Blue300);
-  --color-background-brand-bold: var(--Blue700);
-  --color-background-brand-bold-hovered: var(--Blue800);
-  --color-background-brand-bold-pressed: var(--Blue900);
-  --color-background-brand-boldest: var(--Blue1000);
-  --color-background-brand-boldest-hovered: var(--Blue900);
-  --color-background-brand-boldest-pressed: var(--Blue800);
+  --color-background-brand-subtlest: var(--Orange100);
+  --color-background-brand-subtlest-hovered: var(--Orange200);
+  --color-background-brand-subtlest-pressed: var(--Orange300);
+  --color-background-brand-bold: var(--Red600);
+  --color-background-brand-bold-hovered: var(--Red700);
+  --color-background-brand-bold-pressed: var(--Red800);
+  --color-background-brand-boldest: var(--Red1000);
+  --color-background-brand-boldest-hovered: var(--Red900);
+  --color-background-brand-boldest-pressed: var(--Red800);
 
   --color-background-success: var(--Green100);
   --color-background-success-hovered: var(--Green200);
@@ -266,9 +266,9 @@
   --color-background-neutral-bold-hovered: var(--Neutral900);
   --color-background-neutral-bold-pressed: var(--Neutral1000);
 
-  --color-background-selected: var(--Blue100);
-  --color-background-selected-hovered: var(--Blue200);
-  --color-background-selected-pressed: var(--Blue300);
+  --color-background-selected: var(--Orange100);
+  --color-background-selected-hovered: var(--Orange200);
+  --color-background-selected-pressed: var(--Orange300);
 
   --color-background-accent-green-subtlest: var(--Green100);
   --color-background-accent-green-subtler: var(--Green200);
