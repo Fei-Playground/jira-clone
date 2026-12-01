@@ -30,6 +30,8 @@ import fuck from "react-toastify/dist/ReactToastify.css?url";
 
 export const links = () => {
   return [
+    // HeroUI's flattened stylesheet goes first so the app's own rules still win.
+    { rel: "stylesheet", href: "/heroui.css" },
     { rel: "stylesheet", href: fonts },
     { rel: "stylesheet", href: styles },
     { rel: "stylesheet", href: fuck },

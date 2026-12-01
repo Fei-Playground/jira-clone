@@ -7,6 +7,7 @@
 build
 .env
 src/app/styles/app-compiled.css
+/public/heroui.css
 src/infrastructure/db/jira-clone.db
 src/infrastructure/db/sqlite.db
 src/infrastructure/db/sqlite.db-journal

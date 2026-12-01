@@ -154,6 +154,22 @@
   }
 }
 
+/*
+ * HeroUI bridge. HeroUI's controls read their own theme variables, so they are pointed
+ * at the app's semantic tokens: every HeroUI control then follows the active theme
+ * instead of HeroUI's own palette.
+ */
+:root {
+  --accent: var(--color-background-brand-bold);
+  --accent-hover: var(--color-background-brand-bold-hovered);
+  --accent-foreground: var(--color-font-inverse);
+  --accent-soft-foreground: var(--color-font-brand);
+
+  --default: var(--color-background-neutral);
+  --default-hover: var(--color-background-neutral-hovered);
+  --default-foreground: var(--color-font);
+}
+
 :root,
 .light {
   /* Text */
