@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { MdCheck, MdContentCopy } from "react-icons/md";
+import { MdCheck, MdContentCopy, MdErrorOutline } from "react-icons/md";
 import { Button } from "@app/components/button";
 
-/** How long the "Copied" / "Couldn't copy" feedback stays on the button. */
+/** How long the checkmark / error icon stays on the button. */
 const FEEDBACK_TIMEOUT_MS = 2000;
 
 /**
- * Copies the issue identifier to the clipboard. The confirmation replaces the
- * button's own label, so it is visible without hovering the button.
+ * Copies the issue identifier to the clipboard. The button keeps its label and
+ * only its icon changes for a moment, so the confirmation sits on the button
+ * itself and the button never changes width.
  */
 export const CopyIssueId = ({ issueId }: CopyIssueIdProps): JSX.Element => {
   const [status, setStatus] = useState<CopyStatus>("idle");
@@ -36,33 +37,50 @@ export const CopyIssueId = ({ issueId }: CopyIssueIdProps): JSX.Element => {
   };
 
   return (
-    <Button
-      type="button"
-      color={status === "failed" ? "danger" : "neutral"}
-      variant="text"
-      className="mt-1 min-w-[9rem] shrink-0"
-      onClick={copyIssueId}
-      aria-label="Copy issue ID"
-    >
-      {status === "idle" && (
-        <>
-          <MdContentCopy aria-hidden />
-          Copy issue ID
-        </>
-      )}
-      {status === "copied" && (
-        <>
-          <MdCheck aria-hidden className="text-icon-accent-green" />
-          Copied
-        </>
-      )}
-      {status === "failed" && "Couldn't copy"}
-    </Button>
+    <>
+      <Button
+        type="button"
+        color="neutral"
+        variant="text"
+        className="mt-1 shrink-0"
+        onClick={copyIssueId}
+        aria-label="Copy issue ID"
+      >
+        <CopyIssueIdIcon status={status} />
+        Copy issue ID
+      </Button>
+      {/* The icon change alone says nothing to a screen reader. */}
+      <span role="status" className="sr-only">
+        {STATUS_ANNOUNCEMENT[status]}
+      </span>
+    </>
   );
+};
+
+const CopyIssueIdIcon = ({ status }: CopyIssueIdIconProps): JSX.Element => {
+  if (status === "copied") {
+    return <MdCheck aria-hidden className="text-icon-accent-green" />;
+  }
+
+  if (status === "failed") {
+    return <MdErrorOutline aria-hidden className="text-icon-danger" />;
+  }
+
+  return <MdContentCopy aria-hidden />;
 };
 
 type CopyStatus = "idle" | "copied" | "failed";
 
+const STATUS_ANNOUNCEMENT: Record<CopyStatus, string> = {
+  idle: "",
+  copied: "Copied",
+  failed: "Could not copy the issue ID",
+};
+
 interface CopyIssueIdProps {
   issueId: string;
+}
+
+interface CopyIssueIdIconProps {
+  status: CopyStatus;
 }
