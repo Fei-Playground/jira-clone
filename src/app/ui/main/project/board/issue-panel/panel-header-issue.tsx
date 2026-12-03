@@ -2,12 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Form, Link, useLocation } from "react-router";
 import * as AlertDialog from "@app/components/alert-dialog";
 import cx from "classix";
-import { MdDeleteOutline } from "react-icons/md";
-import {
-  IoCheckmarkOutline,
-  IoCloseOutline,
-  IoCopyOutline,
-} from "react-icons/io5";
+import { MdCheck, MdDeleteOutline } from "react-icons/md";
+import { IoCloseOutline, IoCopyOutline } from "react-icons/io5";
 import { IssueId } from "@domain/issue";
 import { TaskIcon } from "@app/components/icons";
 
@@ -47,10 +43,17 @@ interface PanelHeaderIssueProps {
   deleteDisabled?: boolean;
 }
 
-/** How long the "Copied" confirmation stays next to the button. */
+/** How long the checkmark confirmation stays on the button. */
 const COPY_CONFIRMATION_MS = 2500;
 
 type CopyStatus = "idle" | "copied" | "failed";
+
+/** Announced to screen readers; the checkmark is the visible confirmation. */
+const COPY_STATUS_MESSAGE: Record<CopyStatus, string> = {
+  idle: "",
+  copied: "Copied",
+  failed: "Could not copy",
+};
 
 const CopyIssueIdButton = ({
   issueId,
@@ -96,22 +99,20 @@ const CopyIssueIdButton = ({
         title="Copy issue ID"
       >
         {status === "copied" ? (
-          <IoCheckmarkOutline size={18} className="text-font-success" />
+          <MdCheck size={20} className="text-icon-accent-green" />
         ) : (
-          <IoCopyOutline size={18} />
+          <IoCopyOutline size={20} />
         )}
       </button>
-      {status !== "idle" && (
-        <span
-          role="status"
-          className={cx(
-            "ml-1 font-primary-light text-xs",
-            status === "copied" ? "text-font-success" : "text-font-danger"
-          )}
-        >
-          {status === "copied" ? "Copied" : "Could not copy"}
-        </span>
-      )}
+      <span
+        role="status"
+        className={cx(
+          "font-primary-light text-xs",
+          status === "failed" ? "ml-1 text-font-danger" : "sr-only"
+        )}
+      >
+        {COPY_STATUS_MESSAGE[status]}
+      </span>
     </span>
   );
 };
