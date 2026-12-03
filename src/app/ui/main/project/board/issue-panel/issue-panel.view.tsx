@@ -27,6 +27,7 @@ import { SelectStatus } from "./select-status";
 import { SelectPriority } from "./select-priority";
 import { SelectAsignee } from "./select-asignee";
 import { CreatedUpdatedAt } from "./created-updated-at";
+import { CopyIssueId } from "./copy-issue-id";
 import { Spinner } from "./spinner";
 
 export const IssuePanel = ({ issue }: Props): JSX.Element => {
@@ -151,14 +152,17 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
               <Form method="post" onSubmit={handleFormSumbit} ref={formRef}>
                 <div className="grid grid-cols-5 gap-16">
                   <section className="col-span-3">
-                    <div className="my-5 -ml-3 mb-6">
-                      <Dialog.Title asChild>
-                        <Title
-                          initTitle={issue?.name || ""}
-                          readOnly={userIsNotReporter}
-                          error={actionData?.errors?.name}
-                        />
-                      </Dialog.Title>
+                    <div className="my-5 -ml-3 mb-6 flex items-start gap-3">
+                      <div className="min-w-0 flex-1">
+                        <Dialog.Title asChild>
+                          <Title
+                            initTitle={issue?.name || ""}
+                            readOnly={userIsNotReporter}
+                            error={actionData?.errors?.name}
+                          />
+                        </Dialog.Title>
+                      </div>
+                      {issue?.id && <CopyIssueId id={issue.id} />}
                     </div>
                     <p className="font-primary-black text-font">Description</p>
                     <div className="-ml-3 mb-6">
