@@ -1,13 +1,18 @@
+import { useEffect, useRef, useState } from "react";
 import { Form, Link, useLocation } from "react-router";
 import * as AlertDialog from "@app/components/alert-dialog";
 import cx from "classix";
 import { MdDeleteOutline } from "react-icons/md";
-import { IoCloseOutline } from "react-icons/io5";
+import {
+  IoCheckmarkOutline,
+  IoCloseOutline,
+  IoCopyOutline,
+} from "react-icons/io5";
 import { IssueId } from "@domain/issue";
 import { TaskIcon } from "@app/components/icons";
 
 export const PanelHeaderIssue = ({
-  id,
+  issueId,
   deleteDisabled,
 }: PanelHeaderIssueProps): JSX.Element => {
   const location = useLocation();
@@ -19,7 +24,10 @@ export const PanelHeaderIssue = ({
         <span className="flex items-center">
           <TaskIcon size={20} />
         </span>
-        <span className="ml-1 text-font-subtlest text-opacity-80">{id}</span>
+        <span className="ml-1 text-font-subtlest text-opacity-80">
+          {issueId || "Create new issue"}
+        </span>
+        {issueId ? <CopyIssueIdButton issueId={issueId} /> : null}
       </span>
       <DeleteIssueModalDialog disabled={deleteDisabled} />
       <Link
@@ -34,8 +42,82 @@ export const PanelHeaderIssue = ({
 };
 
 interface PanelHeaderIssueProps {
-  id: IssueId;
+  /** The issue identifier, absent while a new issue is being created. */
+  issueId?: IssueId;
   deleteDisabled?: boolean;
+}
+
+/** How long the "Copied" confirmation stays next to the button. */
+const COPY_CONFIRMATION_MS = 2500;
+
+type CopyStatus = "idle" | "copied" | "failed";
+
+const CopyIssueIdButton = ({
+  issueId,
+}: CopyIssueIdButtonProps): JSX.Element => {
+  const [status, setStatus] = useState<CopyStatus>("idle");
+  const confirmationTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(
+    () => () => {
+      if (confirmationTimeout.current) clearTimeout(confirmationTimeout.current);
+    },
+    []
+  );
+
+  const showConfirmation = (nextStatus: CopyStatus): void => {
+    setStatus(nextStatus);
+    if (confirmationTimeout.current) clearTimeout(confirmationTimeout.current);
+    confirmationTimeout.current = setTimeout(
+      () => setStatus("idle"),
+      COPY_CONFIRMATION_MS
+    );
+  };
+
+  const handleCopy = (): void => {
+    if (!("clipboard" in navigator)) {
+      showConfirmation("failed");
+      return;
+    }
+
+    navigator.clipboard.writeText(issueId).then(
+      () => showConfirmation("copied"),
+      () => showConfirmation("failed")
+    );
+  };
+
+  return (
+    <span className="ml-1 flex items-center">
+      <button
+        type="button"
+        onClick={handleCopy}
+        className="flex cursor-pointer rounded border-none p-1.5 text-icon flex-center hover:bg-background-neutral"
+        aria-label="Copy issue ID"
+        title="Copy issue ID"
+      >
+        {status === "copied" ? (
+          <IoCheckmarkOutline size={18} className="text-font-success" />
+        ) : (
+          <IoCopyOutline size={18} />
+        )}
+      </button>
+      {status !== "idle" && (
+        <span
+          role="status"
+          className={cx(
+            "ml-1 font-primary-light text-xs",
+            status === "copied" ? "text-font-success" : "text-font-danger"
+          )}
+        >
+          {status === "copied" ? "Copied" : "Could not copy"}
+        </span>
+      )}
+    </span>
+  );
+};
+
+interface CopyIssueIdButtonProps {
+  issueId: IssueId;
 }
 
 const DeleteIssueModalDialog = ({
