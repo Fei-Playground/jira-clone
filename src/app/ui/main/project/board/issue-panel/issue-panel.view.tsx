@@ -12,9 +12,12 @@ import * as Dialog from "@app/components/dialog/dialog";
 import { toast } from "react-toastify";
 import { CategoryType } from "@domain/category/category";
 import { Issue } from "@domain/issue/issue";
+import { PriorityId } from "@domain/priority/priority";
+import { prioritiesMock } from "@domain/priority/priority.mock";
 import { defaultIssuesIds } from "@domain/issue/issue.mock";
 import { Comment, CommentId } from "@domain/comment/comment";
 import { useUserStore } from "@app/store/user.store";
+import { useProjectStore } from "@app/ui/main/project/project.store";
 import { ActionData as IssueActionData } from "@app/routes/__main/projects.$projectId/board/issue/$issueId";
 import { UserAvatar } from "@app/components/user-avatar/user-avatar";
 import { Button } from "@app/components/button/button";
@@ -37,6 +40,7 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
     null
   );
   const { user } = useUserStore();
+  const projectStore = useProjectStore();
   const reporter = issue ? issue.reporter : user;
   const formRef = useRef<HTMLFormElement>(null);
   const actionData = useActionData() as IssueActionData;
@@ -45,7 +49,18 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
   const transition = useNavigation();
   const location = useLocation();
   const navigate = useNavigate();
-  const initStatus = (params[0].get("category") as CategoryType) || "TODO";
+  // These prefill values arrive in the URL, so only known ones are accepted.
+  const initStatus: CategoryType =
+    projectStore.project.categories.find(
+      ({ type }) => type === params[0].get("category")
+    )?.type || "TODO";
+  const initPriority: PriorityId =
+    prioritiesMock.find(({ id }) => id === params[0].get("priority"))?.id ||
+    "low";
+  const initAsignee =
+    projectStore.project.users.find(
+      ({ id }) => id === params[0].get("assignee")
+    ) || user;
   const userIsNotReporter = user.id !== reporter.id;
 
   const postData = useCallback(
@@ -195,12 +210,14 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
                     <div>
                       <p className="mb-1">Priority</p>
                       <SelectPriority
-                        initPriority={issue?.priority.id || "low"}
+                        initPriority={issue?.priority.id || initPriority}
                       />
                     </div>
                     <div>
                       <p className="mb-1">Asignee</p>
-                      <SelectAsignee initAsignee={issue?.asignee || user} />
+                      <SelectAsignee
+                        initAsignee={issue?.asignee || initAsignee}
+                      />
                     </div>
                     <div>
                       <p className="mb-1">Reporter</p>
