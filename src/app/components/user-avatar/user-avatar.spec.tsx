@@ -20,3 +20,37 @@ describe("UserAvatar", () => {
     });
   }
 });
+
+describe("UserAvatar presence dot", () => {
+  test("shows the dot when online", () => {
+    render(<UserAvatar name="Cher" online />);
+
+    expect(screen.getByRole("img", { name: "Online" })).toBeTruthy();
+  });
+
+  test("shows no dot when online is false", () => {
+    render(<UserAvatar name="Cher" online={false} />);
+
+    expect(screen.queryByRole("img", { name: "Online" })).toBeNull();
+  });
+
+  test("shows no dot when online is missing", () => {
+    render(<UserAvatar name="Cher" />);
+
+    expect(screen.queryByRole("img", { name: "Online" })).toBeNull();
+  });
+
+  test("sizes the dot at a quarter of the avatar", () => {
+    render(<UserAvatar name="Cher" size={40} online />);
+
+    const dot = screen.getByRole("img", { name: "Online" });
+    expect(dot.style.width).toBe("10px");
+    expect(dot.style.height).toBe("10px");
+  });
+
+  test("keeps the initials while online", async () => {
+    render(<UserAvatar name="Cher" online />);
+
+    expect(await screen.findByText("CH")).toBeTruthy();
+  });
+});
