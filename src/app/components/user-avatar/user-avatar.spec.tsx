@@ -120,11 +120,11 @@ describe("UserAvatar tooltip on hover", () => {
 });
 
 describe("UserAvatar online dot style", () => {
-  test("draws the dot in the success colour with a surface ring", () => {
+  test("draws the dot in the presence colour with a surface ring", () => {
     render(<UserAvatar name="Cher" online />);
 
     const dot = screen.getByRole("img", { name: "Online" });
-    expect(dot.className).toContain("bg-background-success-bold");
+    expect(dot.className).toContain("bg-background-online");
     expect(dot.className).toContain("ring-2");
     expect(dot.className).toContain("ring-elevation-surface");
   });

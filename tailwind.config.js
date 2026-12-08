@@ -89,6 +89,7 @@ module.exports = {
             pressed: "var(--color-background-success-bold-pressed)",
           },
         },
+        online: "var(--color-background-online)",
         danger: {
           DEFAULT: "var(--color-background-danger)",
           hovered: "var(--color-background-danger-hovered)",

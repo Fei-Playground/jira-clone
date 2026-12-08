@@ -52,7 +52,7 @@ export const UserAvatar = ({
           <span
             role="img"
             aria-label="Online"
-            className="absolute bottom-0 right-0 rounded-full bg-background-success-bold ring-2 ring-elevation-surface"
+            className="absolute bottom-0 right-0 rounded-full bg-background-online ring-2 ring-elevation-surface"
             style={{
               width: `${presenceDotSize}px`,
               height: `${presenceDotSize}px`,
