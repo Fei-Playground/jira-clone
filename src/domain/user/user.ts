@@ -14,6 +14,28 @@ export const getRandomPastelColor = () => {
   return hslToHex(h, s, l);
 };
 
+// Two letters for a single word ("Cher" -> "CH"), otherwise the first letter
+// of the first two words ("Ada Lovelace" -> "AL"). Extra whitespace is ignored
+// and punctuation never becomes a letter, so "T-Rex" -> "TR" and "" -> "".
+export const getInitials = (name: string): string => {
+  const words = name
+    .split(/\s+/)
+    .map((word) => word.replace(/[^\p{L}\p{N}]/gu, ""))
+    .filter((word) => word.length > 0);
+
+  if (words.length === 0) return "";
+
+  const letters =
+    words.length === 1
+      ? words[0].slice(0, 2)
+      : words
+          .slice(0, 2)
+          .map((word) => word[0])
+          .join("");
+
+  return letters.toUpperCase();
+};
+
 const hslToHex = (h: number, s: number, l: number) => {
   l /= 100;
   const a = (s * Math.min(l, 1 - l)) / 100;

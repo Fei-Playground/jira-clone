@@ -238,6 +238,10 @@
   --color-background-success-bold-hovered: var(--Green800);
   --color-background-success-bold-pressed: var(--Green900);
 
+  /* The presence dot sits on top of an avatar photo, so it uses a deeper
+     green than the bold status fill to stay visible on a light picture. */
+  --color-background-online: var(--Green800);
+
   --color-background-danger: var(--Red100);
   --color-background-danger-hovered: var(--Red200);
   --color-background-danger-pressed: var(--Red300);
@@ -375,6 +379,8 @@
   --color-background-success-bold: var(--Green400);
   --color-background-success-bold-hovered: var(--Green300);
   --color-background-success-bold-pressed: var(--Green200);
+
+  --color-background-online: var(--Green500);
 
   --color-background-danger: var(--Red1000);
   --color-background-danger-hovered: var(--Red900);
@@ -514,6 +520,8 @@
   --color-background-success-bold-hovered: var(--Green300);
   --color-background-success-bold-pressed: var(--Green200);
 
+  --color-background-online: var(--Green500);
+
   --color-background-danger: var(--Red1000);
   --color-background-danger-hovered: var(--Red900);
   --color-background-danger-pressed: var(--Red800);
@@ -652,6 +660,8 @@
   --color-background-success-bold-hovered: var(--Green300);
   --color-background-success-bold-pressed: var(--Green200);
 
+  --color-background-online: var(--Green500);
+
   --color-background-danger: var(--Red1000);
   --color-background-danger-hovered: var(--Red900);
   --color-background-danger-pressed: var(--Red800);
@@ -785,6 +795,8 @@
   --color-background-success-bold: var(--Green700);
   --color-background-success-bold-hovered: var(--Green800);
   --color-background-success-bold-pressed: var(--Green900);
+
+  --color-background-online: var(--Green800);
 
   --color-background-danger: var(--Red100);
   --color-background-danger-hovered: var(--Red200);
