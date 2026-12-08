@@ -1,8 +1,11 @@
 import "@testing-library/jest-dom/vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { DndProvider } from "react-dnd";
+import { HTML5Backend } from "react-dnd-html5-backend";
+import { inProgressIssuesMock1 } from "@domain/issue";
 import { withRemixStub } from "@app/stories/utils";
-import { IssueCardContent } from "./issue-card";
+import { IssueCard, IssueCardContent } from "./issue-card";
 
 const renderCard = (priorityId: "low" | "medium" | "high"): void => {
   render(
@@ -30,5 +33,31 @@ describe("IssueCardContent priority flag", () => {
 
     expect(screen.getByRole("link")).toHaveAccessibleName(/Fix the login bug/);
     expect(screen.getByText("1234")).toBeInTheDocument();
+  });
+});
+
+describe("IssueCard priority flag", () => {
+  it("names the flag of the issue the board card renders", () => {
+    const [issue] = inProgressIssuesMock1;
+
+    render(
+      withRemixStub(
+        <DndProvider backend={HTML5Backend}>
+          <IssueCard
+            issue={issue}
+            categoryId="1"
+            isSubmitting={false}
+            handleDragging={() => undefined}
+          />
+        </DndProvider>
+      )
+    );
+
+    const cardLink = screen.getByRole("link");
+
+    expect(within(cardLink).getByRole("img")).toHaveAccessibleName(
+      "High priority"
+    );
+    expect(cardLink).toHaveAccessibleName(/High priority/);
   });
 });
