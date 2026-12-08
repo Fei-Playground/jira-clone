@@ -54,3 +54,25 @@ describe("UserAvatar presence dot", () => {
     expect(await screen.findByText("CH")).toBeTruthy();
   });
 });
+
+describe("UserAvatar tooltip", () => {
+  test('adds "(online)" when online', () => {
+    render(<UserAvatar name="Ada Lovelace" tooltip online />);
+
+    expect(screen.getByText("Ada Lovelace (online)")).toBeTruthy();
+  });
+
+  test("keeps the plain name when online is false", () => {
+    render(<UserAvatar name="Ada Lovelace" tooltip online={false} />);
+
+    expect(screen.getByText("Ada Lovelace")).toBeTruthy();
+    expect(screen.queryByText("Ada Lovelace (online)")).toBeNull();
+  });
+
+  test("keeps the plain name when online is missing", () => {
+    render(<UserAvatar name="Ada Lovelace" tooltip />);
+
+    expect(screen.getByText("Ada Lovelace")).toBeTruthy();
+    expect(screen.queryByText("Ada Lovelace (online)")).toBeNull();
+  });
+});

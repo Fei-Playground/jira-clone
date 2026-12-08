@@ -23,9 +23,10 @@ export const UserAvatar = ({
   };
   const initials = getInitials(name);
   const presenceDotSize = size / PRESENCE_DOT_SIZE_RATIO;
+  const tooltipTitle = online ? `${name} (online)` : name;
 
   return (
-    <Tooltip title={name} show={tooltip}>
+    <Tooltip title={tooltipTitle} show={tooltip}>
       <Avatar.Root
         className="relative flex items-center rounded-full"
         style={imageSize}

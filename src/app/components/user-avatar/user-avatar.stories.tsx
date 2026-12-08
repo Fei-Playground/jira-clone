@@ -118,6 +118,26 @@ export const OnlineFallback: Story = {
   },
 };
 
+export const OnlineTooltip: Story = {
+  args: {
+    name: "Ada Lovelace",
+    image: undefined,
+    color: "#dae3f9",
+    tooltip: true,
+    online: true,
+  },
+};
+
+export const PlainTooltip: Story = {
+  args: {
+    name: "Ada Lovelace",
+    image: undefined,
+    color: "#dae3f9",
+    tooltip: true,
+    online: false,
+  },
+};
+
 export const InitialsFallback: Story = {
   render: () => (
     <div className="flex items-center gap-6 p-4">
