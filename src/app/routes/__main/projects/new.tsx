@@ -6,9 +6,11 @@ import type {
 import { data as json, redirect } from "react-router";
 import { useLoaderData } from "react-router";
 import { User, UserId } from "@domain/user";
+import { canCreateProjects, getRole } from "@domain/auth";
 import { Category, categoryTypes, categoryTypeDict } from "@domain/category";
 import { getUsers } from "@infrastructure/db/user";
 import { createProject } from "@infrastructure/db/project";
+import { getUserSession } from "@app/session-storage";
 import { CreateProjectPanelView } from "@app/ui/main/projects/create-project-panel/create-project-panel.view";
 import { textAreOnlySpaces } from "@utils/text-are-only-spaces";
 import { getRandomProjectImage } from "@utils/random-project-image";
@@ -62,12 +64,33 @@ export type ActionData = {
   };
 };
 
-export const loader: LoaderFunction = async () => {
+export const loader: LoaderFunction = async ({ request }) => {
+  const userSession = await getUserSession(request);
+  const userId = userSession.getUser();
+
+  if (!userId) {
+    return redirect("/login");
+  }
+
+  const role = getRole(userId);
+
+  if (!role || !canCreateProjects(role)) {
+    return redirect("/projects");
+  }
+
   const users = await getUsers();
   return json<LoaderData>({ users });
 };
 
 export const action: ActionFunction = async ({ request }) => {
+  const userSession = await getUserSession(request);
+  const userId = userSession.getUser();
+  const role = userId ? getRole(userId) : null;
+
+  if (!role || !canCreateProjects(role)) {
+    return redirect("/projects");
+  }
+
   const formData = await request.formData();
   const _action = formData.get("_action") as string;
   const name = formData.get("title") as string;

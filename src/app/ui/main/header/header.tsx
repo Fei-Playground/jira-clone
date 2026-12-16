@@ -1,12 +1,17 @@
-import { Link } from "react-router";
+import { Form, Link } from "react-router";
 import cx from "classix";
 import { HiQuestionMarkCircle } from "react-icons/hi";
 import { AiFillGithub } from "react-icons/ai";
+import { canManageSettings } from "@domain/auth";
+import { useUserStore } from "@app/store/user.store";
 import { Tooltip } from "@app/components/tooltip";
+import { RoleBadge } from "@app/components/role-badge";
 import { SelctTheme } from "./select-theme";
 import { UserProfile } from "./user-profile";
 
 export const Header = (): JSX.Element => {
+  const { user, role } = useUserStore();
+
   const iconBaseClass =
     "w-[24px] h-[24px] text-icon rounded-full flex items-center justify-center hover:bg-background-brand-subtlest hover:text-icon-brand";
 
@@ -22,6 +27,18 @@ export const Header = (): JSX.Element => {
         </Link>
       </section>
       <section className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
+          <span className="text-sm text-font">{user.name}</span>
+          <RoleBadge role={role} />
+        </div>
+        {canManageSettings(role) && (
+          <Link
+            to="/settings"
+            className="rounded p-1 text-sm text-link hover:underline"
+          >
+            Settings
+          </Link>
+        )}
         <Tooltip title="About">
           <button
             aria-label="About this website"
@@ -42,6 +59,15 @@ export const Header = (): JSX.Element => {
         </Tooltip>
         <SelctTheme />
         <UserProfile />
+        <Form action="action/logout" method="post">
+          <button
+            type="submit"
+            aria-label="Sign out"
+            className="cursor-pointer rounded p-1 text-sm text-link hover:underline"
+          >
+            Sign out
+          </button>
+        </Form>
       </section>
     </header>
   );
