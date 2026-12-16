@@ -2,7 +2,7 @@ import { createCookieSessionStorage } from "react-router";
 import { UserId } from "@domain/user";
 import { SESSION_SECRET } from "./shared";
 
-const _30daysInSeconds = 60 * 60 * 24 * 30;
+const _365daysInSeconds = 60 * 60 * 24 * 365;
 const USER_SESSION_KEY = "userId";
 
 const userStorage = createCookieSessionStorage({
@@ -12,7 +12,7 @@ const userStorage = createCookieSessionStorage({
     secrets: [SESSION_SECRET],
     sameSite: "lax",
     path: "/",
-    maxAge: _30daysInSeconds,
+    maxAge: _365daysInSeconds,
     httpOnly: true,
   },
 });

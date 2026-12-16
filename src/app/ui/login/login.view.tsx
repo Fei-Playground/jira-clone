@@ -1,77 +1,124 @@
-import { useState } from "react";
-import { Form } from "react-router";
-import { User, UserId, userMock1 } from "@domain/user";
+import { Form, useActionData, useNavigation } from "react-router";
+import cx from "classix";
 import { Button } from "@app/components/button";
-import { UserAvatar } from "@app/components/user-avatar";
-import * as Select from "@app/components/select";
+import type { ActionData, DemoAccount } from "@app/routes/login";
 
-export const LoginView = ({ users }: Props) => {
-  const [selectedValue, setSelectedValue] = useState<User>(userMock1);
+export const LoginView = ({ demoAccounts }: Props): JSX.Element => {
+  const actionData = useActionData() as ActionData | undefined;
+  const navigation = useNavigation();
 
-  const onValueChange = (userId: UserId) => {
-    const foundUser = users.find((user) => user.id === userId);
+  const errors = actionData?.errors;
+  const isSubmitting = navigation.state !== "idle";
 
-    if (foundUser) {
-      setSelectedValue(foundUser);
-    }
-  };
+  const inputClass = (hasError: boolean): string =>
+    cx(
+      "mt-1 w-full rounded bg-background-input p-2 font-primary text-font outline outline-2",
+      "placeholder:text-font-subtlest hover:bg-background-input-hovered focus:bg-background-input-pressed",
+      hasError ? "outline-border-danger" : "outline-border-input"
+    );
 
   return (
     <div className="mx-auto max-w-[400px] pt-[10vh]">
-      <h1 className="font-primary-black text-5xl text-font">
-        Select login user
-      </h1>
+      <h1 className="font-primary-black text-5xl text-font">Sign in</h1>
       <h2 className="mb-8 mt-3 font-primary-light text-lg text-font-subtle">
-        There is no authentication involved. You can login with any user you
-        want! Keep in mind you can only access the projects the user is member
-        of. Try to create issues and comments with different users to see how it
-        reflects in the UI and database. You can logout on the user avatar.
+        Sign in with one of the demo accounts. The password is checked against
+        that list only. There is no real authentication, and each account is a
+        seeded user you can become. You can sign out from the header.
       </h2>
-      <Form method="post" className="mx-auto w-[300px]">
-        <Select.Root
-          name="user"
-          defaultValue={userMock1.id}
-          onValueChange={onValueChange}
-        >
-          <Select.Trigger
-            className="flex w-full justify-between"
-            aria-label="Open user select"
+      <Form method="post" className="w-full">
+        <div className="mb-4">
+          <label
+            htmlFor="username"
+            className="font-primary-light text-sm text-font-subtle"
           >
-            <div className="flex items-center gap-2">
-              <UserAvatar {...selectedValue} />
-              <Select.Value />
-            </div>
-            <Select.TriggerIcon />
-          </Select.Trigger>
-          <Select.Content>
-            <Select.ScrollUpButton />
-            <Select.Viewport>
-              {users.map((user, index) => (
-                <Select.Item key={index} value={user.id}>
-                  <Select.ItemIndicator />
-                  <UserAvatar {...user} />
-                  <Select.ItemText>{user.name}</Select.ItemText>
-                </Select.Item>
-              ))}
-              <Select.Separator />
-            </Select.Viewport>
-            <Select.ScrollDownButton />
-          </Select.Content>
-        </Select.Root>
+            Username
+          </label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            autoComplete="username"
+            defaultValue={actionData?.username}
+            placeholder="admin"
+            aria-invalid={Boolean(errors?.username)}
+            aria-describedby={errors?.username ? "username-error" : undefined}
+            className={inputClass(Boolean(errors?.username))}
+          />
+          {errors?.username && (
+            <span
+              id="username-error"
+              className="mt-1 block font-primary-light text-sm text-font-danger"
+            >
+              {errors.username}
+            </span>
+          )}
+        </div>
+        <div className="mb-4">
+          <label
+            htmlFor="password"
+            className="font-primary-light text-sm text-font-subtle"
+          >
+            Password
+          </label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autoComplete="current-password"
+            aria-invalid={Boolean(errors?.password)}
+            aria-describedby={errors?.password ? "password-error" : undefined}
+            className={inputClass(Boolean(errors?.password))}
+          />
+          {errors?.password && (
+            <span
+              id="password-error"
+              className="mt-1 block font-primary-light text-sm text-font-danger"
+            >
+              {errors.password}
+            </span>
+          )}
+        </div>
         <Button
           type="submit"
           name="_action"
-          value="setUser"
-          aria-label="Login"
-          className="mt-2 w-full"
+          value="signIn"
+          disabled={isSubmitting}
+          aria-label="Sign in"
+          className="w-full"
         >
-          Login
+          Sign in
         </Button>
+        {errors?.credentials && (
+          <p
+            role="alert"
+            className="mt-3 font-primary-light text-sm text-font-danger"
+          >
+            {errors.credentials}
+          </p>
+        )}
       </Form>
+      <div className="mt-8 rounded bg-background-neutral p-3">
+        <p className="font-primary-light text-xs uppercase text-font-subtle">
+          Demo accounts
+        </p>
+        <ul className="mt-2 space-y-1">
+          {demoAccounts.map((account) => (
+            <li
+              key={account.username}
+              className="font-primary-light text-sm text-font-subtle"
+            >
+              <span className="text-font">{account.username}</span>
+              {" / "}
+              <span className="text-font">{account.password}</span>
+              {` - ${account.name} (${account.role})`}
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 };
 
 interface Props {
-  users: User[];
+  demoAccounts: DemoAccount[];
 }

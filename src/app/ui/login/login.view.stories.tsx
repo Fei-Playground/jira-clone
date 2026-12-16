@@ -1,7 +1,23 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { createRoutesStub } from "react-router";
-import { usersMock } from "@domain/user";
+import { Role } from "@domain/auth";
 import { LoginView } from "./login.view";
+
+const demoAccounts = [
+  { username: "admin", password: "admin-pass-1", role: Role.ADMIN, name: "Woody" },
+  {
+    username: "member",
+    password: "member-pass-1",
+    role: Role.MEMBER,
+    name: "Buzz Lightyear",
+  },
+  {
+    username: "viewer",
+    password: "viewer-pass-1",
+    role: Role.VIEWER,
+    name: "Jessie",
+  },
+];
 
 const meta: Meta<typeof LoginView> = {
   title: "Pages/Login",
@@ -10,8 +26,8 @@ const meta: Meta<typeof LoginView> = {
     layout: "centered",
   },
   argTypes: {
-    users: {
-      defaultValue: usersMock,
+    demoAccounts: {
+      defaultValue: demoAccounts,
       control: {
         type: "object",
       },
@@ -41,6 +57,6 @@ type Story = StoryObj<typeof LoginView>;
 
 export const Default: Story = {
   args: {
-    users: usersMock,
+    demoAccounts: demoAccounts,
   },
 };
