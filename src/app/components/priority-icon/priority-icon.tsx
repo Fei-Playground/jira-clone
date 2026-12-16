@@ -1,12 +1,14 @@
 import cx from "classix";
 import { HiFlag } from "react-icons/hi";
-import { PriorityId } from "@domain/priority";
+import { PriorityId, getPriorityLabel } from "@domain/priority";
 
 export const PriorityIcon = ({
   priority,
   size = 18,
 }: PriorityIconProps): JSX.Element => (
   <span
+    role="img"
+    aria-label={getPriorityLabel(priority)}
     className={cx(
       "flex",
       priority === "low" && "text-icon-accent-green",
@@ -14,7 +16,7 @@ export const PriorityIcon = ({
       priority === "high" && "text-icon-accent-red"
     )}
   >
-    <HiFlag size={size} />
+    <HiFlag size={size} aria-hidden="true" />
   </span>
 );
 
