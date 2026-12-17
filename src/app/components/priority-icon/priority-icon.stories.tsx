@@ -5,6 +5,7 @@ import { PriorityIcon } from "./priority-icon";
 
 const meta: Meta<typeof PriorityIcon> = {
   title: "Components/PriorityIcon",
+  component: PriorityIcon,
   parameters: {
     layout: "centered",
   },
@@ -68,6 +69,12 @@ export const Medium: Story = {
 export const High: Story = {
   args: {
     priority: "high",
+  },
+};
+
+export const UnknownPriority: Story = {
+  args: {
+    priority: "urgent",
   },
 };
 
