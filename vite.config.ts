@@ -21,7 +21,11 @@ export default defineConfig({
     ],
   },
   test: {
-    environment: "jsdom",
+    // `jsdom` is not a dependency of this project, so the default environment
+    // is `node`: unit tests render with `react-dom/server` and need no DOM.
+    // A test that needs a DOM opts in with a `// @vitest-environment jsdom`
+    // docblock once `jsdom` is installed.
+    environment: "node",
     globals: true,
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
     exclude: ["src/app/routes/**/*.spec.ts", "node_modules/**"],
