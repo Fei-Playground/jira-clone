@@ -5,6 +5,7 @@ import { twMerge } from "tailwind-merge";
 export const Tooltip = ({
   title,
   show = true,
+  placement = "bottom",
   className = "",
   children,
 }: TooltipProps): JSX.Element => {
@@ -23,7 +24,8 @@ export const Tooltip = ({
       </div>
       <div
         className={cx(
-          "absolute left-1/2 top-full z-50 mt-1.5 -translate-x-1/2 transform justify-center break-words",
+          "pointer-events-none absolute z-50 transform justify-center break-words",
+          placements[placement],
           isVisible ? "flex" : "hidden"
         )}
       >
@@ -40,9 +42,19 @@ export const Tooltip = ({
   );
 };
 
+// The bubble hangs under the trigger, or beside it when the trigger sits
+// against the edge of the window (a collapsed sidebar)
+const placements: Record<Placement, string> = {
+  bottom: "left-1/2 top-full mt-1.5 -translate-x-1/2",
+  right: "left-full top-1/2 ml-2 -translate-y-1/2",
+};
+
+type Placement = "bottom" | "right";
+
 interface TooltipProps {
   title: string;
   show?: boolean;
+  placement?: Placement;
   className?: string;
   children: JSX.Element;
 }

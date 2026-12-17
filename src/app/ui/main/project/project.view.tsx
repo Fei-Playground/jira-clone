@@ -12,6 +12,7 @@ export const ProjectView = ({
   name,
   description,
   image,
+  sidebarOpen,
 }: Props): JSX.Element => {
   const location = useLocation();
   const section = location.pathname.split("/").slice(-1)[0];
@@ -24,6 +25,7 @@ export const ProjectView = ({
         projectName={name}
         projectDescription={description || "Description undefined"}
         projectImage={image || "/images/default-project.png"}
+        isOpen={sidebarOpen}
       />
       <div className="z-10 flex h-full w-full flex-grow flex-col px-5 py-6">
         <section>
@@ -46,4 +48,5 @@ interface Props {
   name: string;
   description?: string;
   image: string;
+  sidebarOpen?: boolean;
 }
