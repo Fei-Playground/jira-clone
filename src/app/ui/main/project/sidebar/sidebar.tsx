@@ -43,7 +43,7 @@ export const Sidebar = (props: Props): JSX.Element => {
       <div
         id="project-sidebar"
         className={cx(
-          "flex h-full flex-col overflow-hidden bg-elevation-surface-sunken transition-[width] duration-300 ease-out",
+          "flex h-full flex-col bg-elevation-surface-sunken transition-[width] duration-300 ease-out",
           isOpen ? "w-[240px]" : "w-[48px]"
         )}
       >
@@ -174,7 +174,7 @@ const NavItem = ({
   );
 
   return (
-    <Tooltip title={label} show={!isOpen}>
+    <Tooltip title={label} show={!isOpen} placement="right">
       {disabled ? (
         <div aria-disabled="true" className={classes(false)}>
           {content}
