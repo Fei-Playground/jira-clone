@@ -4,6 +4,7 @@ import { useLoaderData } from "react-router";
 import invariant from "tiny-invariant";
 import { ProjectSummary, ProjectId } from "@domain/project";
 import { getProjectSummary } from "@infrastructure/db/project";
+import { getSidebarSession } from "@app/session-storage/sidebar-storage.server";
 import { Error404 } from "@app/components/error-404";
 import { Error500 } from "@app/components/error-500";
 import { ProjectView } from "@app/ui/main/project";
@@ -50,6 +51,7 @@ export const meta: MetaFunction<typeof loader> = ({ data }) => {
 
 type LoaderData = {
   projectSummary: ProjectSummary;
+  sidebarOpen?: boolean;
 };
 
 export const loader: LoaderFunction = async ({ request, params }) => {
@@ -70,7 +72,12 @@ export const loader: LoaderFunction = async ({ request, params }) => {
     return redirect(`/projects/${projectId}/board`);
   }
 
-  return json<LoaderData>({ projectSummary: projectSummary });
+  const sidebarSession = await getSidebarSession(request);
+
+  return json<LoaderData>({
+    projectSummary: projectSummary,
+    sidebarOpen: sidebarSession.getIsOpen(),
+  });
 };
 
 export function ErrorBoundary({ error }: { error: Error }) {
@@ -94,7 +101,14 @@ export function CatchBoundary() {
 }
 
 export default function ProjectRoute() {
-  const { projectSummary } = useLoaderData() as LoaderData;
+  const { projectSummary, sidebarOpen } = useLoaderData() as LoaderData;
   const { name, description, image } = projectSummary;
-  return <ProjectView name={name} description={description} image={image} />;
+  return (
+    <ProjectView
+      name={name}
+      description={description}
+      image={image}
+      sidebarOpen={sidebarOpen}
+    />
+  );
 }
