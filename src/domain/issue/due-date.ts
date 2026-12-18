@@ -22,9 +22,11 @@ export const getDueDateStatus = (dueDate: number, today: number = Date.now()): D
 };
 
 export const formatDueDateLabel = (dueDate: number, today: number = Date.now()): string => {
+  const status = getDueDateStatus(dueDate, today);
+  if (status === "overdue") return "Overdue";
+  if (status === "today") return "Due today";
+
   const days = daysUntil(dueDate, today);
-  if (days < 0) return "Overdue";
-  if (days === 0) return "Due today";
   return `Due in ${days} ${days === 1 ? "day" : "days"}`;
 };
 

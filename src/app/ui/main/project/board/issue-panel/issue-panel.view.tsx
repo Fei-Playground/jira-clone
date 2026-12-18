@@ -200,10 +200,7 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
                     </div>
                     <div>
                       <p className="mb-1">Due date</p>
-                      <DueDate
-                        initDueDate={issue?.dueDate}
-                        readOnly={userIsNotReporter}
-                      />
+                      <DueDate initDueDate={issue?.dueDate} />
                     </div>
                     <div>
                       <p className="mb-1">Asignee</p>
