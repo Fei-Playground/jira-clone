@@ -27,7 +27,8 @@ export const formatDueDateLabel = (dueDate: number, today: number = Date.now()):
   if (status === "today") return "Due today";
 
   const days = daysUntil(dueDate, today);
-  return `Due in ${days} ${days === 1 ? "day" : "days"}`;
+  if (days === 1) return "Due tomorrow";
+  return `Due in ${days} days`;
 };
 
 export const formatDueDateInput = (dueDate?: number): string => {

@@ -45,7 +45,7 @@ const renderCard = (dueDate?: number): string =>
 /** The class list of the due-date label element, or undefined when the card has none. */
 const dueDateLabelClass = (markup: string): string | undefined => {
   const match =
-    /<span class="([^"]*)">(Overdue|Due today|Due in \d+ days?)<\/span>/.exec(
+    /<span class="([^"]*)">(Overdue|Due today|Due tomorrow|Due in \d+ days)<\/span>/.exec(
       markup
     );
 
@@ -75,8 +75,14 @@ describe("the due date label on a board card", () => {
     expect(dueDateLabelClass(markup)).toContain("text-font-warning");
   });
 
+  it("says Due tomorrow for an issue due tomorrow", () => {
+    const markup = renderCard(dayFromToday(1));
+
+    expect(markup).toContain(">Due tomorrow<");
+    expect(dueDateLabelClass(markup)).toContain("text-font-subtlest");
+  });
+
   it("counts the days for an issue due later", () => {
-    expect(renderCard(dayFromToday(1))).toContain(">Due in 1 day<");
     expect(renderCard(dayFromToday(4))).toContain(">Due in 4 days<");
     expect(renderCard(dayFromToday(12))).toContain(">Due in 12 days<");
   });
@@ -92,7 +98,7 @@ describe("the due date label on a board card", () => {
 
     expect(markup).toContain("Wire the board");
     expect(markup).toContain("23717058");
-    expect(markup).not.toMatch(/Overdue|Due today|Due in/);
+    expect(markup).not.toMatch(/Overdue|Due today|Due tomorrow|Due in/);
     expect(dueDateLabelClass(markup)).toBeUndefined();
   });
 
