@@ -72,6 +72,17 @@ interface Props {
   handleDragging: (isDragging: boolean) => void;
 }
 
+const MAX_TITLE_LENGTH = 40;
+
+export const formatIssueKey = (key: string, title: string): string => {
+  const truncatedTitle =
+    title.length > MAX_TITLE_LENGTH
+      ? `${title.slice(0, MAX_TITLE_LENGTH)}…`
+      : title;
+
+  return `${key} · ${truncatedTitle}`;
+};
+
 export const IssueCardContent = ({
   link,
   name,
@@ -88,7 +99,9 @@ export const IssueCardContent = ({
   >
     <Link to={link}>
       <>
-        <p className="line-clamp-2 min-h-[48px] w-full text-font">{name}</p>
+        <p className="line-clamp-2 min-h-[48px] w-full text-font">
+          {formatIssueKey(idPrefix, name)}
+        </p>
         <div className="flex items-center justify-between pt-4">
           <span className="flex items-center">
             <TaskIcon size={18} />
