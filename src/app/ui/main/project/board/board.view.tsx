@@ -5,7 +5,7 @@ import { DndProvider } from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
 import { Project } from "@domain/project";
 import { Category } from "@domain/category";
-import { IssueId } from "@domain/issue";
+import { Issue, IssueId } from "@domain/issue";
 import { Search } from "@app/ui/main/project/board/search";
 import { Kbd } from "@app/components/kbd-placeholder";
 import { UserAvatarList } from "./avatar-list";
@@ -39,6 +39,13 @@ export const BoardView = ({ project }: Props): JSX.Element => {
 interface Props {
   project: Project;
 }
+
+// Highest priority first, then the most recently created issue
+const compareIssues = (a: Issue, b: Issue): number => {
+  const byPriority = b.priority.order - a.priority.order;
+
+  return byPriority !== 0 ? byPriority : b.createdAt - a.createdAt;
+};
 
 const Categories = ({ categories }: CategoriesProps): JSX.Element => {
   const [isDragging, setIsDragging] = useState<boolean>(false);
@@ -83,13 +90,18 @@ const Categories = ({ categories }: CategoriesProps): JSX.Element => {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [onKeyDown]);
 
+  const sortedCategories = categories.map((category) => ({
+    ...category,
+    issues: [...category.issues].sort(compareIssues),
+  }));
+
   return (
     <section className="mt-12 flex h-full flex-col">
       <span className="mb-2 block justify-self-end font-primary-light text-2xs text-font-subtlest">
         Press <Kbd>Shift</Kbd> + <Kbd>N</Kbd> to create a new issue
       </span>
       <div className="flex h-full gap-3">
-        {categories.map((category) => (
+        {sortedCategories.map((category) => (
           <CategoryColumn
             key={category.id}
             category={category}
