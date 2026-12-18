@@ -11,6 +11,14 @@ import { Issue } from "./issue";
 
 const createdAt = new Date("2022-01-18 11:00").valueOf();
 
+// Due dates stay relative to the day the mock is read, so the demo issues
+// always cover an overdue date, one due today and upcoming ones.
+const daysFromNow = (days: number): number => {
+  const today = new Date();
+
+  return Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() + days);
+};
+
 // PROJECT 1
 export const todoIssuesMock1: Issue[] = [
   {
@@ -22,6 +30,7 @@ export const todoIssuesMock1: Issue[] = [
     asignee: userMock1,
     comments: [commentMock4, commentMock5],
     priority: priorityMedium,
+    dueDate: daysFromNow(-3),
     categoryType: "DONE",
     createdAt,
     updatedAt: new Date("2022-01-23 15:28").valueOf(),
@@ -38,6 +47,7 @@ export const inProgressIssuesMock1: Issue[] = [
     asignee: userMock2, // Woody
     comments: [],
     priority: priorityHigh,
+    dueDate: daysFromNow(0),
     categoryType: "IN_PROGRESS",
     createdAt,
     updatedAt: createdAt,
@@ -51,6 +61,7 @@ export const inProgressIssuesMock1: Issue[] = [
     asignee: usersMock[2], // Buzz Lightyear
     comments: [commentMock1, commentMock2],
     priority: priorityHigh,
+    dueDate: daysFromNow(4),
     categoryType: "IN_PROGRESS",
     createdAt,
     updatedAt: new Date("2022-01-23 17:50").valueOf(),
@@ -80,6 +91,7 @@ export const doneIssuesMock1: Issue[] = [
     asignee: userMock1,
     comments: [commentMock3],
     priority: priorityMedium,
+    dueDate: daysFromNow(1),
     categoryType: "DONE",
     createdAt,
     updatedAt: new Date("2022-01-23 02:04").valueOf(),
@@ -97,6 +109,7 @@ export const todoIssuesMock2: Issue[] = [
     asignee: userMock2,
     comments: [],
     priority: priorityMedium,
+    dueDate: daysFromNow(12),
     categoryType: "TODO",
     createdAt,
     updatedAt: new Date("2022-01-18 11:01").valueOf(),
@@ -125,6 +138,7 @@ export const inProgressIssuesMock2: Issue[] = [
     asignee: userMock1,
     comments: [],
     priority: priorityHigh,
+    dueDate: daysFromNow(2),
     categoryType: "IN_PROGRESS",
     createdAt,
     updatedAt: createdAt,
