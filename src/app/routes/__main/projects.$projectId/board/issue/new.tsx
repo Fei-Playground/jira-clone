@@ -9,6 +9,7 @@ import { UserId } from "@domain/user";
 import { ProjectId } from "@domain/project";
 import { CategoryId } from "@domain/category";
 import { Comment } from "@domain/comment";
+import { parseDueDateInput } from "@domain/issue";
 import { PriorityId } from "@domain/priority";
 import { isValidSort } from "@domain/filter";
 import { createIssue, CreateIssueInputData } from "@infrastructure/db/issue";
@@ -92,6 +93,7 @@ export const action: ActionFunction = async ({ request, params }) => {
     const priority = formData.get("priority") as PriorityId;
     const asigneeId = formData.get("asignee") as UserId;
     const reporterId = formData.get("reporter") as UserId;
+    const dueDate = parseDueDateInput(formData.get("dueDate"));
     const comments = JSON.parse(
       formData.get("comments") as string
     ) as Comment[];
@@ -103,6 +105,7 @@ export const action: ActionFunction = async ({ request, params }) => {
       asigneeId,
       reporterId,
       comments,
+      dueDate,
     };
 
     if (!name || textAreOnlySpaces(name)) {
