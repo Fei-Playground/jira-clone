@@ -24,7 +24,8 @@ export const CategoryColumn = (props: CategoryColumnProps): JSX.Element => {
   const fetcher = useFetcher();
   const sortBy = useSortBy();
   const { search } = useProjectStore();
-  const emptyCategory = category.issues.length === 0;
+  const issuesCount = category.issues.length;
+  const emptyCategory = issuesCount === 0;
   const issueLink = sortBy
     ? `issue/new?category=${category.type}&sortBy=${sortBy}`
     : `issue/new?category=${category.type}`;
@@ -108,9 +109,16 @@ export const CategoryColumn = (props: CategoryColumnProps): JSX.Element => {
       </div>
       {/* Column header */}
       <div className="sticky left-0 top-0 flex justify-between px-3 py-2.5 font-primary-light text-xs uppercase text-font-subtlest duration-200 ease-in-out">
-        <span className="flex gap-2">
+        <span className="flex items-center gap-2">
           <span>{category.name}</span>
-          {!emptyCategory && <span>( {category.issues.length} )</span>}
+          {!emptyCategory && (
+            <span className="rounded bg-background-neutral px-1 py-0.5 text-2xs">
+              {issuesCount}
+              <span className="sr-only">
+                {issuesCount === 1 ? " issue" : " issues"}
+              </span>
+            </span>
+          )}
         </span>
         <Link
           to={issueLink}
