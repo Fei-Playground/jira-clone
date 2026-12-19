@@ -1,0 +1,13 @@
+{
+  "name": "pe158-fixture-svc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fixture for the setup check: a service whose folder moves on the base branch.",
+  "scripts": {
+    "test": "node index.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "left-pad": "1.3.0"
+  }
+}
