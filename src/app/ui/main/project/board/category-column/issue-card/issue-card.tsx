@@ -7,6 +7,7 @@ import { Issue, IssueId } from "@domain/issue";
 import { PriorityId } from "@domain/priority";
 import { TaskIcon } from "@app/components/icons";
 import { PriorityIcon } from "@app/components/priority-icon";
+import { Tooltip } from "@app/components/tooltip";
 import { useSortBy } from "@app/hooks/useSortBy";
 import { getIssueSize } from "@utils/getIssueSize";
 
@@ -83,6 +84,10 @@ export const IssueCardContent = ({
   isSubmitting,
 }: IssueCardContentProps): JSX.Element => {
   const size = getIssueSize(storyPoints);
+  const sizeTooltip =
+    storyPoints === undefined
+      ? "No story points"
+      : `${storyPoints} ${storyPoints === 1 ? "story point" : "story points"}`;
 
   return (
     <div
@@ -102,19 +107,14 @@ export const IssueCardContent = ({
                 {idPrefix}
               </span>
             </span>
-            <span className="flex items-center gap-2">
-              <span
-                title={
-                  storyPoints === undefined
-                    ? "No story points"
-                    : `${storyPoints} story points`
-                }
-                className="rounded bg-background-neutral px-1.5 py-0.5 font-primary-light text-2xs text-font-subtlest"
-              >
-                {size}
-              </span>
+            <div className="flex items-center gap-2">
+              <Tooltip title={sizeTooltip}>
+                <span className="rounded bg-background-neutral px-1.5 py-0.5 font-primary-light text-2xs text-font-subtlest">
+                  {size}
+                </span>
+              </Tooltip>
               <PriorityIcon priority={priorityId} />
-            </span>
+            </div>
           </div>
         </>
       </Link>
