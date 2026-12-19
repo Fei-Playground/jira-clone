@@ -13,6 +13,7 @@ export interface Issue {
   asignee: User;
   comments: Comment[];
   priority: Priority;
+  storyPoints?: number;
   createdAt: number;
   updatedAt: number;
 }

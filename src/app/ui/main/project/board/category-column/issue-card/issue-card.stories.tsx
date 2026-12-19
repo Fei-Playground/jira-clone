@@ -33,6 +33,12 @@ const meta: Meta<typeof IssueCardContent> = {
         type: "text",
       },
     },
+    storyPoints: {
+      defaultValue: 3,
+      control: {
+        type: "number",
+      },
+    },
     isSubmitting: {
       defaultValue: false,
       control: {
@@ -63,6 +69,7 @@ export const Default: Story = {
           name={args?.name || "Issue name"}
           priorityId={args?.priorityId || "low"}
           idPrefix={args?.idPrefix || "1234"}
+          storyPoints={args?.storyPoints}
           isSubmitting={args?.isSubmitting || false}
         />
       ))}
@@ -76,6 +83,7 @@ export const Standard: Story = {
     name: "Issue 1",
     priorityId: "high",
     idPrefix: "1234",
+    storyPoints: 3,
     isSubmitting: false,
   },
 };
@@ -86,6 +94,7 @@ export const LongName: Story = {
     name: "This is a very long issue name that should be truncated",
     priorityId: "high",
     idPrefix: "1234",
+    storyPoints: 8,
     isSubmitting: false,
   },
 };
@@ -96,6 +105,17 @@ export const Submitting: Story = {
     name: "Submitting issue",
     priorityId: "low",
     idPrefix: "1234",
+    storyPoints: 2,
     isSubmitting: true,
+  },
+};
+
+export const Unsized: Story = {
+  args: {
+    link: "https://google.com",
+    name: "Issue without story points",
+    priorityId: "medium",
+    idPrefix: "1234",
+    isSubmitting: false,
   },
 };

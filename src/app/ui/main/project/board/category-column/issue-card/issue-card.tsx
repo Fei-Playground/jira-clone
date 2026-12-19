@@ -7,7 +7,9 @@ import { Issue, IssueId } from "@domain/issue";
 import { PriorityId } from "@domain/priority";
 import { TaskIcon } from "@app/components/icons";
 import { PriorityIcon } from "@app/components/priority-icon";
+import { Tooltip } from "@app/components/tooltip";
 import { useSortBy } from "@app/hooks/useSortBy";
+import { getIssueSize } from "@utils/getIssueSize";
 
 export interface DropItem {
   issueId: IssueId;
@@ -59,6 +61,7 @@ export const IssueCard = ({
         name={issue.name}
         priorityId={issue.priority.id}
         idPrefix={issueIdPrefix}
+        storyPoints={issue.storyPoints}
         isSubmitting={isSubmitting}
       />
     </div>
@@ -77,37 +80,54 @@ export const IssueCardContent = ({
   name,
   priorityId,
   idPrefix,
+  storyPoints,
   isSubmitting,
-}: IssueCardContentProps): JSX.Element => (
-  <div
-    style={{ minWidth: "200px" }}
-    className={cx(
-      "flex w-full cursor-pointer flex-col rounded border-none bg-elevation-surface-raised p-3 text-left shadow-xs duration-200 ease-in-out hover:bg-elevation-surface-raised-hovered active:bg-elevation-surface-raised-pressed",
-      isSubmitting && "opacity-50"
-    )}
-  >
-    <Link to={link}>
-      <>
-        <p className="line-clamp-2 min-h-[48px] w-full text-font">{name}</p>
-        <div className="flex items-center justify-between pt-4">
-          <span className="flex items-center">
-            <TaskIcon size={18} />
-            <span className="ml-1.5 text-2xs text-font-subtlest">
-              {idPrefix}
+}: IssueCardContentProps): JSX.Element => {
+  const size = getIssueSize(storyPoints);
+  const sizeTooltip =
+    storyPoints === undefined
+      ? "No story points"
+      : `${storyPoints} ${storyPoints === 1 ? "story point" : "story points"}`;
+
+  return (
+    <div
+      style={{ minWidth: "200px" }}
+      className={cx(
+        "flex w-full cursor-pointer flex-col rounded border-none bg-elevation-surface-raised p-3 text-left shadow-xs duration-200 ease-in-out hover:bg-elevation-surface-raised-hovered active:bg-elevation-surface-raised-pressed",
+        isSubmitting && "opacity-50"
+      )}
+    >
+      <Link to={link}>
+        <>
+          <p className="line-clamp-2 min-h-[48px] w-full text-font">{name}</p>
+          <div className="flex items-center justify-between pt-4">
+            <span className="flex items-center">
+              <TaskIcon size={18} />
+              <span className="ml-1.5 text-2xs text-font-subtlest">
+                {idPrefix}
+              </span>
             </span>
-          </span>
-          <PriorityIcon priority={priorityId} />
-        </div>
-      </>
-    </Link>
-  </div>
-);
+            <div className="flex items-center gap-2">
+              <Tooltip title={sizeTooltip}>
+                <span className="rounded bg-background-neutral px-1.5 py-0.5 font-primary-light text-2xs text-font-subtlest">
+                  {size}
+                </span>
+              </Tooltip>
+              <PriorityIcon priority={priorityId} />
+            </div>
+          </div>
+        </>
+      </Link>
+    </div>
+  );
+};
 
 interface IssueCardContentProps {
   link: string;
   name: string;
   priorityId: PriorityId;
   idPrefix: string;
+  storyPoints?: number;
   isSubmitting: boolean;
 }
 

@@ -36,6 +36,7 @@ export const getIssue = async (issueId: IssueId): Promise<Issue | null> => {
     id: issueDb.id,
     name: issueDb.name,
     description: issueDb.description || undefined,
+    storyPoints: issueDb.storyPoints ?? undefined,
     categoryType: issueDb.category.type as CategoryType,
     priority: issueDb.priority as Priority,
     asignee: dnull(issueDb.asignee),
