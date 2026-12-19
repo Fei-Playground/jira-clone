@@ -29,7 +29,7 @@ const renderCard = (storyPoints?: number): string => {
 };
 
 const sizeLabelIn = (cardHtml: string): string => {
-  const label = cardHtml.match(/>([SML]|Unsized)<\/span>/);
+  const label = cardHtml.match(/>([SML]|\?)<\/span>/);
 
   if (!label) throw new Error(`The card shows no size label: ${cardHtml}`);
 
@@ -56,14 +56,14 @@ describe("IssueCard", () => {
     expect(renderCard(1)).toContain(">1 story point<");
   });
 
-  it("shows Unsized for an issue without story points", () => {
+  it("shows ? for an issue without story points", () => {
     const card = renderCard(undefined);
 
-    expect(sizeLabelIn(card)).toBe("Unsized");
+    expect(sizeLabelIn(card)).toBe("?");
     expect(card).toContain(">No story points<");
   });
 
-  it("shows Unsized for an issue whose story points do not reach the smallest size", () => {
-    expect(sizeLabelIn(renderCard(0))).toBe("Unsized");
+  it("shows ? for an issue whose story points do not reach the smallest size", () => {
+    expect(sizeLabelIn(renderCard(0))).toBe("?");
   });
 });

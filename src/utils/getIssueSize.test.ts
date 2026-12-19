@@ -17,14 +17,14 @@ describe("getIssueSize", () => {
     expect(getIssueSize(storyPoints)).toBe(size);
   });
 
-  it("is Unsized when the issue has no story points", () => {
-    expect(getIssueSize(undefined)).toBe("Unsized");
-    expect(getIssueSize(null)).toBe("Unsized");
-    expect(getIssueSize()).toBe("Unsized");
+  it("is ? when the issue has no story points", () => {
+    expect(getIssueSize(undefined)).toBe("?");
+    expect(getIssueSize(null)).toBe("?");
+    expect(getIssueSize()).toBe("?");
   });
 
-  it("is Unsized for story points that do not reach the smallest size", () => {
-    expect(getIssueSize(0)).toBe("Unsized");
-    expect(getIssueSize(-3)).toBe("Unsized");
+  it("is ? for story points that do not reach the smallest size", () => {
+    expect(getIssueSize(0)).toBe("?");
+    expect(getIssueSize(-3)).toBe("?");
   });
 });

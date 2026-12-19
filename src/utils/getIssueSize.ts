@@ -1,13 +1,13 @@
-export type IssueSize = "S" | "M" | "L" | "Unsized";
+export type IssueSize = "S" | "M" | "L" | "?";
 
 /**
  * Turns an issue's story points into the size label shown on the board.
  * 1-2 points are "S", 3-5 are "M" and 8 or more are "L".
- * An issue without story points (or with none worth sizing) is "Unsized".
+ * An issue without story points (or with none worth sizing) is "?".
  */
 export const getIssueSize = (storyPoints?: number | null): IssueSize => {
   if (storyPoints === undefined || storyPoints === null) {
-    return "Unsized";
+    return "?";
   }
 
   if (storyPoints >= 8) {
@@ -22,5 +22,5 @@ export const getIssueSize = (storyPoints?: number | null): IssueSize => {
     return "S";
   }
 
-  return "Unsized";
+  return "?";
 };
