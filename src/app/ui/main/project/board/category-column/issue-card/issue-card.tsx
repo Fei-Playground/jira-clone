@@ -8,6 +8,7 @@ import { PriorityId } from "@domain/priority";
 import { TaskIcon } from "@app/components/icons";
 import { PriorityIcon } from "@app/components/priority-icon";
 import { useSortBy } from "@app/hooks/useSortBy";
+import { formatIssueAge } from "@utils/formatIssueAge";
 
 export interface DropItem {
   issueId: IssueId;
@@ -59,6 +60,7 @@ export const IssueCard = ({
         name={issue.name}
         priorityId={issue.priority.id}
         idPrefix={issueIdPrefix}
+        createdAt={issue.createdAt}
         isSubmitting={isSubmitting}
       />
     </div>
@@ -77,6 +79,7 @@ export const IssueCardContent = ({
   name,
   priorityId,
   idPrefix,
+  createdAt,
   isSubmitting,
 }: IssueCardContentProps): JSX.Element => (
   <div
@@ -96,7 +99,13 @@ export const IssueCardContent = ({
               {idPrefix}
             </span>
           </span>
-          <PriorityIcon priority={priorityId} />
+          <span className="flex items-center gap-2">
+            <span className="text-2xs text-font-subtlest">
+              <span className="sr-only">Created </span>
+              {formatIssueAge(createdAt)}
+            </span>
+            <PriorityIcon priority={priorityId} />
+          </span>
         </div>
       </>
     </Link>
@@ -108,6 +117,7 @@ interface IssueCardContentProps {
   name: string;
   priorityId: PriorityId;
   idPrefix: string;
+  createdAt: number;
   isSubmitting: boolean;
 }
 
