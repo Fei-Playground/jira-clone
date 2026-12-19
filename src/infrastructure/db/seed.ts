@@ -78,6 +78,7 @@ const createIssueIfNotExists = async (issue: Issue, categoryId: CategoryId): Pro
       id: issue.id,
       name: issue.name,
       description: issue.description,
+      storyPoints: issue.storyPoints,
       category: { connect: { id: categoryId } },
       asignee: { connect: { id: issue.asignee.id } },
       reporter: { connect: { id: issue.reporter.id } },
@@ -90,7 +91,9 @@ const createIssueIfNotExists = async (issue: Issue, categoryId: CategoryId): Pro
         })),
       },
     },
-    update: {},
+    // Story points are kept in sync on records that already exist, so a
+    // database seeded before the sizes existed picks them up.
+    update: { storyPoints: issue.storyPoints },
   });
 };
 
