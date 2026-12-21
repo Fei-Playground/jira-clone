@@ -54,28 +54,43 @@ const renderCard = (issue: Pick<Issue, "dueDate">): string =>
 
 describe("IssueCard due date label", () => {
   it("shows the label the issue's due date gives, below the title", () => {
-    const markup = renderCard({ dueDate: dayFromToday(1) });
+    const markup = renderCard({ dueDate: dayFromToday(6) });
 
-    expect(markup).toContain("Due tomorrow");
-    expect(markup.indexOf("Due tomorrow")).toBeGreaterThan(
+    expect(markup).toContain("Due in 6 days");
+    expect(markup.indexOf("Due in 6 days")).toBeGreaterThan(
       markup.indexOf(issueMock.name)
     );
-    // A label that is not overdue is subtle text, never the danger colour.
+  });
+
+  it("keeps a date that is not close yet in subtle text", () => {
+    const markup = renderCard({ dueDate: dayFromToday(6) });
+
     expect(markup).toMatch(
-      /class="[^"]*text-font-subtlest[^"]*">Due tomorrow</
+      /class="[^"]*text-font-subtlest[^"]*">Due in 6 days</
     );
     expect(markup).not.toContain("text-font-danger");
+    expect(markup).not.toContain("text-font-warning");
+  });
+
+  it("marks a date within the next two days as amber", () => {
+    for (const offset of [0, 1, 2]) {
+      const markup = renderCard({ dueDate: dayFromToday(offset) });
+
+      expect(markup).toContain("text-font-warning");
+      expect(markup).not.toContain("text-font-danger");
+    }
   });
 
   it("shows how many days are left", () => {
     expect(renderCard({ dueDate: dayFromToday(6) })).toContain("Due in 6 days");
   });
 
-  it("marks an overdue issue's label as danger", () => {
+  it("marks an overdue issue's label as danger, not amber", () => {
     const markup = renderCard({ dueDate: dayFromToday(-2) });
 
     expect(markup).toContain("Overdue");
     expect(markup).toContain("text-font-danger");
+    expect(markup).not.toContain("text-font-warning");
   });
 
   it("shows no label when the issue has no due date", () => {

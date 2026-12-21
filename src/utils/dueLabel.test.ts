@@ -3,7 +3,7 @@
 // environment instead of the jsdom one vite.config.ts asks for. It only calls
 // the helper, so it needs no DOM.
 import { describe, expect, it } from "vitest";
-import { formatIssueDueLabel, OVERDUE_LABEL } from "@utils/dueLabel";
+import { DUE_SOON_DAYS, formatIssueDueLabel, isDueSoon, OVERDUE_LABEL } from "@utils/dueLabel";
 
 // A zone west of UTC, where "2024-05-20" parsed as UTC midnight lands on the
 // previous local day: it is what makes the date-only handling observable. The
@@ -43,6 +43,38 @@ describe("formatIssueDueLabel", () => {
   it("labels a past due date as overdue", () => {
     expect(formatIssueDueLabel("2024-05-19", today)).toBe("Overdue");
     expect(OVERDUE_LABEL).toBe("Overdue");
+  });
+});
+
+describe("isDueSoon", () => {
+  it("is true for a due date later today and for the two days after", () => {
+    expect(DUE_SOON_DAYS).toBe(2);
+    expect(isDueSoon("2024-05-20", today)).toBe(true);
+    expect(isDueSoon("2024-05-21", today)).toBe(true);
+    expect(isDueSoon("2024-05-22", today)).toBe(true);
+  });
+
+  it("is false once the due date is further off", () => {
+    expect(isDueSoon("2024-05-23", today)).toBe(false);
+    expect(isDueSoon("2024-06-03", today)).toBe(false);
+  });
+
+  it("is false for an overdue date, which is never 'soon'", () => {
+    expect(isDueSoon("2024-05-19", today)).toBe(false);
+    expect(isDueSoon("2024-04-01", today)).toBe(false);
+  });
+
+  it("is false when there is no due date to read", () => {
+    expect(isDueSoon(null, today)).toBe(false);
+    expect(isDueSoon("", today)).toBe(false);
+    expect(isDueSoon("   ", today)).toBe(false);
+    expect(isDueSoon("not-a-date", today)).toBe(false);
+  });
+
+  it("reads a timestamp by the local day it falls on", () => {
+    // 02:00 UTC on 21 May is 22:00 on 20 May in this zone: still today.
+    expect(isDueSoon("2024-05-21T02:00:00Z", today)).toBe(true);
+    expect(isDueSoon("2024-05-24T02:00:00Z", today)).toBe(false);
   });
 });
 
