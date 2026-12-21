@@ -1,6 +1,7 @@
 import * as Avatar from "@radix-ui/react-avatar";
 import { User, getRandomPastelColor } from "@domain/user";
 import { Tooltip } from "@app/components/tooltip";
+import { initialsFromName } from "@utils/initials";
 
 export const UserAvatar = ({
   name,
@@ -16,11 +17,7 @@ export const UserAvatar = ({
     minWidth: `${size}px`,
     height: `${size}px`,
   };
-  const acronym = name
-    .split(" ")
-    .slice(0, 2)
-    .map((word) => word[0].toUpperCase())
-    .join("");
+  const initials = initialsFromName(name);
 
   return (
     <Tooltip title={name} show={tooltip}>
@@ -40,7 +37,7 @@ export const UserAvatar = ({
             fontSize: `${size / 2}px`,
           }}
         >
-          {acronym}
+          {initials}
         </Avatar.Fallback>
       </Avatar.Root>
     </Tooltip>

@@ -5,9 +5,11 @@ import { useDrag } from "react-dnd";
 import { CategoryId } from "@domain/category";
 import { Issue, IssueId } from "@domain/issue";
 import { PriorityId } from "@domain/priority";
+import { User } from "@domain/user";
 import { TaskIcon } from "@app/components/icons";
 import { PriorityIcon } from "@app/components/priority-icon";
 import { Tooltip } from "@app/components/tooltip";
+import { UserAvatar } from "@app/components/user-avatar";
 import { useSortBy } from "@app/hooks/useSortBy";
 import { getIssueSize } from "@utils/getIssueSize";
 
@@ -60,6 +62,7 @@ export const IssueCard = ({
         link={issueLink}
         name={issue.name}
         priorityId={issue.priority.id}
+        asignee={issue.asignee}
         idPrefix={issueIdPrefix}
         storyPoints={issue.storyPoints}
         isSubmitting={isSubmitting}
@@ -79,6 +82,7 @@ export const IssueCardContent = ({
   link,
   name,
   priorityId,
+  asignee,
   idPrefix,
   storyPoints,
   isSubmitting,
@@ -114,6 +118,7 @@ export const IssueCardContent = ({
                 </span>
               </Tooltip>
               <PriorityIcon priority={priorityId} />
+              <UserAvatar {...asignee} size={24} tooltip />
             </div>
           </div>
         </>
@@ -126,6 +131,7 @@ interface IssueCardContentProps {
   link: string;
   name: string;
   priorityId: PriorityId;
+  asignee: User;
   idPrefix: string;
   storyPoints?: number;
   isSubmitting: boolean;
