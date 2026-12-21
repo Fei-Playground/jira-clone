@@ -8,7 +8,7 @@ import { PriorityId } from "@domain/priority";
 import { TaskIcon } from "@app/components/icons";
 import { PriorityIcon } from "@app/components/priority-icon";
 import { useSortBy } from "@app/hooks/useSortBy";
-import { formatIssueDueLabel } from "@utils/dueLabel";
+import { formatIssueDueLabel, OVERDUE_LABEL } from "@utils/dueLabel";
 
 export interface DropItem {
   issueId: IssueId;
@@ -99,7 +99,7 @@ export const IssueCardContent = ({
             <span
               className={cx(
                 "mt-1 block text-2xs uppercase",
-                dueLabel === "Overdue"
+                dueLabel === OVERDUE_LABEL
                   ? "text-font-danger"
                   : "text-font-subtlest"
               )}
