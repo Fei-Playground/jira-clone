@@ -15,4 +15,5 @@ export interface Issue {
   priority: Priority;
   createdAt: number;
   updatedAt: number;
+  dueDate?: string | null;
 }
