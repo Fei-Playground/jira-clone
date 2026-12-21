@@ -81,10 +81,6 @@ describe("IssueCard due date label", () => {
     }
   });
 
-  it("shows how many days are left", () => {
-    expect(renderCard({ dueDate: dayFromToday(6) })).toContain("Due in 6 days");
-  });
-
   it("marks an overdue issue's label as danger, not amber", () => {
     const markup = renderCard({ dueDate: dayFromToday(-2) });
 

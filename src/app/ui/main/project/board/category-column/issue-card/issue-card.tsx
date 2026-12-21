@@ -84,14 +84,14 @@ export const IssueCardContent = ({
 }: IssueCardContentProps): JSX.Element => {
   const now = new Date();
   const dueLabel = formatIssueDueLabel(dueDate ?? null, now);
-  const dueSoon = isDueSoon(dueDate ?? null, now);
 
   // Overdue wins over due soon: a missed date is the louder signal of the two.
-  const dueLabelColor = cx(
-    dueLabel === OVERDUE_LABEL && "text-font-danger",
-    dueLabel !== OVERDUE_LABEL && dueSoon && "text-font-warning",
-    dueLabel !== OVERDUE_LABEL && !dueSoon && "text-font-subtlest"
-  );
+  const dueLabelColor =
+    dueLabel === OVERDUE_LABEL
+      ? "text-font-danger"
+      : isDueSoon(dueDate ?? null, now)
+        ? "text-font-warning"
+        : "text-font-subtlest";
 
   return (
     <div
