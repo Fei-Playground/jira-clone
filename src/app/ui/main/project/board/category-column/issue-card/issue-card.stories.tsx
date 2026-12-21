@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { withRemixStub } from "@app/stories/utils";
+import { userMock1, userMock2, usersMock } from "@domain/user";
 import { IssueCardContent } from "./issue-card";
 
 const meta: Meta<typeof IssueCardContent> = {
@@ -68,6 +69,7 @@ export const Default: Story = {
           link={args?.link || "https://google.com"}
           name={args?.name || "Issue name"}
           priorityId={args?.priorityId || "low"}
+          asignee={args?.asignee || userMock1}
           idPrefix={args?.idPrefix || "1234"}
           storyPoints={args?.storyPoints}
           isSubmitting={args?.isSubmitting || false}
@@ -82,6 +84,7 @@ export const Standard: Story = {
     link: "https://google.com",
     name: "Issue 1",
     priorityId: "high",
+    asignee: usersMock[2],
     idPrefix: "1234",
     storyPoints: 3,
     isSubmitting: false,
@@ -93,6 +96,7 @@ export const LongName: Story = {
     link: "https://google.com",
     name: "This is a very long issue name that should be truncated",
     priorityId: "high",
+    asignee: userMock1,
     idPrefix: "1234",
     storyPoints: 8,
     isSubmitting: false,
@@ -104,6 +108,7 @@ export const Submitting: Story = {
     link: "https://google.com",
     name: "Submitting issue",
     priorityId: "low",
+    asignee: userMock2,
     idPrefix: "1234",
     storyPoints: 2,
     isSubmitting: true,
@@ -115,6 +120,7 @@ export const Unsized: Story = {
     link: "https://google.com",
     name: "Issue without story points",
     priorityId: "medium",
+    asignee: usersMock[8],
     idPrefix: "1234",
     isSubmitting: false,
   },
