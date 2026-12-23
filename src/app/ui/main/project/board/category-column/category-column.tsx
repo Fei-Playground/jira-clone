@@ -107,10 +107,10 @@ export const CategoryColumn = (props: CategoryColumnProps): JSX.Element => {
         </div>
       </div>
       {/* Column header */}
-      <div className="sticky left-0 top-0 flex justify-between px-3 py-2.5 font-primary-light text-xs uppercase text-font-subtlest duration-200 ease-in-out">
-        <span className="flex gap-1">
+      <div className="sticky left-0 top-0 flex justify-between px-3 py-2.5 font-primary-light text-xs uppercase duration-200 ease-in-out">
+        <span className="flex gap-1 text-font-subtle">
           <span>{category.name}</span>
-          <span>({category.issues.length})</span>
+          <span className="text-font-subtlest">({category.issues.length})</span>
         </span>
         <Link
           to={issueLink}
