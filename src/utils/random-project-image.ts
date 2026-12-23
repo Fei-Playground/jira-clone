@@ -1,5 +1,8 @@
+const FIRST_PROJECT_IMAGE = 1;
+const LAST_PROJECT_IMAGE = 25;
+
 export const getRandomProjectImage = (): string => {
-  const randomNumber = getRandomNumberBetweenRange(0, 26);
+  const randomNumber = getRandomNumberBetweenRange(FIRST_PROJECT_IMAGE, LAST_PROJECT_IMAGE);
   return `/images/projects/${randomNumber}.svg`;
 };
 
