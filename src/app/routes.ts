@@ -15,6 +15,7 @@ export default [
       route("board", "routes/__main/projects.$projectId/board.tsx", [
         route("issue/new", "routes/__main/projects.$projectId/board/issue/new.tsx"),
         route("issue/:issueId", "routes/__main/projects.$projectId/board/issue/$issueId.tsx"),
+        route("issue/issue-event", "routes/__main/projects.$projectId/board/issue/issue-event.ts"),
       ]),
       route("server-error", "routes/__main/projects.$projectId/server-error.tsx"),
       route("*", "routes/__main/projects.$projectId/$.tsx"),

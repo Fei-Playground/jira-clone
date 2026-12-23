@@ -5,16 +5,16 @@ import { emitter } from "@app/events/emitter.server";
 
 export async function loader({ request }: LoaderFunctionArgs) {
   return eventStream(request.signal, (send) => {
-    const handleIssueCreated = (message: string) => {
-      send({ event: EVENTS.ISSUE_CREATED, data: message });
+    const handleIssueCreated = (message: number) => {
+      send({ event: EVENTS.ISSUE_CREATED, data: String(message) });
     };
 
-    const handleIssueChanged = (message: string) => {
-      send({ event: EVENTS.ISSUE_CHANGED, data: message });
+    const handleIssueChanged = (message: number) => {
+      send({ event: EVENTS.ISSUE_CHANGED, data: String(message) });
     };
 
-    const handleIssueDeleted = (message: string) => {
-      send({ event: EVENTS.ISSUE_DELETED, data: message });
+    const handleIssueDeleted = (message: number) => {
+      send({ event: EVENTS.ISSUE_DELETED, data: String(message) });
     };
 
     emitter.on(EVENTS.ISSUE_CREATED, handleIssueCreated);
