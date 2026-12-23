@@ -61,10 +61,12 @@ export const CategoryColumn = (props: CategoryColumnProps): JSX.Element => {
     [category.id]
   );
 
-  const filteredIssues = (): Issue[] =>
-    category.issues.filter((issue) => {
-      return issue.name.toLowerCase().includes(search);
+  const filteredIssues = (): Issue[] => {
+    const query = search.trim().toLowerCase();
+    return category.issues.filter((issue) => {
+      return issue.name.toLowerCase().includes(query);
     });
+  };
 
   useEffect(() => {
     if (fetcher.data && fetcher.data.issueId) {
