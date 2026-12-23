@@ -77,7 +77,9 @@ const Categories = ({ categories }: CategoriesProps): JSX.Element => {
 
   // Revalidate to update category columns on event received
   useEffect(() => {
-    // Every subscription starts as null, so nothing was received yet on mount
+    // Every subscription starts as null, so nothing was received yet on mount.
+    // Refetching on mount is unnecessary: the categories rendered below come
+    // from the route loader (board.tsx), which has already run for this render.
     if (!issueCreated && !issueChanged && !issueDeleted) return;
 
     revalidate();
