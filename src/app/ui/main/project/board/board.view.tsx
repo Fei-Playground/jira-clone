@@ -53,13 +53,16 @@ const Categories = ({ categories }: CategoriesProps): JSX.Element => {
     setSubmittingIssues([]);
   }
 
-  // Data created
-  useEventSource("board/issue/issue-event", {
+  const issueCreated = useEventSource("board/issue/issue-event", {
     event: EVENTS.ISSUE_CREATED,
   });
 
-  const dataUpdated = useEventSource("board/issue/issue-event", {
+  const issueChanged = useEventSource("board/issue/issue-event", {
     event: EVENTS.ISSUE_CHANGED,
+  });
+
+  const issueDeleted = useEventSource("board/issue/issue-event", {
+    event: EVENTS.ISSUE_DELETED,
   });
 
   const onKeyDown = useCallback(
@@ -74,8 +77,13 @@ const Categories = ({ categories }: CategoriesProps): JSX.Element => {
 
   // Revalidate to update category columns on event received
   useEffect(() => {
+    // Every subscription starts as null, so nothing was received yet on mount.
+    // Refetching on mount is unnecessary: the categories rendered below come
+    // from the route loader (board.tsx), which has already run for this render.
+    if (!issueCreated && !issueChanged && !issueDeleted) return;
+
     revalidate();
-  }, [dataUpdated, revalidate]);
+  }, [issueCreated, issueChanged, issueDeleted, revalidate]);
 
   useEffect(() => {
     window.addEventListener("keydown", onKeyDown);
