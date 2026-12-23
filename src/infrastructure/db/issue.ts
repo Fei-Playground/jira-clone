@@ -94,6 +94,22 @@ export const createIssue = async (issue: CreateIssueInputData): Promise<IssueId>
 
 export type UpdateIssueInputData = CreateIssueInputData & { id: IssueId };
 export const updateIssue = async (issue: UpdateIssueInputData) => {
+  const existingComments = await db.comment.findMany({
+    where: { issueId: issue.id },
+    select: { id: true, message: true },
+  });
+  const existingMessages = new Map(
+    existingComments.map((comment) => [comment.id, comment.message])
+  );
+
+  // Only write the comments whose text actually changed: Prisma re-stamps
+  // `updatedAt` on any non-empty update payload, so upserting an unchanged
+  // comment would mark it as edited. An id missing from the map is a comment
+  // the panel has not persisted yet (a temp id), so it counts as changed.
+  const changedComments = issue.comments.filter(
+    (comment) => existingMessages.get(comment.id) !== comment.message
+  );
+
   await db.issue.update({
     where: {
       id: issue.id,
@@ -102,24 +118,27 @@ export const updateIssue = async (issue: UpdateIssueInputData) => {
       ...issue,
       priority: undefined,
       priorityId: issue.priority,
-      comments: {
-        upsert: issue.comments.map((comment) => {
-          const commentInput: Omit<Prisma.CommentCreateInput, "issue"> = {
-            id: comment.id,
-            message: comment.message,
-            user: { connect: { id: comment.user.id } },
-          };
+      comments:
+        changedComments.length === 0
+          ? undefined
+          : {
+              upsert: changedComments.map((comment) => {
+                const commentInput: Omit<Prisma.CommentCreateInput, "issue"> = {
+                  id: comment.id,
+                  message: comment.message,
+                  user: { connect: { id: comment.user.id } },
+                };
 
-          return {
-            where: { id: comment.id },
-            create: {
-              ...commentInput,
-              id: undefined,
+                return {
+                  where: { id: comment.id },
+                  create: {
+                    ...commentInput,
+                    id: undefined,
+                  },
+                  update: commentInput,
+                };
+              }),
             },
-            update: commentInput,
-          };
-        }),
-      },
     },
   });
 };
