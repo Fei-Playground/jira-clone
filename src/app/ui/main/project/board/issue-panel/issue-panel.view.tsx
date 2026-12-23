@@ -98,6 +98,13 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
     setComments(updatedComments);
   };
 
+  const updateComment = (commentId: CommentId, message: string): void => {
+    const updatedComments = comments.map((comment) =>
+      comment.id === commentId ? { ...comment, message } : comment
+    );
+    setComments(updatedComments);
+  };
+
   useEffect(() => {
     window.addEventListener("keydown", onKeyDown);
 
@@ -178,6 +185,7 @@ export const IssuePanel = ({ issue }: Props): JSX.Element => {
                             <ViewComment
                               comment={comment}
                               removeComment={removeComment}
+                              updateComment={updateComment}
                             />
                           </li>
                         ))}

@@ -10,6 +10,7 @@ import { formatDateTime } from "@utils/formatDateTime";
 export const ViewComment = ({
   comment,
   removeComment,
+  updateComment,
 }: ViewCommentProps): JSX.Element => {
   const { user } = useUserStore();
   const [isEditing, setIsEditing] = useState<boolean>(false);
@@ -33,6 +34,7 @@ export const ViewComment = ({
   };
 
   const save = (commentText: string): void => {
+    updateComment(comment.id, commentText);
     setMessage(commentText);
     setIsEditing(false);
   };
@@ -114,4 +116,5 @@ const commentIsEdited = (comment: Comment): boolean => {
 interface ViewCommentProps {
   comment: Comment;
   removeComment: (commentId: CommentId) => void;
+  updateComment: (commentId: CommentId, message: string) => void;
 }
