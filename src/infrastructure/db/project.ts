@@ -47,6 +47,7 @@ export const getProject = async (
               name: true,
               priority: true,
               createdAt: true,
+              updatedAt: true,
               reporter: true,
               asignee: true,
             },
@@ -79,12 +80,12 @@ export const getProject = async (
         reporter: dnull(issue.reporter),
         asignee: dnull(issue.asignee),
         comments: [],
-        createdAt: issue.createdAt.getDate(),
-        updatedAt: issue.createdAt.getDate(),
+        createdAt: issue.createdAt.getTime(),
+        updatedAt: issue.updatedAt.getTime(),
       })),
     })),
-    createdAt: projectDb.createdAt.getDate(),
-    updatedAt: projectDb.updatedAt.getDate(),
+    createdAt: projectDb.createdAt.getTime(),
+    updatedAt: projectDb.updatedAt.getTime(),
   };
 
   return project;
@@ -115,7 +116,7 @@ export const getProjectSummary = async (projectId: ProjectId): Promise<ProjectSu
     name: projectSummaryDb.name,
     description: projectSummaryDb.description || "",
     image: projectSummaryDb.image,
-    createdAt: projectSummaryDb.createdAt.getDate(),
+    createdAt: projectSummaryDb.createdAt.getTime(),
   };
 
   return projectSummary;
@@ -147,7 +148,7 @@ export const getProjectsSummary = async (userId: UserId): Promise<ProjectSummary
     name: projectSummaryDb.name,
     image: projectSummaryDb.image,
     description: projectSummaryDb.description || "",
-    createdAt: projectSummaryDb.createdAt.getDate(),
+    createdAt: projectSummaryDb.createdAt.getTime(),
   }));
 
   return projectsSummary;
