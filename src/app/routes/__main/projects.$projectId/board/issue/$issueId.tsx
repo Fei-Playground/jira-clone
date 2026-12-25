@@ -4,7 +4,13 @@ import type {
   MetaFunction,
 } from "react-router";
 import { redirect, data as json } from "react-router";
-import { useLoaderData, useLocation, useNavigate } from "react-router";
+import {
+  isRouteErrorResponse,
+  useLoaderData,
+  useLocation,
+  useNavigate,
+  useRouteError,
+} from "react-router";
 import invariant from "tiny-invariant";
 import cx from "classix";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -24,6 +30,7 @@ import {
 import { deleteComment } from "@infrastructure/db/comment";
 import { IssuePanel } from "@app/ui/main/project/board/issue-panel";
 import { Error404 } from "@app/components/error-404";
+import { Error500 } from "@app/components/error-500";
 import { textAreOnlySpaces } from "@utils/text-are-only-spaces";
 import { EVENTS } from "@app/events";
 import { emitter } from "@app/events/emitter.server";
@@ -158,7 +165,8 @@ export const action: ActionFunction = async ({ request, params }) => {
   return redirect(previousUrl);
 };
 
-export function CatchBoundary() {
+export function ErrorBoundary() {
+  const error = useRouteError();
   const location = useLocation();
   const navigate = useNavigate();
   const boardUrl = location.pathname.split("/issue")[0];
@@ -166,6 +174,15 @@ export function CatchBoundary() {
   const handleProgrammaticNavigation = () => {
     navigate(boardUrl);
   };
+
+  if (!(isRouteErrorResponse(error) && error.status === 404)) {
+    const errorMessage = "The issue page failed. Navigate to the board page";
+    return (
+      <div className="flex h-full items-center justify-center">
+        <Error500 message={errorMessage} href={boardUrl} />
+      </div>
+    );
+  }
 
   return (
     <Dialog.Root open={true}>
