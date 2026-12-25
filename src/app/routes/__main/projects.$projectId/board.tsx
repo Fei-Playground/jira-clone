@@ -3,7 +3,7 @@ import type {
   ActionFunction,
   MetaFunction,
 } from "react-router";
-import { data as json, redirect } from "react-router";
+import { data as json } from "react-router";
 import { useLoaderData } from "react-router";
 import invariant from "tiny-invariant";
 import { Project, ProjectId } from "@domain/project";
@@ -80,10 +80,6 @@ export const loader: LoaderFunction = async ({ request, params }) => {
     throw new Response("Not Found", {
       status: 404,
     });
-  }
-
-  if (url.pathname === `/projects/${projectId}`) {
-    return redirect(`/projects/${projectId}/board`);
   }
 
   return json<LoaderData>({ project });
