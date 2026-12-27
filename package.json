@@ -41,6 +41,7 @@
     "@react-router/serve": "^7.14.2",
     "better-sqlite3": "^12.9.0",
     "classix": "^2.2.12",
+    "is-odd": "^3.0.1",
     "isbot": "^5.1.39",
     "react": "^19.2.0",
     "react-dnd": "^16.0.1",
